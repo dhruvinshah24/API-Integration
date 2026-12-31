@@ -1,4 +1,5 @@
 """Offline Laravel receiver and callback integration controls."""
+from __future__ import annotations
 
 import hashlib
 import io
@@ -8,15 +9,17 @@ from uuid import uuid4
 import pytest
 
 from app.core.config import Settings
-from app.services.analysis.batches import scan_repository
-from app.services.analysis.laravel_bindings import LaravelBindings
-from app.worker.handlers.analyse_repo import (
-    attach_index,
+from app.schemas.capability_map import CapabilityMap, PhpAstScannerResult
+from app.services.analysis import (
     inspect_composer_manifest,
-    inspect_repo_zip_bytes,
     select_framework_adapter,
 )
+from app.services.analysis.batches import scan_repository
+from app.services.analysis.laravel_bindings import LaravelBindings
+from app.services.analysis.repository_index import attach_index
+from app.services.repository.zip_security import inspect_repo_zip_bytes
 from evaluation.enterprise.measure import mounted
+from tests.fixtures_typed import required
 
 PHP = r"""<?php
 namespace Depot;
@@ -73,7 +76,7 @@ class Cache {
 
 
 @pytest.fixture(scope="module")
-def data(tmp_path_factory):
+def data(tmp_path_factory: pytest.TempPathFactory) -> tuple[PhpAstScannerResult, CapabilityMap]:
     root = tmp_path_factory.mktemp("m2")
     s = Settings(_env_file=None)
     repo = str(uuid4())
@@ -124,7 +127,7 @@ def data(tmp_path_factory):
     return ast, cap
 
 
-def test_one_site_per_send(data):
+def test_one_site_per_send(data: tuple[PhpAstScannerResult, CapabilityMap]) -> None:
     _, cap = data
     hits = [
         c for c in cap.external_http_clients if c.target_url_or_expr == "https://rates.test/list"
@@ -133,60 +136,69 @@ def test_one_site_per_send(data):
     for c in hits:
         assert c.http_method == "GET" and c.payload_fields == ["region"]
         assert c.receiver_identity == r"Illuminate\Http\Client\Factory"
-        if c.transport_proof.helper:
-            assert c.transport_proof.attempts == 1 and c.transport_proof.helper == "build"
-    assert {c.transport_proof.via for c in cap.external_http_clients} == {
+        if required(c.transport_proof).helper:
+            assert (
+                required(c.transport_proof).attempts == 1
+                and required(c.transport_proof).helper == "build"
+            )
+    assert {required(c.transport_proof).via for c in cap.external_http_clients} == {
         "property",
         "parameter",
         "container",
     }
 
 
-def test_independent_entries_and_callback(data):
+def test_independent_entries_and_callback(data: tuple[PhpAstScannerResult, CapabilityMap]) -> None:
     _, cap = data
-    client = next(c for c in cap.external_http_clients if "::read:" in c.caller_symbol)
-    assert {path[0].source for path in client.transport_proof.entries} == {
+    client = next(c for c in cap.external_http_clients if "::read:" in required(c.caller_symbol))
+    assert {path[0].source for path in required(client.transport_proof).entries} == {
         r"Depot\PriceController::probe",
         r"Depot\CollectCommand::handle",
     }
     assert client.callable_reachability == "conditional"
-    link = next(x for x in cap.repository_index.callback_links if x.site.caller == "read")
-    assert link.invocation.exit_lines and link.invocation.return_reference
-    assert any(x.symbol_name.endswith("::via") for x in client.invocation_evidence)
+    link = next(x for x in required(cap.repository_index).callback_links if x.site.caller == "read")
+    assert required(link.invocation).exit_lines and required(link.invocation).return_reference
+    assert any(required(x.symbol_name).endswith("::via") for x in client.invocation_evidence)
 
 
-def test_untrusted_and_delayed(data):
+def test_untrusted_and_delayed(data: tuple[PhpAstScannerResult, CapabilityMap]) -> None:
     _, cap = data
     assert not any(
-        "wrong" in c.target_url_or_expr or "fake.test" in c.target_url_or_expr
+        "wrong" in required(c.target_url_or_expr) or "fake.test" in required(c.target_url_or_expr)
         for c in cap.external_http_clients
     )
-    unused = next(c for c in cap.external_http_clients if c.target_url_or_expr.endswith("unused"))
+    unused = next(
+        c for c in cap.external_http_clients if required(c.target_url_or_expr).endswith("unused")
+    )
     assert unused.callable_reachability and not unused.invocation_evidence
 
 
 @pytest.mark.parametrize("alternate", [None, r"Depot\Different"])
-def test_contextual_or_duplicate_binding(data, alternate):
+def test_contextual_or_duplicate_binding(
+    data: tuple[PhpAstScannerResult, CapabilityMap], alternate: str | None
+) -> None:
     scan = data[0].model_copy(deep=True)
     source = next(f for f in scan.files if f.relative_path.startswith("app/"))
     binding = next(c for c in source.method_calls if c.registration)
     source.method_calls.append(
-        binding.model_copy(update={"registration": (binding.registration[0], alternate)})
+        binding.model_copy(update={"registration": (required(binding.registration)[0], alternate)})
     )
     resolver = LaravelBindings(scan)
     assert not resolver.concrete(source.relative_path, r"Depot\Gateway")
     assert resolver.warnings
 
 
-def test_interface_wrapper_and_fallback(data):
+def test_interface_wrapper_and_fallback(data: tuple[PhpAstScannerResult, CapabilityMap]) -> None:
     from app.services.analysis.call_resolution import resolve_callbacks
 
     scan, cap = data
-    edge = next(x for x in cap.repository_index.callback_links if x.site.caller == "viaContract")
-    assert edge.invocation.owner == r"Depot\Proxy"
+    edge = next(
+        x for x in required(cap.repository_index).callback_links if x.site.caller == "viaContract"
+    )
+    assert required(edge.invocation).owner == r"Depot\Proxy"
     assert edge.site.receiver == r"Depot\Envelope"
-    assert edge.invocation.exit_lines
-    assert edge.invocation.return_reference
+    assert required(edge.invocation).exit_lines
+    assert required(edge.invocation).return_reference
     clone = scan.model_copy(deep=True)
     source = next(f for f in clone.files if f.relative_path.startswith("app/"))
     binding = next(

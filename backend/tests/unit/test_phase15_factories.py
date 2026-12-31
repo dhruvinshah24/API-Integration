@@ -1,5 +1,8 @@
 """Source-independent regressions for large scans and shared Laravel builders."""
+from __future__ import annotations
 
+from pathlib import Path
+from typing import Any, NoReturn
 from uuid import uuid4
 
 import pytest
@@ -11,18 +14,21 @@ from app.services.analysis.ast_runner import AstOutputLimitExceededError
 from app.services.analysis.batches import scan_repository
 from app.services.analysis.lifecycle import PHP, walk
 from app.services.analysis.request_factories import factory
+from tests.fixtures_typed import required
 
 
 @pytest.mark.parametrize(("limit", "fails"), [(2, False), (0, True)])
-def test_split_oversize_without_dropping_paths(tmp_path, limit, fails):
+def test_split_oversize_without_dropping_paths(tmp_path: Path, limit: int, fails: bool) -> None:
     names = [f"{i}.php" for i in range(5)]
     seen = []
 
     class Runner:
-        def run_scan(self, **kwargs):
+        def run_scan(self, **kwargs: Any) -> NoReturn:
             raise AstOutputLimitExceededError("large")
 
-        def scan_batch(self, start, allowed_relative_paths, **kwargs):
+        def scan_batch(
+            self, start: int, allowed_relative_paths: set[str], **kwargs: Any
+        ) -> PhpAstScannerResult:
             paths = sorted(allowed_relative_paths)
             assert paths == names[start : start + len(paths)]
             if len(paths) > limit:
@@ -38,7 +44,7 @@ def test_split_oversize_without_dropping_paths(tmp_path, limit, fails):
                 files=[{"relative_path": p, "line_count": 1} for p in paths],
             )
 
-    def scan():
+    def scan() -> PhpAstScannerResult:
         return scan_repository(
             Runner(),
             Settings(_env_file=None, storage_root=tmp_path),
@@ -70,7 +76,7 @@ def test_split_oversize_without_dropping_paths(tmp_path, limit, fails):
         "$x = 1;",
     ],
 )
-def test_single_private_request_factory(replacement):
+def test_single_private_request_factory(replacement: str) -> None:
     source = r"""<?php
     namespace Example;
     use Illuminate\Support\Facades\Http;
@@ -84,7 +90,7 @@ def test_single_private_request_factory(replacement):
     }
     """
 
-    def read(code):
+    def read(code: str) -> tuple[str, bool, list[str]] | None:
         tree = Parser(PHP).parse(code.encode())
         assert not tree.root_node.has_error
         return factory(next(walk(tree.root_node, "method_declaration")))
@@ -109,7 +115,7 @@ def test_single_private_request_factory(replacement):
         ("collect([$text])->filter()->implode(','); $value = $text", False),
     ],
 )
-def test_filter_warning_traces_only_the_sent_variable(pipeline, expected):
+def test_filter_warning_traces_only_the_sent_variable(pipeline: str, expected: bool) -> None:
     from app.services.analysis.request_factories import filtered_input
 
     tree = Parser(PHP).parse(
@@ -123,7 +129,7 @@ def test_filter_warning_traces_only_the_sent_variable(pipeline, expected):
     site = next(
         n
         for n in walk(method, "member_call_expression")
-        if n.child_by_field_name("name").text == b"send"
+        if required(n.child_by_field_name("name")).text == b"send"
     )
     assert (filtered_input(method, "$value", site) is not None) == expected
     assert filtered_input(method, "$other", site) is None

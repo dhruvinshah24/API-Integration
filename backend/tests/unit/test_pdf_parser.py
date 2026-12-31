@@ -2,11 +2,9 @@
 
 from __future__ import annotations
 
-import io
 from pathlib import Path
 
 import pytest
-from PIL import Image
 
 from app.core.errors import ValidationDomainError
 from app.services.ingestion.pdf_parser import (
@@ -97,7 +95,7 @@ def _page_with_text_and_table() -> str:
     heading = _escape_pdf_text("Authentication Overview")
     body = _escape_pdf_text("Send API requests using Bearer tokens over HTTPS.")
     code = _escape_pdf_text('curl -H "Authorization: Bearer tok_test" https://api.mock/v1')
-    # Draw bordered 2x2 table grid so pdfplumber.extract_tables() detects cell boundaries
+    # Draw bordered 2x2 table grid so the PDF parser detects cell boundaries
     ops = [
         f"BT /F1 18 Tf 50 740 Td ({heading}) Tj ET",
         f"BT /F1 11 Tf 50 705 Td ({body}) Tj ET",
@@ -158,9 +156,10 @@ def test_extracts_multipage_pdf_headings_code_and_tables() -> None:
 
 
 def test_detects_scanned_image_only_pdf_without_inventing_content() -> None:
-    buf = io.BytesIO()
-    Image.new("RGB", (400, 400), color="white").save(buf, format="PDF")
-    scanned_bytes = buf.getvalue()
+    scanned_bytes = build_synthetic_pdf([
+        "q 400 0 0 400 0 0 cm BI /W 1 /H 1 /CS /RGB /BPC 8 /F /ASCIIHexDecode "
+        "ID FFFFFF> EI Q"
+    ])
 
     res = extract_pdf_document(
         scanned_bytes,
@@ -312,3 +311,24 @@ def test_enforces_size_page_count_char_and_timeout_limits(tmp_path: Path) -> Non
             timeout_seconds=0.0,
             scanned_min_chars_per_page=10,
         )
+
+
+def test_ruled_pdf_keeps_separate_tables_and_discards_borderless_rows() -> None:
+    raw = build_synthetic_pdf(["\n".join([
+        "10 700 100 20 re S", "110 700 100 20 re S",
+        "10 600 100 20 re S", "110 600 100 20 re S",
+        "BT /F1 10 Tf 14 706 Td (First) Tj ET",
+        "BT /F1 10 Tf 114 706 Td (One) Tj ET",
+        "BT /F1 10 Tf 14 656 Td (Between) Tj ET",
+        "BT /F1 10 Tf 14 606 Td (Second) Tj ET",
+        "BT /F1 10 Tf 114 606 Td (Two) Tj ET",
+    ])])
+    result = extract_pdf_document(
+        raw, source_id="sample", filename="tables.pdf", max_pdf_bytes=50000,
+        max_pages=1, max_page_chars=500, max_total_chars=500,
+        timeout_seconds=10, scanned_min_chars_per_page=1,
+    )
+    content = result.sections[0].content_text
+    assert "| First | One |" in content and "| Second | Two |" in content
+    assert "Between" in content and "| Between" not in content
+    assert content.count("| --- | --- |") == 2

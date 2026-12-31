@@ -33,6 +33,7 @@ from app.services.planning.plan_review import (
 )
 from app.services.policy.approval_service import compute_plan_content_hash
 from evaluation.run import replay
+from tests.fixtures_typed import required
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +55,9 @@ def reviewed(payments: dict[str, Any]) -> tuple[IntegrationPlanDraft, PlanFacts]
     # Isolate contract validation from planner scope inference. Both entries refer to the
     # POST; the fixture explicitly supplies the scope and dependency under validation.
     (post,) = cap.external_http_clients
-    anchor = ScopeAnchor(post.evidence[0].file_path, post.caller_symbol, "fixture-post-evidence")
+    anchor = ScopeAnchor(
+        post.evidence[0].file_path, required(post.caller_symbol), "fixture-post-evidence"
+    )
     facts = replace(
         facts,
         scope_by_requirement={endpoint: (anchor,), response: (anchor,)},

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import threading
 import uuid
@@ -84,6 +85,32 @@ def test_docker_command_enforces_least_privilege_sandbox_flags(tmp_path: Path) -
     )
     assert not any("docker.sock" in arg for arg in cmd)
     assert "--target-php=8.2" in cmd
+
+
+def test_bounded_process_duplex_and_explicit_environment(tmp_path: Path) -> None:
+    data = b"abc" * 100_000
+    script = (
+        "import os, sys; from pathlib import Path; "
+        "assert os.environ['BOUND_TEST'] == 'ok' and Path('marker').is_file(); "
+        "sys.stdout.buffer.write(b'x' * 200000); sys.stdout.buffer.flush(); "
+        "sys.stdout.buffer.write(sys.stdin.buffer.read())"
+    )
+    (tmp_path / "marker").touch()
+    result = run_bounded_subprocess(
+        [sys.executable, "-c", script], input_bytes=data,
+        cwd=tmp_path, env={**os.environ, "BOUND_TEST": "ok"},
+        max_stdout_bytes=500_000, max_stderr_bytes=1024, timeout_seconds=10,
+    )
+    assert result.returncode == 0
+    assert result.stdout == b"x" * 200_000 + data
+
+
+def test_blocked_input_does_not_disable_process_deadline() -> None:
+    with pytest.raises(AstRunnerTransientError):
+        run_bounded_subprocess(
+            [sys.executable, "-c", "import time; time.sleep(30)"], input_bytes=b"a"*500_000,
+            max_stdout_bytes=128, max_stderr_bytes=128, timeout_seconds=0.5,
+        )
 
 
 def test_run_bounded_subprocess_streams_and_kills_on_stdout_overflow() -> None:

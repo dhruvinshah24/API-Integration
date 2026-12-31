@@ -1,7 +1,7 @@
 """V10 negative controls across evidence, report and actor boundaries."""
-
 from dataclasses import replace
 from types import SimpleNamespace
+from typing import Literal
 from unittest.mock import MagicMock, patch
 from uuid import uuid4
 
@@ -11,6 +11,7 @@ from fastapi.security import HTTPAuthorizationCredentials
 from app.api import deps
 from app.core.config import Settings
 from app.core.errors import ForbiddenError, UnauthorizedError, ValidationDomainError
+from app.db.models.auth import User
 from app.schemas.capability_map import DynamicConstructRecord, SkippedFileRecord
 from app.services.planning.analysis_graph import Candidate
 from app.services.planning.pair_quality import audit_artifacts, bundle
@@ -23,6 +24,7 @@ from app.services.planning.review_facts import (
     mapping_line,
     verify_bound_review,
 )
+from tests.fixtures_typed import sparse
 from tests.unit.test_one_pass_gate import specimen
 
 
@@ -140,7 +142,9 @@ def test_terminal_claim_and_append_only_attempt_guard() -> None:
 
 
 @pytest.mark.parametrize("env", ["production", "staging"])
-def test_protected_environment_rejects_missing_identity_and_seed_token(env: str) -> None:
+def test_protected_environment_rejects_missing_identity_and_seed_token(
+    env: Literal["production", "staging"],
+) -> None:
     settings = Settings.model_construct(app_env=env)
     db = MagicMock()
     db.get.return_value = SimpleNamespace(is_active=True, email="Dev@local.dev")
@@ -157,7 +161,7 @@ def test_protected_environment_rejects_missing_identity_and_seed_token(env: str)
 
 def test_selected_role_is_ignored_in_favor_of_workspace_membership() -> None:
     db = MagicMock()
-    user = SimpleNamespace(id=uuid4(), email="operator@example.test", role="admin")
+    user = sparse(User, id=uuid4(), email="operator@example.test", role="admin")
     member = SimpleNamespace(workspace_id=uuid4(), role="viewer")
     db.execute.return_value.scalars.return_value = [member]
     actor = deps.get_current_actor(user, None, db)

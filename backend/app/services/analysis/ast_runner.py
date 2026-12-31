@@ -48,6 +48,9 @@ class BoundedProcessResult:
 def run_bounded_subprocess(
     cmd: list[str],
     *,
+    input_bytes: bytes | None = None,
+    cwd: Path | None = None,
+    env: dict[str, str] | None = None,
     timeout_seconds: float,
     max_stdout_bytes: int,
     max_stderr_bytes: int,
@@ -57,7 +60,9 @@ def run_bounded_subprocess(
     """Execute a subprocess using concurrent streaming readers enforcing hard byte & time limits."""
     proc = subprocess.Popen(  # noqa: S603
         cmd,
-        stdin=subprocess.DEVNULL,
+        stdin=subprocess.DEVNULL if input_bytes is None else subprocess.PIPE,
+        cwd=cwd,
+        env=env,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         shell=False,  # nosec B603 - non-shell argv execution only
@@ -106,6 +111,24 @@ def run_bounded_subprocess(
         except OSError:
             pass
 
+    write_errors: list[OSError] = []
+
+    def _feed(data: bytes) -> None:
+        # Write concurrently with both readers. A child can fill stdout before reading stdin.
+        if proc.stdin is None:
+            write_errors.append(OSError("No input pipe"))
+            return
+        try:
+            with proc.stdin as stream:
+                stream.write(data)
+        except OSError as exc:
+            write_errors.append(exc)
+
+    writer = None
+    if input_bytes is not None:
+        writer = threading.Thread(target=_feed, args=(input_bytes,), daemon=True)
+        writer.start()
+
     t_out = threading.Thread(
         target=_drain_stream,
         args=(proc.stdout,),
@@ -144,7 +167,7 @@ def run_bounded_subprocess(
                     f"PHP AST parser container timed out after {timeout_seconds:.1f}s."
                 )
 
-            time.sleep(0.05)
+            limit_event.wait(0.01 if input_bytes is not None else 0.05)
     finally:
         if proc.poll() is None:
             _terminate_child()
@@ -158,12 +181,19 @@ def run_bounded_subprocess(
                     pipe.close()
         t_out.join(timeout=2.0)
         t_err.join(timeout=2.0)
+        if writer is not None:
+            writer.join(timeout=2.0)
 
     if exceeded_info:
         stream_name, cap = exceeded_info[0]
         raise AstOutputLimitExceededError(
             f"PHP AST parser {stream_name} exceeded maximum allowed bound ({cap} bytes)."
         )
+
+    if write_errors and proc.returncode == 0:
+        raise write_errors[0]
+    if writer is not None and writer.is_alive():
+        raise AstRunnerTransientError("Timed out writing process input.")
 
     return BoundedProcessResult(
         returncode=int(proc.returncode if proc.returncode is not None else -1),

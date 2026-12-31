@@ -25,7 +25,7 @@ from app.services.ai.gemini_planning import GeminiPlanning, RejectedError
         ({"reason": "Use Bearer ABCDEFGHIJKLMNOPQRSTUVWXYZ"}, "sensitive_content"),
     ],
 )
-def test_untrusted_row(change: dict, code: str) -> None:
+def test_untrusted_row(change: dict[str, object], code: str) -> None:
     protocol = object.__new__(GeminiPlanning)
     binding = dict(
         requirement_id="hold",

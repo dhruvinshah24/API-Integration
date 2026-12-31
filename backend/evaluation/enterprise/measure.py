@@ -1,4 +1,5 @@
 """Run the offline multi-module scale and checkpoint-recovery probes with Docker."""
+from __future__ import annotations
 
 import hashlib
 import io
@@ -8,7 +9,17 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from collections.abc import Iterator, Set
 from pathlib import Path
+from typing import Any
+from unittest.mock import patch
+
+from app.schemas.ai import IntegrationPlanDraft
+from app.schemas.capability_map import PhpAstScannerResult, RepositoryIndex
+from app.schemas.documentation import ServiceSpec
+from app.schemas.planning import GapMatrix
+from app.services.ai.base import AIRequest, AIResponse
+from app.services.planning.plan_review import PlanFacts
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import contextlib
@@ -42,14 +53,14 @@ from tests.unit.test_plan_self_review import MemoryLedger
 
 
 @contextlib.contextmanager
-def mounted(root, conf):
+def mounted(root: Path, conf: Settings) -> Iterator[DockerPhpAstRunner]:
     docker = shutil.which("docker")
     if not docker:
         raise RuntimeError("Docker is required")
     loader = "iap-offline-" + uuid.uuid4().hex[:10]
 
     class ProbeRunner(DockerPhpAstRunner):
-        def build_docker_command(self, **kw):
+        def build_docker_command(self, **kw: Any) -> list[str]:
             cmd = super().build_docker_command(**kw)
             i = cmd.index("--mount")
             cmd[i : i + 2] = ["--volumes-from", loader + ":ro"]
@@ -91,7 +102,7 @@ def mounted(root, conf):
         subprocess.run([docker, "stop", "-t", "1", loader], check=True)  # noqa: S603
 
 
-def fixture(size, operations=1):
+def fixture(size: int, operations: int=1) -> bytes:
     """Two provider URLs, shared client, deep callers, tests and an unbound dynamic call."""
     files = {
         "app/Modules/Dispatch/CarrierClient.php": r"""<?php
@@ -222,7 +233,7 @@ final class Layer{i} {{
     return buf.getvalue()
 
 
-def contract(operations=1):
+def contract(operations: int=1) -> ServiceSpec:
     fields = {
         "reference": {"type": "string"},
         "priority": {"type": "string", "enum": ["rush", "normal"]},
@@ -262,7 +273,7 @@ def contract(operations=1):
     )
 
 
-def fixture_scores(operations, spec, idx, matrix, draft, facts):
+def fixture_scores(operations: int, spec: ServiceSpec, idx: RepositoryIndex, matrix: GapMatrix, draft: IntegrationPlanDraft, facts: PlanFacts) -> dict[str, dict[str, int]]:
     """Raw counts for declared fixture targets only. Nothing is human-adjudicated."""
     targets = {"/v1/bookings": r"App\Modules\Dispatch\CarrierClient::book"}
     for n in range(operations - 1):
@@ -285,7 +296,7 @@ def fixture_scores(operations, spec, idx, matrix, draft, facts):
     }
     scores = {}
 
-    def compare(metric, expected, observed):
+    def compare(metric: str, expected: Set[object], observed: Set[object]) -> None:
         scores[metric] = dict(
             correct=len(expected & observed), expected=len(expected), observed=len(observed)
         )
@@ -342,7 +353,7 @@ def fixture_scores(operations, spec, idx, matrix, draft, facts):
     from collections import Counter
 
     expected_rows = Counter({(k, v): 1 if k == "CFG" else operations for k, v in expected.items()})
-    rows = Counter((i.requirement_id.split("-")[1], i.status) for i in matrix.items)
+    rows: Counter[tuple[str, str]] = Counter((i.requirement_id.split("-")[1], i.status) for i in matrix.items)
     scores["classification_by_category"] = dict(
         correct=(expected_rows & rows).total(),
         expected=expected_rows.total(),
@@ -363,6 +374,7 @@ def fixture_scores(operations, spec, idx, matrix, draft, facts):
         },
     )
     review = draft.plan_review
+    assert review is not None
     compare(
         "step_scope",
         {
@@ -401,7 +413,7 @@ def fixture_scores(operations, spec, idx, matrix, draft, facts):
     return scores
 
 
-def measure(size, tmp, operations=1):
+def measure(size: int, tmp: Path, operations: int=1) -> None:
     conf = Settings(_env_file=None, storage_root=tmp)
     path = "sample.zip"
     raw = fixture(size, operations)
@@ -413,7 +425,7 @@ def measure(size, tmp, operations=1):
     tracemalloc.start()
     start = t0 = perf_counter()
 
-    def tick(label):
+    def tick(label: str) -> None:
         nonlocal t0
         t = perf_counter()
         times[label] = round(t - t0, 3)
@@ -440,19 +452,18 @@ def measure(size, tmp, operations=1):
         calls = []
         original = runner.scan_batch
 
-        def count(**kw):
+        def count(**kw: Any) -> PhpAstScannerResult:
             calls.append(kw.get("start", 0))
             return original(**kw)
 
-        runner.scan_batch = count
         case = uuid.uuid4()
 
-        def progress(_, stage):
+        def progress(_: int, stage: str) -> None:
             if stage.startswith("php_batch_500_") and not times.get("interrupted"):
                 tick("interrupted")
                 raise InterruptedError
 
-        def scan(attempt):
+        def scan(attempt: int) -> PhpAstScannerResult:
             return scan_repository(
                 runner,
                 conf,
@@ -466,10 +477,11 @@ def measure(size, tmp, operations=1):
                 progress=progress,
             )
 
-        try:
-            ast = scan(1)
-        except InterruptedError:
-            ast = scan(2)
+        with patch.object(runner, "scan_batch", count):
+            try:
+                ast = scan(1)
+            except InterruptedError:
+                ast = scan(2)
         tick("ast")
         assert len(calls) == len(set(calls))
     tick("parser_cleanup")
@@ -509,7 +521,7 @@ def measure(size, tmp, operations=1):
     ledger = MemoryLedger()
 
     class TimedMock(MockAIProvider):
-        def generate_structured_json(self, request):
+        def generate_structured_json(self, request: AIRequest) -> AIResponse:
             r = super().generate_structured_json(request)
             tick("through_call_" + str(len(ledger.calls)))
             return r
@@ -529,8 +541,9 @@ def measure(size, tmp, operations=1):
     tick("final_validate")
     total = perf_counter() - start
     idx = cap.repository_index
+    assert idx is not None and draft.plan_review is not None and draft.ai_review is not None
     steps = draft.plan_review.steps
-    metrics = dict(
+    metrics: dict[str, Any] = dict(
         operations=operations,
         php=size,
         parsed=sum(x.state == "parsed" for x in idx.files),

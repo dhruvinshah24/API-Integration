@@ -1,22 +1,31 @@
+from __future__ import annotations
+
 import hashlib
+from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 from uuid import uuid4
 
 import pytest
 
 from app.core.config import Settings
-from app.schemas.capability_map import PhpAstScannerResult
+from app.schemas.capability_map import (
+    PhpAstScannerResult,
+    RepositoryIndex,
+    RequestObservation,
+)
 from app.services.analysis import batches
 from app.services.analysis.ast_runner import AstRunnerValidationError
 from app.services.analysis.provider_flow import resolve_providers
 from app.services.analysis.site_evidence import collect_sites
+from tests.fixtures_typed import sparse
 
 
-def digest(raw):
+def digest(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def source():
+def source() -> dict[str, bytes]:
     return {
         "Factory.php": rb"""<?php namespace Example;
 use Illuminate\Support\Facades\Http;
@@ -65,19 +74,19 @@ class Order {
     }
 
 
-def observe(files, stale=False):
+def observe(files: dict[str, bytes], stale: bool=False) -> RequestObservation:
     hashes = {k: digest(v) for k, v in files.items()}
     if stale:
         hashes["Factory.php"] = "0" * 64
     sites = collect_sites(files, hashes, "fixture")
-    idx = SimpleNamespace(
+    idx = sparse(RepositoryIndex,
         files=[SimpleNamespace(path=k, sha256=v) for k, v in hashes.items()], observations=sites
     )
     resolve_providers(idx, files, "fixture")
     return next(x for x in sites if x.method == "POST")
 
 
-def test_provider_branch_callback_model_and_path_are_advisory():
+def test_provider_branch_callback_model_and_path_are_advisory() -> None:
     site = observe(source())
     assert not site.origin
     assert any("Payload field k calls choose() with 2 return" in v.summary for v in site.flow)
@@ -89,7 +98,7 @@ def test_provider_branch_callback_model_and_path_are_advisory():
 
 
 @pytest.mark.parametrize("problem", ["moved", "duplicate", "fake", "stale", "foreign", "alternate"])
-def test_no_untrusted_origin(problem):
+def test_no_untrusted_origin(problem: str) -> None:
     files = source()
     if problem == "moved":
         files["tests/Factory.php"] = files.pop("Factory.php")
@@ -118,13 +127,13 @@ def test_no_untrusted_origin(problem):
         ("Booking.php", b"$this->send($source", b"$this->send($other"),
     ],
 )
-def test_unproven_eligibility_is_not_transferred(file, old, new):
+def test_unproven_eligibility_is_not_transferred(file: str, old: bytes, new: bytes) -> None:
     files = source()
     files[file] = files[file].replace(old, new)
     assert not any("excludes" in v.summary for v in observe(files).flow)
 
 
-def scan(tmp_path, monkeypatch, mode):
+def scan(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> PhpAstScannerResult:
     monkeypatch.setattr(batches, "BATCH_SIZE", 1)
     files = {
         "first.php": b"<?php function ok(){}",
@@ -141,7 +150,10 @@ def scan(tmp_path, monkeypatch, mode):
         (tmp_path / "late.php").write_bytes(b"<?php echo 3;")
 
     class Runner:
-        def scan_batch(self, **kw):
+        def run_scan(self, **kw: object) -> PhpAstScannerResult:
+            raise AssertionError("Expected batch scanning")
+
+        def scan_batch(self, **kw: Any) -> PhpAstScannerResult:
             name = next(iter(kw["allowed_relative_paths"]))
             return PhpAstScannerResult(
                 ast_schema_version="1",
@@ -169,7 +181,9 @@ def scan(tmp_path, monkeypatch, mode):
     )
 
 
-def test_scan_keeps_all_structural_results_without_granting_full_binding(tmp_path, monkeypatch):
+def test_scan_keeps_all_structural_results_without_granting_full_binding(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     result = scan(tmp_path, monkeypatch, "ok")
     assert result.truncated and result.total_records_count == 60 and not result._snapshot
     assert len(result._survey) == 4 and result._survey["zz.php"] == "syntax_unresolved"
@@ -178,12 +192,16 @@ def test_scan_keeps_all_structural_results_without_granting_full_binding(tmp_pat
 
 
 @pytest.mark.parametrize("mode", ["tamper", "substitute"])
-def test_untrusted_batch_fails_closed(tmp_path, monkeypatch, mode):
+def test_untrusted_batch_fails_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str
+) -> None:
     with pytest.raises(AstRunnerValidationError):
         scan(tmp_path, monkeypatch, mode)
 
 
-def test_survey_retains_model_checked_by_queue_when_budget_is_tight(tmp_path, monkeypatch):
+def test_survey_retains_model_checked_by_queue_when_budget_is_tight(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     from app.services.analysis import structural_scan
 
     files = {
@@ -194,7 +212,7 @@ def test_survey_retains_model_checked_by_queue_when_budget_is_tight(tmp_path, mo
     for k, v in files.items():
         (tmp_path / k).write_bytes(v)
     monkeypatch.setattr(structural_scan, "_MAX_FILES", 2)
-    result = SimpleNamespace(_survey={}, files=[], truncation_reasons=[])
+    result = sparse(PhpAstScannerResult, _survey={}, files=[], truncation_reasons=[])
     structural_scan.survey(
         result,
         tmp_path,
@@ -208,7 +226,7 @@ def test_survey_retains_model_checked_by_queue_when_budget_is_tight(tmp_path, mo
     assert len(result._survey) == 3 and not result._snapshot and result.truncated
 
 
-def test_swapped_credential_branch_does_not_get_guard_guidance():
+def test_swapped_credential_branch_does_not_get_guard_guidance() -> None:
     files = source()
     files["helpers.php"] = files["helpers.php"].replace(
         b"($src->origin):Http::Carrier($src->origin,issueToken($src))",

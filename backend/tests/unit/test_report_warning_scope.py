@@ -1,9 +1,14 @@
+from __future__ import annotations
+
 from types import SimpleNamespace as Stub
 
 import pytest
 
+from app.schemas.capability_map import CapabilityMap
+from app.schemas.planning import GapItem, GapMatrix
 from app.services.planning.gap_matcher import _scope_warnings
 from app.services.planning.reports import _limits
+from tests.fixtures_typed import sparse
 
 
 @pytest.mark.parametrize(
@@ -16,11 +21,11 @@ from app.services.planning.reports import _limits
         ("requires_investigation", "app/Sender.php", 4, 4, True),
     ],
 )
-def test_scope_warnings(status, path, start, end, linked):
+def test_scope_warnings(status: str, path: str, start: int, end: int, linked: bool) -> None:
     count = "1 unresolved dynamic construct(s) detected."
     issue = Stub(file_path="app/Sender.php", line=4, kind="dynamic_call")
-    cap = Stub(coverage=Stub(unresolved_dynamic_constructs=[issue]))
-    item = Stub(
+    cap = sparse(CapabilityMap, coverage=Stub(unresolved_dynamic_constructs=[issue]))
+    item = sparse(GapItem,
         status=status,
         matching_rule_id="query",
         uncertainty_notes=[count, "Check timezone"],
@@ -34,8 +39,8 @@ def test_scope_warnings(status, path, start, end, linked):
         assert "Sender.php:4" in item.uncertainty_notes[-1]
 
 
-def test_limits_are_unique_and_separate_from_deployment():
-    matrix = Stub(
+def test_limits_are_unique_and_separate_from_deployment() -> None:
+    matrix = sparse(GapMatrix,
         rules_version="gap-rules-1.21",
         coverage_limitations=["unrelated site", "unrelated site"],
         items=[

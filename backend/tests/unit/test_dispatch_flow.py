@@ -1,17 +1,34 @@
 """Adversarial and positive controls for static dispatch without edit authority."""
+from __future__ import annotations
 
 from hashlib import sha256
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
-from app.schemas.capability_map import IndexedSymbol, SourceEdge
+from app.schemas.capability_map import (
+    CapabilityMap,
+    IndexedSymbol,
+    RepositoryIndex,
+    SourceEdge,
+)
+from app.schemas.documentation import EvidenceRef, ServiceSpec
+from app.schemas.planning import GapItem
 from app.services.analysis.dispatch_flow import enrich_dispatch
 from app.services.analysis.site_evidence import collect_sites
 from app.services.planning.observation_review import localize
+from tests.fixtures_typed import sparse
 
 
-def inspect_case(source=None, *, caller=True, complete=True, duplicate=False, corrupt=False):
+def inspect_case(
+    source: str | None = None,
+    *,
+    caller: bool = True,
+    complete: bool = True,
+    duplicate: bool = False,
+    corrupt: bool = False,
+) -> RepositoryIndex:
     source = (
         source
         or """$result = Http::get("https://example.org/books/{$id}");
@@ -39,7 +56,7 @@ protected function fetch($id) {
         kind="typed_call",
         confidence="inferred",
     )
-    index = SimpleNamespace(
+    index = sparse(RepositoryIndex,
         observations=sites,
         symbols=[fn] * (2 if duplicate else 1),
         files=[
@@ -55,23 +72,23 @@ protected function fetch($id) {
 
 
 def decide(
-    index,
+    index: RepositoryIndex,
     *,
-    incomplete=False,
-    method="GET",
-    host="https://example.org",
-    legacy=False,
-    category="endpoint",
-    ambiguous=False,
-):
-    cap = SimpleNamespace(
+    incomplete: bool=False,
+    method: str="GET",
+    host: str="https://example.org",
+    legacy: bool=False,
+    category: str="endpoint",
+    ambiguous: bool=False,
+) -> GapItem:
+    cap = sparse(CapabilityMap,
         repository_index=index,
         repo_source_id="repo",
         snapshot_hash="snap",
         coverage=SimpleNamespace(truncated=False, syntax_error_files=[], version_mismatch_files=[]),
     )
     endpoint = SimpleNamespace(path="/books/{id}", server_urls=[host], method=method)
-    item = SimpleNamespace(
+    item = sparse(GapItem,
         service_spec_fact=SimpleNamespace(
             fact_key=method + " /books/{id}" + ("" if category == "endpoint" else " responses"),
             details_json={},
@@ -88,7 +105,7 @@ def decide(
     if ambiguous:
         eps.append(SimpleNamespace(path="/books/{code}", server_urls=[host], method=method))
     localize(
-        SimpleNamespace(endpoints=eps),
+        sparse(ServiceSpec, endpoints=eps),
         cap,
         [item],
         ["unknown"] if incomplete else [],
@@ -97,7 +114,7 @@ def decide(
     return item
 
 
-def test_bound_endpoint_does_not_claim_response_or_write_support():
+def test_bound_endpoint_does_not_claim_response_or_write_support() -> None:
     idx = inspect_case()
     endpoint = decide(idx)
     assert endpoint.status == "already_implemented"
@@ -131,7 +148,7 @@ def test_bound_endpoint_does_not_claim_response_or_write_support():
         {"source": 'return fn() => Http::get("https://example.org/books/{$id}");'},
     ],
 )
-def test_weak_transport_cannot_certify_a_route(kwargs):
+def test_weak_transport_cannot_certify_a_route(kwargs: dict[str, Any]) -> None:
     assert decide(inspect_case(**kwargs)).status != "already_implemented"
 
 
@@ -145,11 +162,11 @@ def test_weak_transport_cannot_certify_a_route(kwargs):
         {"ambiguous": True},
     ],
 )
-def test_policy_contract_and_origin_guards(kwargs):
+def test_policy_contract_and_origin_guards(kwargs: dict[str, Any]) -> None:
     assert decide(inspect_case(), **kwargs).status != "already_implemented"
 
 
-def test_credential_and_response_are_local_to_request():
+def test_credential_and_response_are_local_to_request() -> None:
     idx = inspect_case("""$data = Http::withToken($privateValue)->get("https://example.org/books/{$id}");
         $data = Http::get("https://other.example.org/books/{$id}");
         return $data->json();""")
@@ -166,7 +183,7 @@ def test_credential_and_response_are_local_to_request():
         ("$rows=$input; $model->title=$rows['title'];", False),
     ],
 )
-def test_write_needs_decoded_data_path(assignment, linked):
+def test_write_needs_decoded_data_path(assignment: str, linked: bool) -> None:
     idx = inspect_case(
         """$r=Http::get("https://example.org/books/{$id}");
     $rows=$r->json();
@@ -182,7 +199,7 @@ def test_write_needs_decoded_data_path(assignment, linked):
     assert response.status == "requires_investigation"
 
 
-def test_curl_override_and_reassignment_fail_closed():
+def test_curl_override_and_reassignment_fail_closed() -> None:
     program = """$curl=curl_init("https://example.org/books/{$id}");
     $res=curl_exec($curl);
     $res=json_decode($res);
@@ -192,7 +209,7 @@ def test_curl_override_and_reassignment_fail_closed():
     assert decide(inspect_case(altered)).status != "already_implemented"
 
 
-def test_helper_credential_branch_and_error_are_not_proof_of_origin():
+def test_helper_credential_branch_and_error_are_not_proof_of_origin() -> None:
     data = rb"""<?php
     use Illuminate\Support\Facades\Http;
     function remote($path,$verb='get'){
@@ -205,7 +222,7 @@ def test_helper_credential_branch_and_error_are_not_proof_of_origin():
     path = "app/service.php"
     digest = sha256(data).hexdigest()
     sites = collect_sites({path: data}, {path: digest}, "repo")
-    index = SimpleNamespace(
+    index = sparse(RepositoryIndex,
         snapshot_hash="snap",
         observations=sites,
         symbols=[],
@@ -219,7 +236,7 @@ def test_helper_credential_branch_and_error_are_not_proof_of_origin():
 
 
 @pytest.mark.parametrize("type_name, expected", [("Shelf", True), ("AlternateShelf", False)])
-def test_readonly_listener_property_requires_exact_type(type_name, expected):
+def test_readonly_listener_property_requires_exact_type(type_name: str, expected: bool) -> None:
     contents = rb"""<?php
 use Illuminate\Support\Facades\Http;
 class Shelf {
@@ -254,7 +271,7 @@ class AddBook {
         ),
         IndexedSymbol(path="app/Shelf.php", kind="method", start=4, end=7, name="Shelf::fetch"),
     ]
-    idx = SimpleNamespace(
+    idx = sparse(RepositoryIndex,
         snapshot_hash="snap",
         observations=collect_sites(sources, digests, "repo"),
         symbols=syms,
@@ -269,7 +286,7 @@ class AddBook {
     assert ("caller write" in decide(idx, category="response_handling").explanation) == expected
 
 
-def test_nested_authorization_does_not_leak_across_operations():
+def test_nested_authorization_does_not_leak_across_operations() -> None:
     idx = inspect_case("""Http::post("https://example.org/ship",
        [ "result"=>Http::withToken($key)->get("https://example.org/books/{$id}") ]);""")
     assert len(idx.observations) == 2
@@ -277,7 +294,7 @@ def test_nested_authorization_does_not_leak_across_operations():
     assert any(x.kind == "auth" for x in idx.observations[1].flow)
 
 
-def test_recheck_of_stale_source_clears_old_binding():
+def test_recheck_of_stale_source_clears_old_binding() -> None:
     idx = inspect_case()
     assert decide(idx).status == "already_implemented"
     enrich_dispatch(idx, {"app/Shelf.php": b"<?php // changed"}, "repo", True)
@@ -285,7 +302,7 @@ def test_recheck_of_stale_source_clears_old_binding():
     assert decide(idx).status == "requires_investigation"
 
 
-def test_response_from_other_branch_does_not_leak():
+def test_response_from_other_branch_does_not_leak() -> None:
     idx = inspect_case("""if ($active) {
        $res=Http::get("https://example.org/books/{$id}");
     } else {
@@ -295,7 +312,7 @@ def test_response_from_other_branch_does_not_leak():
     assert "Reads JSON" not in decide(idx, category="response_handling").explanation
 
 
-def test_controller_requires_exact_legacy_route():
+def test_controller_requires_exact_legacy_route() -> None:
     contents = rb"""<?php
 class BooksController {
 public function search($id) {
@@ -311,7 +328,7 @@ public function search($id) {
             ).encode(),
         }
         digests = {k: sha256(v).hexdigest() for k, v in paths.items()}
-        idx = SimpleNamespace(
+        idx = sparse(RepositoryIndex,
             snapshot_hash="snap",
             observations=collect_sites(paths, digests, "repo"),
             symbols=[
@@ -338,15 +355,15 @@ public function search($id) {
         assert (decide(idx).status == "already_implemented") == expected
 
 
-def test_status_branch_does_not_prove_another_error_schema():
+def test_status_branch_does_not_prove_another_error_schema() -> None:
     from app.services.planning.observation_review import _context
 
     idx = inspect_case("""$r=Http::get("https://example.org/books/{$id}");
     if($r->status()===403){throw new Exception();}
     return $r->json();""")
 
-    def text(code):
-        row = SimpleNamespace(
+    def text(code: int) -> str:
+        row = sparse(GapItem,
             category="error_handling",
             service_spec_fact=SimpleNamespace(details_json={"status_code": code}),
         )
@@ -356,19 +373,19 @@ def test_status_branch_does_not_prove_another_error_schema():
     assert "Explicit HTTP 403" not in text(422)
 
 
-def test_missing_source_and_doc_provenance_block_static_binding():
+def test_missing_source_and_doc_provenance_block_static_binding() -> None:
     from app.services.planning.observation_review import _bound
 
     idx = inspect_case()
-    cap = SimpleNamespace(
+    cap = sparse(CapabilityMap,
         repository_index=idx,
         repo_source_id="repo",
         snapshot_hash="snap",
         coverage=SimpleNamespace(truncated=False, syntax_error_files=[], version_mismatch_files=[]),
     )
-    endpoint = SimpleNamespace(category="endpoint", doc_evidence=[])
+    endpoint = sparse(GapItem, category="endpoint", doc_evidence=[])
     assert not _bound(idx.observations[0], cap, endpoint)
-    endpoint.doc_evidence = ["spec"]
+    endpoint.doc_evidence = [sparse(EvidenceRef)]
     cap.snapshot_hash = "another"
     assert not _bound(idx.observations[0], cap, endpoint)
     cap.snapshot_hash = "snap"

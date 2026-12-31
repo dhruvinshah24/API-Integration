@@ -6,12 +6,16 @@ import hashlib
 import os
 import re
 import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 
 from app.core.config import Settings
 from app.core.errors import ConflictError
+from app.services.analysis.ast_runner import (
+    AstOutputLimitExceededError,
+    AstRunnerTransientError,
+    run_bounded_subprocess,
+)
 from app.services.execution_workspace import inspect_execution_archive
 
 BASELINE_REF = "refs/heads/baseline"
@@ -51,7 +55,7 @@ class ExecutionGit:
         if index is not None:
             env["GIT_INDEX_FILE"] = index.relative_to(self.directory).as_posix()
         try:
-            completed = subprocess.run(  # noqa: S603
+            completed = run_bounded_subprocess(
                 [
                     self.binary,
                     "--git-dir=.",
@@ -67,12 +71,12 @@ class ExecutionGit:
                 ],
                 cwd=self.directory,
                 env=env,
-                input=data,
-                capture_output=True,
-                timeout=30,
-                check=False,
+                input_bytes=data,
+                max_stdout_bytes=128 * 1024 * 1024,
+                max_stderr_bytes=64 * 1024,
+                timeout_seconds=30,
             )
-        except (OSError, subprocess.TimeoutExpired) as exc:
+        except (OSError, AstOutputLimitExceededError, AstRunnerTransientError) as exc:
             raise ConflictError("Isolated Git operation could not be completed.") from exc
         if completed.returncode != 0:
             if missing_ok and completed.returncode == 1:

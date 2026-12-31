@@ -70,7 +70,9 @@ def test_independent_step_waits_and_missing_archive_allows_closeout(
     def progress() -> dict[str, Any]:
         response = client.get(f"{url}/progress", headers=viewer)
         assert response.status_code == 200, response.text
-        return response.json()
+        result = response.json()
+        assert isinstance(result, dict)
+        return result
 
     assert progress()["can_apply_next_step"] is True
     patched = submit(first, original, broken)

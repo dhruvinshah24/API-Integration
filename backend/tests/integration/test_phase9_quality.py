@@ -1,13 +1,18 @@
 """Independent controls for the warehouse changes, with unrelated inputs."""
+from __future__ import annotations
 
 import hashlib
 import json
+from pathlib import Path
+from typing import Any
+from unittest.mock import NonCallableMock
 from uuid import uuid4
 
 import pytest
 
 from app.core.config import Settings
 from app.core.errors import ValidationDomainError
+from app.services.ai.mock_provider import MockAIProvider
 from app.services.analysis import DockerPhpAstRunner
 from app.services.ingestion.openapi_parser import extract_openapi_document
 from app.services.planning.developer_guide import with_developer_guidance
@@ -15,12 +20,13 @@ from app.services.planning.plan_compiler import compile_reviewed_plan
 from app.services.planning.plan_review import build_plan_facts
 from app.services.planning.report_quality import check_draft
 from app.services.spec.normalizer import build_service_spec_bundle
+from tests.fixtures_typed import required
 from tests.unit.test_enterprise_planning import indexed
 from tests.unit.test_gap_matcher_audit_regressions import _match
 from tests.unit.test_mixed_source_plan_accuracy import _draft
 
 
-def test_callback_inventory_and_oauth_are_not_outbound_coverage():
+def test_callback_inventory_and_oauth_are_not_outbound_coverage() -> None:
     spec, cap, _, _ = indexed()
     op = spec.endpoints[0]
     callback = {
@@ -76,7 +82,7 @@ def test_callback_inventory_and_oauth_are_not_outbound_coverage():
     assert len(spec.endpoints) == 1
     row = next(i for i in gap.items if i.service_spec_fact.fact_key == "callback")
     assert "message_id" in row.requirement_description
-    assert row.doc_evidence[0].schema_path.endswith(".callbacks.receipt")
+    assert required(row.doc_evidence[0].schema_path).endswith(".callbacks.receipt")
     assert row.status == "requires_investigation"
     auth = [i for i in gap.items if i.category == "authentication"]
     assert len(auth) == 2 and all(i.matching_rule_id == "RULE-OAUTH-LIFECYCLE-VERIFY" for i in auth)
@@ -85,7 +91,7 @@ def test_callback_inventory_and_oauth_are_not_outbound_coverage():
 @pytest.mark.parametrize(
     "issue", ["extra_count", "dependency", "checks", "criteria", "scope", "guide"]
 )
-def test_export_refuses_drift(issue):
+def test_export_refuses_drift(issue: str) -> None:
     spec, cap, sources, _ = indexed()
     matrix = _match(spec, cap, rules_version="gap-rules-1.15")
     facts = build_plan_facts(spec, matrix, cap, set(sources))
@@ -93,7 +99,7 @@ def test_export_refuses_drift(issue):
     plan = compile_reviewed_plan(_draft(), facts)
     check_draft(matrix, plan)
     step = plan.api_integration_steps[0]
-    record = plan.plan_review.steps[0]
+    record = required(plan.plan_review).steps[0]
     if issue == "extra_count":
         matrix.summary.undetermined += 1
     elif issue == "dependency":
@@ -110,7 +116,7 @@ def test_export_refuses_drift(issue):
         check_draft(matrix, plan)
 
 
-def test_literal_retry_vs_callback_and_return_receiver(tmp_path):
+def test_literal_retry_vs_callback_and_return_receiver(tmp_path: Path) -> None:
     tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     php = r"""<?php
 use Illuminate\Support\Facades\Http;
@@ -136,19 +142,22 @@ final class Desk {
     calls = result.files[0].method_calls
     sends = [c for c in calls if c.method_name == "post"]
     assert len(sends) == 2
-    assert sends[0].outbound.flow.target == "https://mail.test/outbox"
-    assert not sends[1].outbound.flow or not sends[1].outbound.flow.target
+    assert required(required(sends[0].outbound).flow).target == "https://mail.test/outbox"
+    assert (
+        not required(sends[1].outbound).flow
+        or not required(required(sends[1].outbound).flow).target
+    )
     assert [c.first_receiver for c in calls if c.method_name == "deliver"] == ["Mailer", None]
 
 
-def test_offline_warehouse_preserves_scope_under_compaction(tmp_path):
+def test_offline_warehouse_preserves_scope_under_compaction(tmp_path: Path) -> None:
     from app.services.planning.report_quality import check_draft
-    from evaluation.phase9.run import api, replay
+    from evaluation.phase9.run import replay
 
     with pytest.raises(ValueError, match="limits"):
-        replay(tmp_path, object())
-    telemetry = {}
-    result = replay(tmp_path, api.MockAIProvider(), telemetry=telemetry)
+        replay(tmp_path, NonCallableMock(spec=[]))
+    telemetry: dict[str, Any] = {}
+    result = replay(tmp_path, MockAIProvider(), telemetry=telemetry)
     draft = result["draft"]
     matrix = result["matrix"]
     check_draft(matrix, draft)

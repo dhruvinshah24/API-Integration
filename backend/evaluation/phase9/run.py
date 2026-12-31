@@ -1,22 +1,48 @@
 """Offline assessment. The expected results are loaded only by the scorer."""
+from __future__ import annotations
 
 import hashlib
 import json
 import tempfile
+import uuid
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 from zipfile import ZipFile, ZipInfo
 
-from evaluation.enterprise import measure as api
+from app.core.config import Settings
+from app.schemas.ai import IntegrationPlanDraft
+from app.services.ai.base import AIProvider, AIRequest, AIResponse
+from app.services.ai.context_builder import build_secure_planning_context
+from app.services.ai.mock_provider import MockAIProvider
+from app.services.ai.prompts import REVIEWED_PLAN_PROMPT_VERSION, build_default_prompt_registry
+from app.services.ai.review_coordinator import coordinate_plan_review
+from app.services.analysis import (
+    inspect_composer_manifest,
+    inspect_static_config_files,
+    select_framework_adapter,
+)
+from app.services.analysis.batches import scan_repository
+from app.services.analysis.repository_index import attach_index
+from app.services.ingestion.openapi_parser import extract_openapi_document
+from app.services.planning.developer_guide import read_planning_sources, with_developer_guidance
+from app.services.planning.plan_compiler import compile_reviewed_plan
+from app.services.planning.plan_review import build_plan_facts
+from app.services.planning.test_candidates import existing_payload_tests
+from app.services.repository.zip_security import inspect_repo_zip_bytes
+from app.services.spec.normalizer import build_service_spec_bundle
+from evaluation.enterprise.measure import mounted
+from tests.unit.test_gap_matcher_audit_regressions import _match
+from tests.unit.test_plan_self_review import MemoryLedger
 
 ROOT = Path(__file__).parent
 
 
-def replay(tmp, provider, *, model=None, call_limit=None, token_limit=None, telemetry=None):
+def replay(tmp: Path, provider: AIProvider, *, model: str | None=None, call_limit: int | None=None, token_limit: int | None=None, telemetry: dict[str, Any] | None=None) -> dict[str, Any]:
     """No live CLI. External adapters require explicit limits and caller-side spend approval."""
     from tests.unit.test_gap_matcher_audit_regressions import _assert_provenance
 
-    if type(provider) is not api.MockAIProvider and not (
+    if type(provider) is not MockAIProvider and not (
         model
         and isinstance(call_limit, int)
         and 1 <= call_limit <= 6
@@ -33,7 +59,7 @@ def replay(tmp, provider, *, model=None, call_limit=None, token_limit=None, tele
     for name, digest in pins.items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
             raise ValueError(name)
-    conf = api.Settings(_env_file=None, storage_root=tmp)
+    conf = Settings(_env_file=None, storage_root=tmp)
     if model:
         conf.ai_model = model
     if call_limit is not None:
@@ -48,14 +74,14 @@ def replay(tmp, provider, *, model=None, call_limit=None, token_limit=None, tele
                 archive.writestr(ZipInfo(f.relative_to(folder).as_posix()), f.read_bytes())
     raw = (tmp / path).read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
-    repo = str(api.uuid.uuid5(api.uuid.NAMESPACE_URL, sha))
+    repo = str(uuid.uuid5(uuid.NAMESPACE_URL, sha))
     data = (ROOT / "depot.json").read_bytes()
-    _, document = api.extract_openapi_document(data, source_id="depot", filename="depot.json")
-    spec = api.build_service_spec_bundle(
+    _, document = extract_openapi_document(data, source_id="depot", filename="depot.json")
+    spec = build_service_spec_bundle(
         parsed_results=[document], doc_bundle_hash=hashlib.sha256(data).hexdigest()
     )
     root = tmp / "src"
-    inspect = api.inspect_repo_zip_bytes(
+    inspect = inspect_repo_zip_bytes(
         raw,
         max_archive_bytes=conf.max_repo_upload_bytes,
         max_archive_entries=conf.max_repo_archive_entries,
@@ -66,24 +92,24 @@ def replay(tmp, provider, *, model=None, call_limit=None, token_limit=None, tele
         extract_dir=root,
     )
     manifest = {f.relative_path: f.sha256 for f in inspect.included_files}
-    composer = api.inspect_composer_manifest(root, repo_source_id=repo, evidence_prefix=".")
-    config = api.inspect_static_config_files(
+    composer = inspect_composer_manifest(root, repo_source_id=repo, evidence_prefix=".")
+    config = inspect_static_config_files(
         root, included_paths=sorted(manifest), repo_source_id=repo
     )
-    with api.mounted(root, conf) as runner:
-        ast = api.scan_repository(
+    with mounted(root, conf) as runner:
+        ast = scan_repository(
             runner,
             conf,
-            case_id=api.uuid.uuid4(),
+            case_id=uuid.uuid4(),
             root=root,
             manifest=manifest,
             target=composer.parser_target_version,
-            job_id=api.uuid.uuid4(),
+            job_id=uuid.uuid4(),
             attempt=1,
             check=lambda: None,
             progress=lambda *_: None,
         )
-    cap = api.select_framework_adapter(
+    cap = select_framework_adapter(
         ast_result=ast, composer=composer, config_result=config
     ).build_capability_map(
         repo_source_id=repo,
@@ -94,14 +120,14 @@ def replay(tmp, provider, *, model=None, call_limit=None, token_limit=None, tele
         composer=composer,
         config_result=config,
     )
-    api.attach_index(cap, ast, inspect)
-    matrix = api._match(spec, cap, rules_version=conf.gap_rules_version)
+    attach_index(cap, ast, inspect)
+    matrix = _match(spec, cap, rules_version=conf.gap_rules_version)
     _assert_provenance(matrix, spec, cap, {"depot"})
-    facts = api.build_plan_facts(spec, matrix, cap, set(manifest))
-    sources = api.read_planning_sources(conf, path, cap, manifest)
-    auto = api.existing_payload_tests(facts, cap, frozenset(), sources)
-    facts = api.with_developer_guidance(facts, cap, spec, sources, auto)
-    context = api.build_secure_planning_context(
+    facts = build_plan_facts(spec, matrix, cap, set(manifest))
+    sources = read_planning_sources(conf, path, cap, manifest)
+    auto = existing_payload_tests(facts, cap, frozenset(), sources)
+    facts = with_developer_guidance(facts, cap, spec, sources, auto)
+    context = build_secure_planning_context(
         integration_title=spec.title,
         integration_goal="Match the provider contract",
         spec=spec,
@@ -113,7 +139,7 @@ def replay(tmp, provider, *, model=None, call_limit=None, token_limit=None, tele
         developer_guidance=facts.guidance,
         context_version="review-v3",
     )
-    ledger = api.MemoryLedger()
+    ledger = MemoryLedger()
     from app.services.ai.review_coordinator import ReviewStoppedError
 
     compiled = []
@@ -129,10 +155,10 @@ def replay(tmp, provider, *, model=None, call_limit=None, token_limit=None, tele
     class Measured:
         provider_name = provider.provider_name
 
-        def generate_structured_json(self, request):
+        def generate_structured_json(self, request: AIRequest) -> AIResponse:
             from time import perf_counter
 
-            entry = {
+            entry: dict[str, Any] = {
                 "provider": self.provider_name,
                 "model": request.model,
                 "version": request.metadata.get("prompt_template_version"),
@@ -150,19 +176,19 @@ def replay(tmp, provider, *, model=None, call_limit=None, token_limit=None, tele
                 if telemetry is not None:
                     telemetry["calls"].append(entry)
 
-    def compile_one(d):
-        proposal = api.compile_reviewed_plan(d, facts, discovered_tests=auto)
+    def compile_one(d: IntegrationPlanDraft) -> IntegrationPlanDraft:
+        proposal = compile_reviewed_plan(d, facts, discovered_tests=auto)
         compiled.append(proposal)
         return proposal
 
     try:
-        draft = api.coordinate_plan_review(
+        draft = coordinate_plan_review(
             provider=Measured(),
             settings=conf,
             facts=facts,
             compile_plan=compile_one,
-            template=api.build_default_prompt_registry().get(
-                "integration_plan_draft", version=api.REVIEWED_PLAN_PROMPT_VERSION
+            template=build_default_prompt_registry().get(
+                "integration_plan_draft", version=REVIEWED_PLAN_PROMPT_VERSION
             ),
             context=context,
             check_abort=lambda: None,
@@ -187,9 +213,9 @@ if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir()
     with tempfile.TemporaryDirectory() as d:
-        telemetry = {}
+        telemetry: dict[str, Any] = {}
         try:
-            result = replay(Path(d), api.MockAIProvider(), telemetry=telemetry)
+            result = replay(Path(d), MockAIProvider(), telemetry=telemetry)
         finally:
             (out / "telemetry.json").write_text(json.dumps(telemetry, indent=2), encoding="utf8")
         for name, value in result.items():

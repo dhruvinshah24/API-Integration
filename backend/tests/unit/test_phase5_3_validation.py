@@ -1,7 +1,11 @@
 """Validation guardrails independent of Docker availability."""
+from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
+
+import pytest
 
 from app.core.config import Settings
 from app.services.analysis.ast_runner import AstOutputLimitExceededError
@@ -36,13 +40,15 @@ def test_sandbox_command_keeps_only_one_read_only_bind(tmp_path: Path) -> None:
     assert arguments[-2:] == ["lint", "/workspace/app/File.php"]
 
 
-def test_output_limits_return_only_safe_metadata(tmp_path: Path, monkeypatch) -> None:
+def test_output_limits_return_only_safe_metadata(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     sandbox = PhpValidationSandbox(Settings())
     removed = []
     monkeypatch.setattr(sandbox, "docker", lambda: [sys.executable])
     monkeypatch.setattr(sandbox, "_remove", lambda _docker, name: removed.append(name))
 
-    def exceed(*args, **kwargs) -> None:
+    def exceed(*args: object, **kwargs: Any) -> None:
         kwargs["on_terminate"]()
         raise AstOutputLimitExceededError("canary must never reach results")
 

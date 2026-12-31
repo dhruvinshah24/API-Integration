@@ -1,4 +1,4 @@
-"""Safe worker-side PDF text, heading, table, and scanned-doc detector using pdfplumber."""
+"""Safe worker-side PDF text, heading, table, and scanned-doc detector using pdfminer.six."""
 
 from __future__ import annotations
 
@@ -7,15 +7,16 @@ import statistics
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from itertools import islice
 from typing import Any
 
-import pdfplumber
 from pdfminer.pdfdocument import PDFEncryptionError, PDFPasswordIncorrect
-from pdfminer.pdfparser import PDFSyntaxError
-from pdfplumber.utils.exceptions import PdfminerException
+from pdfminer.pdfpage import PDFPage
+from pdfminer.psexceptions import PSException
 
 from app.core.errors import ValidationDomainError
 from app.services.ingestion.openapi_parser import ParsedDocSection
+from app.services.ingestion.pdf_layout import Layout, read_layout
 
 _MAX_MAGIC_SCAN_BYTES = 1024
 _MONO_FONT_HINTS = ("courier", "mono", "consolas", "menlo", "code", "fixed")
@@ -81,12 +82,12 @@ def _group_words_into_lines(words: list[dict[str, Any]]) -> list[list[dict[str, 
 
 
 def _extract_heading_and_formatted_text(
-    page: Any,
+    page: Layout,
     *,
     page_number: int,
 ) -> tuple[str, str]:
     """Extract readable text preserving headings, monospace code blocks, and tables."""
-    words_raw = page.extract_words(extra_attrs=["size", "fontname"]) or []
+    words_raw = page.words
     sizes = [float(w["size"]) for w in words_raw if isinstance(w.get("size"), int | float)]
     median_size = statistics.median(sizes) if sizes else 0.0
 
@@ -135,14 +136,8 @@ def _extract_heading_and_formatted_text(
 
         if in_code_block:
             body_lines.append("```")
-    else:
-        raw_text = page.extract_text() or ""
-        for raw_line in raw_text.splitlines():
-            cleaned = raw_line.strip()
-            if cleaned:
-                body_lines.append(cleaned)
 
-    tables_markdown = _format_tables_markdown(page.extract_tables() or [])
+    tables_markdown = _format_tables_markdown(page.tables())
     if tables_markdown:
         body_lines.extend(tables_markdown)
 
@@ -198,8 +193,9 @@ def extract_pdf_document(
     started = time.monotonic()
 
     try:
-        with pdfplumber.open(io.BytesIO(raw_bytes)) as pdf:
-            page_count = len(pdf.pages)
+        with io.BytesIO(raw_bytes) as stream:
+            pages = list(islice(PDFPage.get_pages(stream, caching=False), max_pages + 1))
+            page_count = len(pages)
             if page_count == 0:
                 raise ValidationDomainError("PDF document contains zero pages.")
             if page_count > max_pages:
@@ -213,7 +209,7 @@ def extract_pdf_document(
             total_alnum_chars = 0
             total_images = 0
 
-            for idx, page in enumerate(pdf.pages):
+            for idx, source in enumerate(pages):
                 if abort_check is not None:
                     abort_check()
                 if (time.monotonic() - started) >= timeout_seconds:
@@ -222,7 +218,8 @@ def extract_pdf_document(
                     )
 
                 page_number = idx + 1
-                total_images += len(page.images or [])
+                page = read_layout(source, max_page_chars, page_number)
+                total_images += page.images
                 heading, page_text = _extract_heading_and_formatted_text(
                     page,
                     page_number=page_number,
@@ -259,16 +256,7 @@ def extract_pdf_document(
         raise ValidationDomainError(
             "Encrypted or password-protected PDFs cannot be parsed."
         ) from exc
-    except PdfminerException as exc:
-        inner = exc.args[0] if exc.args else exc.__cause__
-        if isinstance(inner, (PDFPasswordIncorrect, PDFEncryptionError)):
-            raise ValidationDomainError(
-                "Encrypted or password-protected PDFs cannot be parsed."
-            ) from exc
-        raise ValidationDomainError(
-            f"Malformed or unreadable PDF document: {inner or exc}"
-        ) from exc
-    except (PDFSyntaxError, ValueError, TypeError, KeyError, RuntimeError, OSError) as exc:
+    except (PSException, ValueError, TypeError, KeyError, RuntimeError, OSError) as exc:
         raise ValidationDomainError(f"Malformed or unreadable PDF document: {exc}") from exc
 
     avg_alnum_per_page = total_alnum_chars / page_count

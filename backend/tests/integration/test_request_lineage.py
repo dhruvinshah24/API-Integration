@@ -1,27 +1,33 @@
 """Offline Laravel receiver and callback integration controls."""
+from __future__ import annotations
 
 import hashlib
 import io
 import zipfile
+from typing import Any, NoReturn
 from uuid import uuid4
 
 import pytest
-from tree_sitter import Parser
+from tree_sitter import Node, Parser
 
 from app.core.config import Settings
-from app.services.ai.operation_packets import package_operations
+from app.schemas.capability_map import CapabilityMap, PhpAstScannerResult
+from app.services.ai.base import AIRequest
+from app.services.ai.operation_packets import SectionStore, package_operations
+from app.services.analysis import (
+    inspect_composer_manifest,
+    select_framework_adapter,
+)
 from app.services.analysis.batches import scan_repository
 from app.services.analysis.lifecycle import PHP as LANGUAGE
 from app.services.analysis.lifecycle import src, walk
+from app.services.analysis.repository_index import attach_index
 from app.services.analysis.request_lineage import fields, nested_fields, option_fields, origin
+from app.services.planning.plan_review import PlanFacts
 from app.services.planning.request_evidence import condition, destination
-from app.worker.handlers.analyse_repo import (
-    attach_index,
-    inspect_composer_manifest,
-    inspect_repo_zip_bytes,
-    select_framework_adapter,
-)
+from app.services.repository.zip_security import inspect_repo_zip_bytes
 from evaluation.enterprise.measure import mounted
+from tests.fixtures_typed import required, sparse
 
 PHP = r"""<?php
 namespace Depot;
@@ -51,7 +57,7 @@ final class Board {
 
 
 @pytest.fixture(scope="module")
-def data(tmp_path_factory):
+def data(tmp_path_factory: pytest.TempPathFactory) -> tuple[PhpAstScannerResult, CapabilityMap]:
     root = tmp_path_factory.mktemp("lineage")
     s = Settings(_env_file=None)
     repo = str(uuid4())
@@ -102,9 +108,12 @@ def data(tmp_path_factory):
     return ast, cap
 
 
-def test_scoped_query_and_payload(data):
+def test_scoped_query_and_payload(data: tuple[PhpAstScannerResult, CapabilityMap]) -> None:
     _, cap = data
-    traces = {c.caller_symbol.split("::")[-1]: c.request_trace for c in cap.external_http_clients}
+    traces = {
+        required(c.caller_symbol).split("::")[-1]: required(c.request_trace)
+        for c in cap.external_http_clients
+    }
     a = traces["load"]
     assert a.digest == a.compute_digest()
     assert [(s.name, s.location) for s in a.slots] == [("limit", "query"), ("pick", "query")]
@@ -118,20 +127,20 @@ def test_scoped_query_and_payload(data):
     assert changed.digest != changed.compute_digest()
 
 
-def test_async_not_synchronous(data):
-    index = data[1].repository_index
+def test_async_not_synchronous(data: tuple[PhpAstScannerResult, CapabilityMap]) -> None:
+    index = required(data[1].repository_index)
     assert any("after-commit" in x for x in index.scheduling_sites)
     assert any("listener registration" in x for x in index.scheduling_sites)
     assert not any(e.target.endswith("::handle") for e in index.edges)
 
 
-def expr(code):
+def expr(code: str) -> Node:
     tree = Parser(LANGUAGE).parse(("<?php " + code + ";").encode())
     return tree.root_node.named_children[-1].named_children[0]
 
 
 @pytest.mark.parametrize("lib", ["symfony_http_client", "guzzle"])
-def test_options(lib):
+def test_options(lib: str) -> None:
     options = expr(
         "['query'=>['part'=>1],'headers'=>['part'=>2,'Authorization'=>'secret'],'json'=>['part'=>3],'multipart'=>[['name'=>'scan','contents'=>$file]]]"
     )
@@ -145,14 +154,14 @@ def test_options(lib):
 @pytest.mark.parametrize(
     "code,value", [("['a'=>1]+['a'=>2]", "1"), ("array_merge(['a'=>1],['a'=>2])", "2")]
 )
-def test_precedence(code, value):
+def test_precedence(code: str, value: str) -> None:
     assert src(fields(expr(code))["a"]) == value
     assert not fields(expr("['a'=>1,...$unknown]"))
     assert "a.b" in nested_fields(expr("['a'=>['b'=>1]]"))
 
 
 @pytest.mark.parametrize("a,b", [(1, 2), (2, 1), (2, 2)])
-def test_alternatives(a, b):
+def test_alternatives(a: str, b: str) -> None:
     text = "<?php class Desk {function send(){" + (
         f"if ($x) {{$q=['a'=>{a}];}} else {{$q=['a'=>{b}];}} return fetch($q);}}}}"
     )
@@ -174,17 +183,20 @@ def test_alternatives(a, b):
         "https://p.org/../a",
     ],
 )
-def test_origin_isolation(bad):
+def test_origin_isolation(bad: str) -> None:
     assert destination("https://p.org/a") != destination(bad)
 
 
-def test_conditions_and_packet_integrity():
+def test_conditions_and_packet_integrity() -> None:
     assert "commercial" in condition("Only required for commercial subscriptions.")
     assert "Confirm" in condition("Required if configured.")
     assert not condition("This is optional.")
 
-    class Stale:
-        def load(self, *a):
+    class Stale(SectionStore):
+        def __init__(self) -> None:
+            pass
+
+        def load(self, key: str, limit: int) -> dict[str, Any]:
             return {"rows": [{"requirement_id": "r", "status": "missing"}], "catalog": {}}
 
     with pytest.raises(ValueError, match="checkpoint"):
@@ -193,8 +205,7 @@ def test_conditions_and_packet_integrity():
         )
 
 
-def test_no_unsafe_retry_and_budget_at_boundary():
-    from types import SimpleNamespace
+def test_no_unsafe_retry_and_budget_at_boundary() -> None:
 
     from app.services.ai.base import AITimeoutError
     from app.services.ai.context_builder import BuiltPlanningContext
@@ -206,11 +217,11 @@ def test_no_unsafe_retry_and_budget_at_boundary():
     class OfflineTimeout(MockAIProvider):
         attempts = 0
 
-        def generate_structured_json(self, request):
+        def generate_structured_json(self, request: AIRequest) -> NoReturn:
             self.attempts += 1
             raise AITimeoutError("synthetic timeout")
 
-    def attempt(length):
+    def attempt(length: int) -> tuple[int, int]:
         provider = OfflineTimeout()
         provider.provider_name = "offline-test"
         context = BuiltPlanningContext(
@@ -232,7 +243,7 @@ def test_no_unsafe_retry_and_budget_at_boundary():
             coordinate_plan_review(
                 provider=provider,
                 settings=Settings(_env_file=None, ai_max_context_chars=32000),
-                facts=SimpleNamespace(guidance={}),
+                facts=sparse(PlanFacts, guidance={}),
                 compile_plan=lambda d: d,
                 template=build_default_prompt_registry().get(
                     "integration_plan_draft", version=REVIEWED_PLAN_PROMPT_VERSION

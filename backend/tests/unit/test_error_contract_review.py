@@ -1,19 +1,22 @@
+from __future__ import annotations
+
 from types import SimpleNamespace as Obj
 
 import pytest
 
 from app.services.ai.review_findings import CriticReply, ReviewPacket, verify_critique
 from app.services.planning.error_contracts import error_contract, runtime_question
-from app.services.planning.plan_review import declared_runner
+from app.services.planning.plan_review import PlanFacts, declared_runner
+from tests.fixtures_typed import sparse
 
 
-def test_runner_requires_unambiguous_declaration():
+def test_runner_requires_unambiguous_declaration() -> None:
     assert declared_runner({"phpunit/phpunit"}) == "PHPUnit"
     assert declared_runner({"phpunit/phpunit", "pestphp/pest"}) is None
     assert declared_runner({"laravel/framework"}) is None
 
 
-def contract():
+def contract() -> PlanFacts:
     op = ("GET", "/files/{*}")
     schema = {
         "type": "object",
@@ -33,7 +36,7 @@ def contract():
     response = Obj(
         status_code="404", is_error=True, schemas_by_content_type={"application/json": schema}
     )
-    return Obj(
+    return sparse(PlanFacts,
         operation_keys={"R": op},
         human_decisions={},
         actionable={"R": Obj(service_spec_fact=fact)},
@@ -51,15 +54,16 @@ def contract():
         ("norm_path", "/different"),
     ],
 )
-def test_schema_must_match_operation_status_and_media(key, value):
+def test_schema_must_match_operation_status_and_media(key: str, value: object) -> None:
     facts = contract()
     facts.actionable["R"].service_spec_fact.details_json[key] = value
     assert error_contract(facts, "R") is None
 
 
-def test_preserve_specific_question_and_undocumented_uncertainty():
+def test_preserve_specific_question_and_undocumented_uncertainty() -> None:
     facts = contract()
     known = error_contract(facts, "R")
+    assert known is not None
     assert "GET /files/{file_id} HTTP 404" in known and "reason (string)" in known
     specific = "Does the caller preserve the previous file state?"
     assert runtime_question(known, specific).endswith(specific)
@@ -67,7 +71,7 @@ def test_preserve_specific_question_and_undocumented_uncertainty():
     assert error_contract(facts, "R") is None
 
 
-def test_empty_critic_cannot_clear_known_schema_or_unverified_runner():
+def test_empty_critic_cannot_clear_known_schema_or_unverified_runner() -> None:
     known = error_contract(contract(), "R")
     bad = "What exact error structure is returned on 404?"
     packet = ReviewPacket(
@@ -98,6 +102,7 @@ def test_empty_critic_cannot_clear_known_schema_or_unverified_runner():
         "runner_mismatch",
     }
     assert any(i.kind == "missing_reference" for i in issues)
+    assert known is not None
     fixed = runtime_question(known, bad)
     assert "reason (string)" in fixed and "malformed" in fixed and bad not in fixed
     packet.final_questions["R"] = [fixed]

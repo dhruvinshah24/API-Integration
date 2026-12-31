@@ -1,14 +1,19 @@
 """Offline plan quality controls for the CedarDispatch, Trailhead and NexaMart patterns."""
+from __future__ import annotations
+
 from uuid import uuid4
 
 import pytest
 
+from app.schemas.capability_map import CapabilityMap
+from app.schemas.documentation import ServiceSpec
 from app.services.ai.base import AIProvenanceError
 from app.services.ai.review_findings import inspect_packet, project_review
 from app.services.planning.developer_guide import with_developer_guidance
 from app.services.planning.plan_compiler import compile_reviewed_plan
-from app.services.planning.plan_review import build_plan_facts, validate_plan_review
+from app.services.planning.plan_review import PlanFacts, build_plan_facts, validate_plan_review
 from app.services.planning.test_candidates import existing_payload_tests
+from tests.fixtures_typed import required
 from tests.unit.test_gap_matcher_audit_regressions import _match
 from tests.unit.test_mixed_source_plan_accuracy import _draft
 from tests.unit.test_phase4_1_gap_matrix import _code_ev, _make_base_cap, _make_base_spec
@@ -18,7 +23,12 @@ OWNER = "app/Http/Controllers/FlowController.php"
 CLIENT = "app/Integrations/ProviderClient.php"
 
 
-def _inputs(operation="reservations", method="reserve", field="priority", arg="priority"):
+def _inputs(
+    operation: str = "reservations",
+    method: str = "reserve",
+    field: str = "priority",
+    arg: str = "priority",
+) -> tuple[ServiceSpec, CapabilityMap, PlanFacts, dict[str, str], str]:
     repo = str(uuid4())
     symbol = "App\\Integrations\\ProviderClient::" + method
     target = "https://api.demopay.test/v1/" + operation
@@ -30,7 +40,7 @@ def _inputs(operation="reservations", method="reserve", field="priority", arg="p
     endpoint.auth_scheme_names = []
     choices = {"priority": ["standard", "rush"], "service_level": ["standard", "express"]}
     prop = {"type": "string", **({"enum": choices[field]} if field in choices else {})}
-    endpoint.request_body.schemas_by_content_type["application/json"] = {
+    required(endpoint.request_body).schemas_by_content_type["application/json"] = {
         "type": "object", "required": ["reference", field],
         "properties": {"reference": {"type": "string"}, field: prop},
     }
@@ -76,12 +86,15 @@ def _inputs(operation="reservations", method="reserve", field="priority", arg="p
     ("reservations", "reserve", "priority", "priority", "rush"),
     ("payments", "createPayment", "currency", "order", None),
 ])
-def test_first_plan_only_changes_the_missing_mapping(operation, method, field, arg, expected):
+def test_first_plan_only_changes_the_missing_mapping(
+    operation: str, method: str, field: str, arg: str, expected: str
+) -> None:
     spec, cap, facts, sources, rid = _inputs(operation, method, field, arg)
     tests = existing_payload_tests(facts, cap, frozenset(), sources)
     facts = with_developer_guidance(facts, cap, spec, sources, tests)
     plan = compile_reviewed_plan(_draft(), facts, discovered_tests=tests)
     review = plan.plan_review
+    assert review is not None
     assert {x.requirement_id for x in review.dispositions} == set(facts.actionable)
     [step] = review.steps
     [scope] = step.scope
@@ -110,7 +123,7 @@ def test_first_plan_only_changes_the_missing_mapping(operation, method, field, a
 
 
 @pytest.mark.parametrize("case", ["method", "url", "missing", "ambiguous", "pest", "caller"])
-def test_uncertain_or_unrelated_test_never_adds_file_authority(case):
+def test_uncertain_or_unrelated_test_never_adds_file_authority(case: str) -> None:
     spec, cap, facts, sources, rid = _inputs()
     [test] = cap.http_fake_tests
     if case == "method":
@@ -137,7 +150,7 @@ def test_uncertain_or_unrelated_test_never_adds_file_authority(case):
         assert "Multiple calls" in facts.guidance[rid].related[0]
 
 
-def test_request_header_and_body_remain_distinct_and_scoped():
+def test_request_header_and_body_remain_distinct_and_scoped() -> None:
     spec, cap, _, sources, _ = _inputs()
     from app.schemas.documentation import EndpointSpec
 
@@ -156,7 +169,7 @@ def test_request_header_and_body_remain_distinct_and_scoped():
                for v in guide.testing)
 
 
-def test_saved_summary_and_document_sources_must_match_the_verified_step():
+def test_saved_summary_and_document_sources_must_match_the_verified_step() -> None:
     spec, cap, facts, sources, _ = _inputs()
     facts = with_developer_guidance(facts, cap, spec, sources, ())
     plan = compile_reviewed_plan(_draft(), facts)
@@ -167,7 +180,7 @@ def test_saved_summary_and_document_sources_must_match_the_verified_step():
         validate_plan_review(plan, facts)
 
 
-def test_commented_out_or_wrong_class_test_cannot_be_authorized():
+def test_commented_out_or_wrong_class_test_cannot_be_authorized() -> None:
     spec, cap, facts, sources, _ = _inputs()
     tests = existing_payload_tests(facts, cap, frozenset(), sources)
     assert len(tests) == 1

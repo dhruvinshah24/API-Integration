@@ -4,12 +4,16 @@ from __future__ import annotations
 
 import base64
 import json
-import subprocess
 import uuid
 
 from app.core.config import Settings
 from app.core.errors import ValidationDomainError
 from app.schemas.ai import SupportingTestScope
+from app.services.analysis.ast_runner import (
+    AstOutputLimitExceededError,
+    AstRunnerTransientError,
+    run_bounded_subprocess,
+)
 from app.services.php_validation_sandbox import PhpValidationSandbox
 
 _INSPECT = r"""
@@ -111,7 +115,7 @@ def verify_supporting_test_source(
     name = f"iap-test-scope-{uuid.uuid4().hex}"
     try:
         docker = PhpValidationSandbox.docker()
-        result = subprocess.run(  # noqa: S603
+        result = run_bounded_subprocess(
             [
                 *docker, "run", "--rm", "--pull=never", "--name", name, "-i", "--network=none",
                 "--read-only", "--ipc=none", "--user=65532:65532", "--cap-drop=ALL",
@@ -119,13 +123,15 @@ def verify_supporting_test_source(
                 "--cpus=0.5", "--pids-limit=32", "--log-driver=none",
                 "--entrypoint=php", settings.php_ast_image, "-r", _INSPECT,
             ],
-            input=payload, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            timeout=settings.repo_parse_timeout_seconds, check=False,
+            input_bytes=payload,
+            timeout_seconds=settings.repo_parse_timeout_seconds,
+            max_stdout_bytes=4096,
+            max_stderr_bytes=4096,
+            on_terminate=lambda: PhpValidationSandbox._remove(docker, name),
         )
-    except subprocess.TimeoutExpired as exc:
-        PhpValidationSandbox._remove(docker, name)
+    except AstRunnerTransientError as exc:
         raise ValidationDomainError("Supporting test source inspection timed out.") from exc
-    except OSError as exc:
+    except (OSError, AstOutputLimitExceededError) as exc:
         raise ValidationDomainError("Supporting test source inspection is unavailable.") from exc
     if result.returncode == 65:
         raise ValidationDomainError(

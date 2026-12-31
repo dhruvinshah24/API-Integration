@@ -1,16 +1,23 @@
 """Regression controls for data from external contracts, source and provider output."""
+from __future__ import annotations
 
 import json
 import re
 from dataclasses import replace
 from hashlib import sha256
+from typing import Any
 
 import pytest
 
 from app.schemas.capability_map import CapabilityMap
 from app.schemas.documentation import EndpointSpec, ServiceSpec
+from app.schemas.planning import GapMatrix
 from app.services.ai.base import AIProvenanceError, AIRequest, AISchemaValidationError
-from app.services.ai.context_builder import _select_operation_notes, build_secure_planning_context
+from app.services.ai.context_builder import (
+    BuiltPlanningContext,
+    _select_operation_notes,
+    build_secure_planning_context,
+)
 from app.services.ai.mock_provider import MockAIProvider
 from app.services.ai.prompts import REVIEWED_PLAN_PROMPT_VERSION, build_default_prompt_registry
 from app.services.ai.runner import _build_repair_user_content
@@ -20,7 +27,7 @@ from app.services.ingestion.openapi_parser import extract_openapi_document
 from app.services.ingestion.pdf_parser import extract_pdf_document
 from app.services.planning.gap_matcher import GapMatcher
 from app.services.planning.plan_compiler import compile_reviewed_plan
-from app.services.planning.plan_review import build_plan_facts
+from app.services.planning.plan_review import PlanFacts, build_plan_facts
 from app.services.spec.enrichment import enrich_from_markdown_result, enrich_from_pdf_result
 from app.services.spec.normalizer import build_service_spec_bundle
 from tests.unit.test_pdf_parser import build_synthetic_pdf
@@ -34,7 +41,9 @@ _FILE = "src/Orders.php"
 _BLOCK = re.compile(r'<untrusted_source_data id="([^"]+)">\n(.*?)\n</untrusted_source_data>', re.S)
 
 
-def _build_context(spec: ServiceSpec, *, php_excerpt: str = ""):
+def _build_context(
+    spec: ServiceSpec, *, php_excerpt: str = ""
+) -> tuple[GapMatrix, PlanFacts, BuiltPlanningContext]:
     cap = CapabilityMap.model_validate({
         "repo_source_id": "repo", "snapshot_hash": sha256(b"fixture").hexdigest(),
         "framework_detection": {"primary_framework": "generic_php"},
@@ -67,7 +76,7 @@ def _build_context(spec: ServiceSpec, *, php_excerpt: str = ""):
     return matrix, facts, context
 
 
-def _blocks(content: str) -> dict:
+def _blocks(content: str) -> dict[str, Any]:
     assert not _BLOCK.sub("", content).strip()
     return {
         key: json.loads(data.removeprefix("PLANNING_BRIEF_JSON: "))

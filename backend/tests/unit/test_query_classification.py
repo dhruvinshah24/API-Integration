@@ -1,27 +1,36 @@
 """Offline contract checks for static bindings vs optional query inputs."""
+from __future__ import annotations
 
 from types import SimpleNamespace as Stub
 
 import pytest
 
-from app.schemas.capability_map import RequestSlot, RequestTrace
-from app.schemas.documentation import ParameterSpec
+from app.schemas.capability_map import (
+    CapabilityMap,
+    CodeEvidenceRef,
+    RequestSlot,
+    RequestTrace,
+)
+from app.schemas.documentation import ParameterSpec, ServiceSpec
+from app.schemas.planning import GapItem
 from app.services.ingestion.openapi_parser import extract_openapi_document
 from app.services.planning.request_evidence import mapped, project
+from app.services.planning.requirement_extractor import CanonicalRequirement
+from tests.fixtures_typed import sparse
 
 
 @pytest.mark.parametrize(
     "conditional,choices,expected",
     [(False, ["day"], True), (True, ["day"], False), (False, ["week"], False)],
 )
-def test_static_defaults(conditional, choices, expected):
+def test_static_defaults(conditional: bool, choices: list[str], expected: bool) -> None:
     slot = RequestSlot.model_construct(
         name="period",
         location="query",
         config_key="schedule.period",
         values=["day"],
         transform="string cast",
-        evidence=[object()],
+        evidence=[sparse(CodeEvidenceRef)],
         conditional=conditional,
     )
     p = ParameterSpec(
@@ -31,7 +40,7 @@ def test_static_defaults(conditional, choices, expected):
 
 
 @pytest.mark.parametrize("explode", ["false", "true"])
-def test_array_encoding(explode):
+def test_array_encoding(explode: str) -> None:
     _, spec = extract_openapi_document(
         (
             """openapi: 3.0.3
@@ -58,7 +67,7 @@ paths:
         location="query",
         transform="comma-joined list",
         values=["price"],
-        evidence=[object()],
+        evidence=[sparse(CodeEvidenceRef)],
     )
     assert mapped(slot, p) is (explode == "false")
 
@@ -72,7 +81,9 @@ paths:
         (False, "Required when imported.", "requires_investigation"),
     ],
 )
-def test_optional_does_not_grant_coverage_or_hide_conditions(required, description, expected):
+def test_optional_does_not_grant_coverage_or_hide_conditions(
+    required: bool, description: str, expected: str
+) -> None:
     param = Stub(
         name="region",
         location="query",
@@ -89,12 +100,12 @@ def test_optional_does_not_grant_coverage_or_hide_conditions(required, descripti
     )
     trace.digest = trace.compute_digest()
     client = Stub(call_site_id="x", request_trace=trace)
-    req = Stub(
+    req = sparse(CanonicalRequirement,
         related_conflicts=[],
         metadata={"name": "region", "location": "query"},
         fact_ref=Stub(fact_key="GET /stock region"),
     )
-    item = Stub(
+    item = sparse(GapItem,
         status="requires_investigation",
         matching_rule_id="fallback",
         category="request_parameter",
@@ -104,6 +115,10 @@ def test_optional_does_not_grant_coverage_or_hide_conditions(required, descripti
         doc_evidence=param.evidence,
     )
     project(
-        Stub(endpoints=[ep]), Stub(external_http_clients=[client]), [req], [item], classify=True
+        sparse(ServiceSpec, endpoints=[ep]),
+        sparse(CapabilityMap, external_http_clients=[client]),
+        [req],
+        [item],
+        classify=True,
     )
     assert item.status == expected

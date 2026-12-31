@@ -18,9 +18,9 @@ from evaluation.score import execution_receipts, key, plan_score
 
 
 def run_counterexamples(
-    report: dict,
-    manifest: dict,
-    labels: dict[str, list[dict]],
+    report: dict[str, Any],
+    manifest: dict[str, Any],
+    labels: dict[str, list[dict[str, Any]]],
     sources: dict[str, set[str]],
     *,
     root: Path,
@@ -37,14 +37,14 @@ def run_counterexamples(
             "detail": detail,
         }
 
-    def item(case: str, fact: str) -> dict:
+    def item(case: str, fact: str) -> dict[str, Any]:
         return next(
             i
             for i in cases[case]["gap_matrix"]["items"]
             if i["service_spec_fact"]["fact_key"] == fact
         )
 
-    def statuses(case: str, *facts: str) -> dict:
+    def statuses(case: str, *facts: str) -> dict[str, Any]:
         return {fact: item(case, fact)["status"] for fact in facts}
 
     covered = "already_implemented"
@@ -133,7 +133,7 @@ def run_counterexamples(
     def draft(name: str) -> IntegrationPlanDraft:
         return IntegrationPlanDraft.model_validate(cases[name]["plan"]["draft"])
 
-    def score(name: str, candidate: IntegrationPlanDraft) -> dict:
+    def score(name: str, candidate: IntegrationPlanDraft) -> dict[str, Any]:
         return plan_score(
             labels[name], cases[name]["gap_matrix"]["items"], candidate, sources[name]
         )
@@ -222,9 +222,9 @@ def run_counterexamples(
     validate(pay, candidate)
     after = score(pay, candidate)
 
-    def dependency_met(scored: dict) -> bool:
+    def dependency_met(scored: dict[str, Any]) -> bool:
         return next(
-            d["satisfied"]
+            bool(d["satisfied"])
             for d in scored["dependencies"]
             if d["requirement"][1] == "GET /payments responses"
         )

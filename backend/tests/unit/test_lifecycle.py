@@ -1,21 +1,23 @@
 """In-memory source fixtures only. Neither PHP nor provider endpoints are executed."""
+from __future__ import annotations
 
 import pytest
-from tree_sitter import Parser
+from tree_sitter import Node, Parser
 
-from app.schemas.capability_map import CallerFlow, CapabilityMap
+from app.schemas.capability_map import CallerFlow, CapabilityMap, RuleOrigin
 from app.services.ai.review_findings import ReviewPacket, inspect_packet
 from app.services.analysis.lifecycle import PHP, body, extract, observe, src, walk
 from app.services.planning.lifecycle import protects
+from tests.fixtures_typed import sparse
 
 
-def parse(code):
+def parse(code: str) -> Node:
     root = Parser(PHP).parse(("<?php class Sample {" + code + "}").encode()).root_node
     assert not root.has_error
     return root
 
 
-def extract_rules(code, form=False):
+def extract_rules(code: str, form: bool=False) -> list[RuleOrigin]:
     cls = parse(code)
     local = {src(m.child_by_field_name("name")): m for m in walk(cls, "method_declaration")}
     constants = {
@@ -23,7 +25,7 @@ def extract_rules(code, form=False):
         for n in walk(cls, "const_element")
     }
     return extract(
-        CapabilityMap.model_construct(repo_source_id="repo"),
+        sparse(CapabilityMap, repo_source_id="repo"),
         "app/Input.php",
         "Sample::rules",
         local["rules"],
@@ -33,14 +35,14 @@ def extract_rules(code, form=False):
     )
 
 
-def flow_for(php):
+def flow_for(php: str) -> CallerFlow:
     f = CallerFlow(call_site_id="site", caller="A::f", routes=[], response="$r")
     m = next(walk(parse("function f(){" + php + "}"), "method_declaration"))
     observe(f, body(m))
     return f
 
 
-def test_shared_rule_provenance_and_enum_parameters():
+def test_shared_rule_provenance_and_enum_parameters() -> None:
     rules = extract_rules(
         """
         const LIMITS = ['required','integer','min:1','max:12'];
@@ -75,7 +77,7 @@ def test_shared_rule_provenance_and_enum_parameters():
         ("$v=$other;$v->validated();", False),
     ],
 )
-def test_enforcement(factory, consume, expected):
+def test_enforcement(factory: str, consume: str, expected: bool) -> None:
     [r] = extract_rules(
         "function rules(){$v="
         + factory
@@ -97,7 +99,7 @@ def test_enforcement(factory, consume, expected):
         ("required|in:north,south,west", False),
     ],
 )
-def test_compare_validated_field(rule, ok):
+def test_compare_validated_field(rule: str, ok: bool) -> None:
     [v] = extract_rules("function rules(){$in=$request->validate(['zone'=>'" + rule + "']);}")
     f = flow_for("")
     f.inputs = {"zone": v}
@@ -115,12 +117,12 @@ def test_compare_validated_field(rule, ok):
 
 
 @pytest.mark.parametrize("number", [200, 201, 204])
-def test_status_alone_never_validates_body(number):
+def test_status_alone_never_validates_body(number: int) -> None:
     f = flow_for(f"if($r->status()!=={number}){{return $r;}}return $r;")
     assert f.rejection_gate and f.status == str(number) and not f.fields and not f.saved
 
 
-def test_status_alias_and_nested_fields_are_observations_only():
+def test_status_alias_and_nested_fields_are_observations_only() -> None:
     f = flow_for(
         "$s=$r->status();$body=$r->json();if($s!==200){return $r;}$v=$body['data']['value'];"
     )
@@ -136,32 +138,32 @@ def test_status_alias_and_nested_fields_are_observations_only():
         ("return $r;", "returned response"),
     ],
 )
-def test_diagnostic_loss(failure, tag):
+def test_diagnostic_loss(failure: str, tag: str) -> None:
     f = flow_for("if($r->failed()){" + failure + "}")
     assert f.diagnostic.startswith(tag) and not f.saved
 
 
-def test_decoded_diagnostic_is_not_evidence_of_propagation():
+def test_decoded_diagnostic_is_not_evidence_of_propagation() -> None:
     f = flow_for("$code=$r->json('code');if(!$r->successful()){return false;}")
     assert "code" in f.fields and not f.saved and f.diagnostic == "generic"
 
 
-def test_distinct_response_not_credited():
+def test_distinct_response_not_credited() -> None:
     f = flow_for("if($other->status()!==200){return $r;}$v=$other->json('id');")
     assert not f.status and not f.fields
 
 
-def test_mutated_response_is_uncertain():
+def test_mutated_response_is_uncertain() -> None:
     f = flow_for("$r=$other;if($r->status()!==204){return $r;}")
     assert f.limitations and not f.status
 
 
-def test_successful_state_mutation_on_failure_is_not_safe():
+def test_successful_state_mutation_on_failure_is_not_safe() -> None:
     f = flow_for("if($r->status()!==201){$a->state='done';return $r;}return $r;")
     assert not f.rejection_gate and f.mutations == ["$a->state"]
 
 
-def test_numeric_string_guard_is_weak():
+def test_numeric_string_guard_is_weak() -> None:
     f = flow_for(
         "if($r->status()!==200||!is_numeric($r->json('depth'))){return $r;}"
         "$a->depth=$r->json('depth');return $r;"
@@ -169,7 +171,7 @@ def test_numeric_string_guard_is_weak():
     assert f.fields["depth"] == ["numeric", "numeric_only", "assigned:$a->depth"]
 
 
-def test_critic_does_not_clear_lifecycle_blocker():
+def test_critic_does_not_clear_lifecycle_blocker() -> None:
     packet = ReviewPacket.model_construct(
         scope={},
         dispositions={},

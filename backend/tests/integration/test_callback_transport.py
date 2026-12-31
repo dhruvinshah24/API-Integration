@@ -1,4 +1,5 @@
 """Independent callback controls. Parse PHP in isolation, never execute fixture code."""
+from __future__ import annotations
 
 import hashlib
 from uuid import uuid4
@@ -6,13 +7,15 @@ from uuid import uuid4
 import pytest
 
 from app.core.config import Settings
+from app.schemas.capability_map import CallbackLink, PhpAstScannerResult
 from app.services.analysis.batches import scan_repository
 from app.services.analysis.call_resolution import resolve_callbacks
 from evaluation.enterprise.measure import mounted
+from tests.fixtures_typed import required
 
 
 @pytest.fixture(scope="module")
-def scan(tmp_path_factory):
+def scan(tmp_path_factory: pytest.TempPathFactory) -> PhpAstScannerResult:
     root = tmp_path_factory.mktemp("callbacks")
     (root / "Gate.php").write_text(r"""<?php
 namespace Desk;
@@ -81,22 +84,25 @@ class Client {
         )
 
 
-def links(scan):
+def links(scan: PhpAstScannerResult) -> dict[str, CallbackLink]:
     return {x.site.caller: x for x in resolve_callbacks(scan, set(scan._snapshot), [])}
 
 
-def test_binding_and_return(scan):
+def test_binding_and_return(scan: PhpAstScannerResult) -> None:
     x = links(scan)["arrow"]
     assert x.status == "possible" and x.site.via == "container"
-    assert x.site.value.this_bound and x.site.value.captures[0].line == 6
-    assert x.site.position == 0 and x.invocation.position == 1
-    assert x.invocation.formal == "job" and x.invocation_path == "Gate.php"
-    assert x.invocation.guards and x.invocation.return_line == x.invocation.line
-    assert links(scan)["explicit"].site.value.captures[0].origin == "parameter"
-    assert not links(scan)["shadow"].site.value.captures
+    assert required(x.site.value).this_bound and required(x.site.value).captures[0].line == 6
+    assert x.site.position == 0 and required(x.invocation).position == 1
+    assert required(x.invocation).formal == "job" and x.invocation_path == "Gate.php"
+    assert (
+        required(x.invocation).guards
+        and required(x.invocation).return_line == required(x.invocation).line
+    )
+    assert required(links(scan)["explicit"].site.value).captures[0].origin == "parameter"
+    assert not required(links(scan)["shadow"].site.value).captures
 
 
-def test_escape_and_cardinality(scan):
+def test_escape_and_cardinality(scan: PhpAstScannerResult) -> None:
     facts = links(scan)
     assert not set(facts).intersection({"unused", "stale", "escaped", "secret", "dynamic"})
     assert "multiplicity" in facts["repeated"].reason
@@ -113,13 +119,13 @@ def test_escape_and_cardinality(scan):
         ("instance", "invokable", "__invoke"),
     ],
 )
-def test_legal_target(scan, name, kind, target):
+def test_legal_target(scan: PhpAstScannerResult, name: str, kind: str, target: str) -> None:
     x = links(scan)[name]
-    assert x.status == "possible" and x.site.value.kind == kind
+    assert x.status == "possible" and required(x.site.value).kind == kind
     assert x.target_symbol == "Desk\\Handler::" + target
 
 
-def test_bounds_and_ambiguity(scan):
+def test_bounds_and_ambiguity(scan: PhpAstScannerResult) -> None:
     clone = scan.model_copy(deep=True)
     clone.files.reverse()
     assert links(clone) == links(scan)
@@ -133,20 +139,20 @@ def test_bounds_and_ambiguity(scan):
     assert links(clone) == {}
 
 
-def test_offset_and_source_limits(scan):
+def test_offset_and_source_limits(scan: PhpAstScannerResult) -> None:
     clone = scan.model_copy(deep=True)
     client = next(f for f in clone.files if f.relative_path == "Client.php")
     arrow = next(s for s in client.callback_sites if s.caller == "arrow")
-    arrow.value.offset += 1
+    required(arrow.value).offset += 1
     assert links(clone)["arrow"].status == "unresolved"
     client.callback_limit = True
-    warnings = []
+    warnings: list[str] = []
     assert resolve_callbacks(clone, set(clone._snapshot), warnings) == []
     assert any("limit" in w for w in warnings)
     assert links(scan)["arrow"].status == "possible"
 
 
-def test_legacy_payload_has_no_new_empty_fields(scan):
+def test_legacy_payload_has_no_new_empty_fields(scan: PhpAstScannerResult) -> None:
     from app.schemas.capability_map import PhpParsedFileAst
 
     old = PhpParsedFileAst(relative_path="Plain.php", line_count=1).model_dump()

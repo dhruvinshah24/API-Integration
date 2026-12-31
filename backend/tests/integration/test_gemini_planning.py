@@ -1,8 +1,8 @@
 """Exercise the normal Gemini review coordinator over a mocked native HTTPS boundary."""
-
 import hashlib
 import json
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pytest
@@ -62,10 +62,10 @@ Route::post('/book', [BookingDesk::class, 'book']);
 Route::post('/close', [BookingDesk::class, 'close']);
 """)
 
-    def body(**fields: object) -> dict:
+    def body(**fields: object) -> dict[str, Any]:
         return {"type": "object", "required": list(fields), "properties": fields}
 
-    def content(schema: dict) -> dict:
+    def content(schema: dict[str, Any]) -> dict[str, Any]:
         return {"content": {"application/json": {"schema": schema}}}
 
     string = {"type": "string"}
@@ -129,7 +129,7 @@ Route::post('/close', [BookingDesk::class, 'close']);
         block = json.loads(text.split('id="scope_bindings">\n')[1].split("\n")[0])
         slots = block["requested_rows"]
         rows = list(slots.values())
-        reply = {"complexity": "low"}
+        reply: dict[str, Any] = {"complexity": "low"}
         for row in rows:
             edit = row["kind"] == "implementation"
             row.update(

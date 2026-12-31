@@ -1,26 +1,41 @@
 """Shared, offline regression cases for the reliability audit."""
+from __future__ import annotations
 
 import hashlib
 from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 from zipfile import ZipFile
 
 import pytest
 
 from app.core.config import Settings
+from app.schemas.capability_map import (
+    CapabilityMap,
+    CodeEvidenceRef,
+    PhpAstScannerResult,
+    RequestObservation,
+)
+from app.schemas.documentation import EndpointSpec, ServiceSpec
+from app.schemas.planning import GapItem, GapMatrix
 from app.services.ai.base import AIProvenanceError
+from app.services.execution_git import ExecutionGit
 from app.services.planning.developer_guide import read_planning_sources
+from app.services.planning.plan_review import PlanFacts
+from tests.fixtures_typed import sparse
 
 
-def _archive(tmp_path, names, path, digest=None):
+def _archive(
+    tmp_path: Path, names: list[str], path: str, digest: str | None = None
+) -> dict[str, str]:
     raw = BytesIO()
     body = b"<?php class Transport {}"
     with ZipFile(raw, "w") as archive:
         for name in names:
             archive.writestr(name, body)
     (tmp_path / "source.zip").write_bytes(raw.getvalue())
-    cap = SimpleNamespace(
+    cap = sparse(CapabilityMap,
         external_http_clients=[],
         coverage=SimpleNamespace(unresolved_dynamic_constructs=[]),
         repository_index=None,
@@ -34,7 +49,7 @@ def _archive(tmp_path, names, path, digest=None):
 
 
 @pytest.mark.parametrize("keep", [True, False])
-def test_physical_archive_member(tmp_path, keep):
+def test_physical_archive_member(tmp_path: Path, keep: bool) -> None:
     path = "app/Transport.php"
     member = "market-" + ("a" * 40) + "/" + path
     wanted = member if keep else path
@@ -44,49 +59,49 @@ def test_physical_archive_member(tmp_path, keep):
 @pytest.mark.parametrize(
     "names", [["../app/Transport.php"], ["app/Transport.php", "app/transport.php"]]
 )
-def test_invalid_paths_supply_no_context(tmp_path, names):
+def test_invalid_paths_supply_no_context(tmp_path: Path, names: list[str]) -> None:
     assert not _archive(tmp_path, names, "app/Transport.php")
 
 
-def test_zip_never_guesses_or_ignores_hash(tmp_path):
+def test_zip_never_guesses_or_ignores_hash(tmp_path: Path) -> None:
     with pytest.raises(AIProvenanceError):
         _archive(tmp_path, ["nested/app/Transport.php"], "app/Transport.php")
     with pytest.raises(AIProvenanceError):
         _archive(tmp_path, ["app/Transport.php"], "app/Transport.php", "0" * 64)
 
 
-def test_parser_setup_uses_default():
+def test_parser_setup_uses_default() -> None:
     readme = Path(__file__).resolve().parents[3] / "README.md"
     image = Settings.model_fields["php_ast_image"].default
     assert f"docker build -t {image} docker/php-ast-parser" in readme.read_text(encoding="utf8")
 
 
-def _sites(body, path="app/Bus.php"):
+def _sites(body: str, path: str="app/Bus.php") -> list[RequestObservation]:
     from app.services.analysis.site_evidence import collect_sites
 
     data = ("<?php\nuse Illuminate\\Support\\Facades\\Http;\n" + body).encode()
     return collect_sites({path: data}, {path: hashlib.sha256(data).hexdigest()}, "fixture")
 
 
-def test_receiver_origin_and_verb_are_separate():
+def test_receiver_origin_and_verb_are_separate() -> None:
     from app.services.planning.observation_review import aligns
 
     call = _sites(
         'function submit($id){Http::retry(2,10)->post("https://orders.example.org/orders/{$id}",["qty"=>2]);}'
     )[0]
     assert call.body_keys == ["qty"]
-    ep = SimpleNamespace(
+    ep = sparse(EndpointSpec,
         method="POST", path="/orders/{number}", server_urls=["https://orders.example.org"]
     )
-    assert aligns(call, ep, None)
+    assert aligns(call, ep, sparse(ServiceSpec))
     ep.method = "GET"
-    assert not aligns(call, ep, None)
+    assert not aligns(call, ep, sparse(ServiceSpec))
     ep.method = "POST"
     ep.server_urls = ["https://other.example.org"]
-    assert not aligns(call, ep, None)
+    assert not aligns(call, ep, sparse(ServiceSpec))
 
 
-def test_client_factory_and_formatted_url():
+def test_client_factory_and_formatted_url() -> None:
     found = _sites("""class Inventory {
       function transport(){return Http::withHeaders($this->headers)->timeout(20);}
       function load($sku){$url=sprintf('https://supply.example.org/items/%s?details=1',urlencode($sku));
@@ -97,7 +112,7 @@ def test_client_factory_and_formatted_url():
     assert found[0].query_keys == ["details"]
 
 
-def test_conditional_auth_and_url_resolver_are_local_review_leads():
+def test_conditional_auth_and_url_resolver_are_local_review_leads() -> None:
     hit = _sites("""class Journal {
       function transport($key){$headers=[]; if($key){$headers['Authorization']=$key;}
         return Http::withHeaders($headers);}
@@ -110,7 +125,7 @@ def test_conditional_auth_and_url_resolver_are_local_review_leads():
     assert "$key" not in hints
 
 
-def test_separate_headers_and_unrelated_writes_are_not_attributed():
+def test_separate_headers_and_unrelated_writes_are_not_attributed() -> None:
     hit = _sites("""class Journal {
       function transport($key){$headers=[]; if($key){$unrelated['Authorization']=$key;}
         return Http::withHeaders($headers);}
@@ -119,7 +134,7 @@ def test_separate_headers_and_unrelated_writes_are_not_attributed():
     assert not hit.review_context
 
 
-def test_conditional_queue_write_is_a_check_not_a_persistence_claim():
+def test_conditional_queue_write_is_a_check_not_a_persistence_claim() -> None:
     hit = _sites("""function sendOrder($active, $model) {
        if ($active) {
           Http::post('https://orders.example.org/orders');
@@ -131,7 +146,7 @@ def test_conditional_queue_write_is_a_check_not_a_persistence_claim():
     assert [r.line_start for r in hit.evidence] == [5, 4, 6]
 
 
-def test_forwarder_is_only_a_review_site():
+def test_forwarder_is_only_a_review_site() -> None:
     found = _sites("""function dispatchOrder($path,$verb='get',$data=null){
         $http=Http::baseUrl(config('endpoint')); return $http->$verb($path,$data);
     }
@@ -145,7 +160,7 @@ def test_forwarder_is_only_a_review_site():
 @pytest.mark.parametrize(
     "alter", ["curl_setopt($a,CURLOPT_POST,1);", "$a=curl_init('https://x.io');", "curl_reset($a);"]
 )
-def test_handle_must_not_change(alter):
+def test_handle_must_not_change(alter: str) -> None:
     code = (
         "function submit(){ $a=curl_init('https://items.example.org/status');"
         + alter
@@ -154,7 +169,7 @@ def test_handle_must_not_change(alter):
     assert not _sites(code)
 
 
-def test_curl_without_overrides():
+def test_curl_without_overrides() -> None:
     obs = _sites("""function readFeed($q){
       $url='https://items.example.org/search?q='.$q;
       $h=curl_init($url);
@@ -163,7 +178,7 @@ def test_curl_without_overrides():
     assert len(obs) == 1 and obs[0].query_keys == ["q"]
 
 
-def test_simulated_or_unrelated_calls_do_not_count():
+def test_simulated_or_unrelated_calls_do_not_count() -> None:
     body = 'function f(){Http::get("https://orders.example.org/orders");}'
     assert not _sites(body, "module/tests/Feature/Case.php")
     assert not _sites(body.replace("Http::get", "Http::fake(); Http::get"))
@@ -171,12 +186,12 @@ def test_simulated_or_unrelated_calls_do_not_count():
     assert not _sites("// " + body)
 
 
-def test_verification_index_uses_hash_of_real_bytes():
+def test_verification_index_uses_hash_of_real_bytes() -> None:
     from app.schemas.capability_map import PhpAstScannerResult
     from app.services.execution_verification import _scan
 
     data = b"<?php function show(){return 1;}"
-    git = SimpleNamespace(tree=lambda _: {"Foo.php": "a" * 40}, blob=lambda _: data)
+    git = sparse(ExecutionGit, tree=lambda _: {"Foo.php": "a" * 40}, blob=lambda _: data)
     ast = PhpAstScannerResult(
         ast_schema_version="1.0",
         php_runtime_version="8.4",
@@ -192,6 +207,7 @@ def test_verification_index_uses_hash_of_real_bytes():
         Settings(_env_file=None, app_env="test"),
         SimpleNamespace(run_scan=lambda **kw: ast),
     )
+    assert cap.repository_index is not None
     assert cap.repository_index.files[0].sha256 == hashlib.sha256(data).hexdigest()
     assert ast._snapshot == {"Foo.php": data}
 
@@ -205,7 +221,7 @@ def test_verification_index_uses_hash_of_real_bytes():
         "Not necessary unless you choose a partner account.",
     ],
 )
-def test_description_never_silently_omits_a_condition(text):
+def test_description_never_silently_omits_a_condition(text: str) -> None:
     from app.services.planning.request_evidence import condition
 
     assert condition(text)
@@ -223,7 +239,7 @@ def test_description_never_silently_omits_a_condition(text):
         (["large"], {"type": "array", "items": {"type": "string", "maxLength": 2}}, False),
     ],
 )
-def test_constraints_in_binding(values, schema, accepted):
+def test_constraints_in_binding(values: list[str], schema: dict[str, Any], accepted: bool) -> None:
     from app.schemas.capability_map import RequestSlot
     from app.schemas.documentation import ParameterSpec
     from app.services.planning.request_evidence import mapped
@@ -235,32 +251,32 @@ def test_constraints_in_binding(values, schema, accepted):
         config_key="s.mode",
         values=values,
         transform=transform,
-        evidence=[object()],
+        evidence=[sparse(CodeEvidenceRef)],
     )
     param = ParameterSpec(name="mode", location="query", form_csv=True, schema_def=schema)
     assert mapped(slot, param) is accepted
 
 
-def test_optional_does_not_imply_regression_or_resolution():
+def test_optional_does_not_imply_regression_or_resolution() -> None:
     from app.services.execution_verification import _status
 
-    opt = SimpleNamespace(status="optional_unselected")
-    required = SimpleNamespace(status="missing")
+    opt = sparse(GapItem, status="optional_unselected")
+    required = sparse(GapItem, status="missing")
     assert _status(opt, opt) == "unchanged"
     assert _status(opt, required) == "indeterminate"
     assert _status(required, opt) == "indeterminate"
 
 
-def test_no_scope_from_observation_or_incomplete_work():
+def test_no_scope_from_observation_or_incomplete_work() -> None:
     from app.services.planning.plan_review import needs_investigation
 
     for rule in ("RULE-REQUEST-OBSERVATION", "RULE-PROVIDER-INCOMPLETE"):
         item = SimpleNamespace(matching_rule_id=rule, status="requires_investigation")
-        facts = SimpleNamespace(actionable={"item": item}, correctable_method_conflicts={"item"})
+        facts = sparse(PlanFacts, actionable={"item": item}, correctable_method_conflicts={"item"})
         assert needs_investigation("item", facts)
 
 
-def test_partial_scan_is_never_a_bound_snapshot(tmp_path):
+def test_partial_scan_is_never_a_bound_snapshot(tmp_path: Path) -> None:
     import uuid
 
     from app.schemas.capability_map import PhpAstScannerResult
@@ -279,7 +295,7 @@ def test_partial_scan_is_never_a_bound_snapshot(tmp_path):
     data = b"<?php function show(){return 1;}"
     (tmp_path / "Foo.php").write_bytes(data)
 
-    def run(digest):
+    def run(digest: str) -> PhpAstScannerResult:
         return scan_repository(
             SimpleNamespace(run_scan=lambda **kw: ast),
             Settings(_env_file=None, app_env="test"),
@@ -299,7 +315,7 @@ def test_partial_scan_is_never_a_bound_snapshot(tmp_path):
     assert not run("0" * 64)._review_snapshot
 
 
-def test_forwarder_uses_named_method_or_no_evidence():
+def test_forwarder_uses_named_method_or_no_evidence() -> None:
     body = """function routeTask($path,$method='post'){
         $sender=Http::baseUrl(config('origin')); return $sender->$method($path);
     }
@@ -309,16 +325,16 @@ def test_forwarder_uses_named_method_or_no_evidence():
     assert not _sites(body.replace("method:'get'", "method:$unresolved"))
 
 
-def test_missing_provider_work_keeps_local_evidence_but_blocks_edits():
+def test_missing_provider_work_keeps_local_evidence_but_blocks_edits() -> None:
     from app.services.planning.observation_review import localize
 
     obs = _sites('function readStock($sku){Http::get("https://stock.example.org/items/{$sku}");}')
-    ep = SimpleNamespace(
+    ep = sparse(EndpointSpec,
         method="GET", path="/items/{sku}", server_urls=["https://stock.example.org"]
     )
 
-    def item(key):
-        return SimpleNamespace(
+    def item(key: str) -> GapItem:
+        return sparse(GapItem,
             service_spec_fact=SimpleNamespace(fact_key=key),
             category="endpoint",
             status="missing",
@@ -334,8 +350,8 @@ def test_missing_provider_work_keeps_local_evidence_but_blocks_edits():
     bound.matching_rule_id = "RULE-REQUEST-TRACE"
     bound.status = "already_implemented"
     localize(
-        SimpleNamespace(endpoints=[ep]),
-        SimpleNamespace(repository_index=SimpleNamespace(observations=obs)),
+        sparse(ServiceSpec, endpoints=[ep]),
+        sparse(CapabilityMap, repository_index=SimpleNamespace(observations=obs)),
         [observed, unknown, bound],
         ["Unrelated incomplete job"],
     )
@@ -346,13 +362,13 @@ def test_missing_provider_work_keeps_local_evidence_but_blocks_edits():
     assert not any("Unrelated" in x for x in observed.uncertainty_notes)
 
 
-def test_never_save_request_values_or_token_paths():
+def test_never_save_request_values_or_token_paths() -> None:
     code = 'function f(){Http::get("https://svc.example.org/orders?q=private");}'
     assert "private" not in _sites(code)[0].model_dump_json()
     assert not _sites(code.replace("orders", "ghp_" + "a" * 33))
 
 
-def test_repeated_provider_diagnostic_appears_once():
+def test_repeated_provider_diagnostic_appears_once() -> None:
     from app.services.planning.reports import _limits
 
     limits = [
@@ -360,11 +376,13 @@ def test_repeated_provider_diagnostic_appears_once():
         "Verify affected operations manually.",
         "Mail.php:40 · dynamic target · flow_budget_exhausted",
     ]
-    matrix = SimpleNamespace(rules_version="gap-rules-1.22", coverage_limitations=limits, items=[])
+    matrix = sparse(
+        GapMatrix, rules_version="gap-rules-1.22", coverage_limitations=limits, items=[]
+    )
     assert str(_limits(matrix)).count("Mail.php:40") == 1
 
 
-def test_duplicate_helpers_and_hash_mismatch_can_never_ground_a_request():
+def test_duplicate_helpers_and_hash_mismatch_can_never_ground_a_request() -> None:
     from app.services.analysis.site_evidence import collect_sites
 
     caller = b'<?php function submit(){sendRequest("work/items");}'

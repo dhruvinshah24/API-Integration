@@ -5,7 +5,6 @@ from __future__ import annotations
 import os
 import re
 import shutil
-import subprocess
 import uuid
 from contextlib import suppress
 from pathlib import Path
@@ -88,14 +87,12 @@ class PhpValidationSandbox:
 
     @staticmethod
     def _remove(docker: list[str], name: str) -> None:
-        with suppress(OSError, subprocess.SubprocessError):
-            subprocess.run(  # noqa: S603
+        with suppress(OSError, AstOutputLimitExceededError, AstRunnerTransientError):
+            run_bounded_subprocess(
                 [*docker, "rm", "-f", name],
-                timeout=5,
-                check=False,
-                stdin=subprocess.DEVNULL,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+                timeout_seconds=5,
+                max_stdout_bytes=4096,
+                max_stderr_bytes=4096,
             )
 
     def check(

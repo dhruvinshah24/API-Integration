@@ -1,17 +1,21 @@
 """End-to-end transaction proofs, without executing the analyzed PHP."""
+from __future__ import annotations
 
+from itertools import chain
 from uuid import uuid4
 
 import pytest
 
 from app.core.config import Settings
+from app.schemas.capability_map import AstMethodCall, AstStaticCall, CapabilityMap, PhpParsedFileAst
 from app.services.analysis import inspect_composer_manifest
 from app.services.analysis.adapters.generic_php import GenericPhpAdapter
 from evaluation.enterprise.measure import mounted
+from tests.fixtures_typed import required
 
 
 @pytest.fixture(scope="module")
-def example(tmp_path_factory: pytest.TempPathFactory):
+def example(tmp_path_factory: pytest.TempPathFactory) -> tuple[PhpParsedFileAst, CapabilityMap]:
     root = tmp_path_factory.mktemp("transaction")
     source = r"""<?php
 namespace Sample;
@@ -127,7 +131,9 @@ final class Guard {
     return ast.files[0], cap
 
 
-def test_nested_capture_origin_and_reference(example):
+def test_nested_capture_origin_and_reference(
+    example: tuple[PhpParsedFileAst, CapabilityMap],
+) -> None:
     file, _ = example
     parent, child = [tx for tx in file.transactions if "Desk::send" in tx.source]
     assert parent.kind == "closure" and child.kind == "arrow" and child.connection
@@ -137,10 +143,12 @@ def test_nested_capture_origin_and_reference(example):
     assert [arg.expression for arg in child.arguments] == ["$item->id", "$b['kind']"]
 
 
-def test_relay_is_site_specific_and_no_unknown_dispatch(example):
+def test_relay_is_site_specific_and_no_unknown_dispatch(
+    example: tuple[PhpParsedFileAst, CapabilityMap],
+) -> None:
     file, cap = example
     (relay,) = [tx for tx in file.transactions if tx.helper]
-    assert relay.parameter == "cb" and relay.helper.endswith("::wrap")
+    assert relay.parameter == "cb" and required(relay.helper).endswith("::wrap")
     assert relay.definition[0] < relay.transaction[0] < relay.invocation[0]
     assert file.throw_statements and file.catch_blocks
     assert {tx.source.split("::")[-1].split("@")[0] for tx in file.transactions} == {
@@ -164,11 +172,11 @@ def test_relay_is_site_specific_and_no_unknown_dispatch(example):
     assert clients["https://print.test/bad"].callable_reachability
 
 
-def test_guard_binding(example):
+def test_guard_binding(example: tuple[PhpParsedFileAst, CapabilityMap]) -> None:
     file, _ = example
     calls = {
-        c.symbol_name.split("::")[-1]: c.outbound.flow
-        for c in [*file.method_calls, *file.static_calls]
+        c.symbol_name.split("::")[-1]: required(c.outbound.flow)
+        for c in chain[AstMethodCall | AstStaticCall](file.method_calls, file.static_calls)
         if c.outbound and c.symbol_name and "Guard::" in c.symbol_name
     }
     assert calls["safe"].segment_guard and calls["safe"].payload_guards

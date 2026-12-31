@@ -1,12 +1,15 @@
 """Multi-operation guarded routing, planning sections and checkpoint isolation."""
+from __future__ import annotations
 
 import json
 from hashlib import sha256
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
 
 from app.core.config import Settings
+from app.schemas.ai import IntegrationPlanResponse
 from app.services.ai.operation_packets import SectionStore, package_operations, synthesize
 from app.services.analysis import (
     DockerPhpAstRunner,
@@ -16,10 +19,11 @@ from app.services.analysis import (
 from app.services.ingestion.openapi_parser import extract_openapi_document
 from app.services.planning.plan_review import build_plan_facts
 from app.services.spec.normalizer import build_service_spec_bundle
+from tests.fixtures_typed import required, sparse
 from tests.unit.test_gap_matcher_audit_regressions import _match
 
 
-def test_section_restart_and_local_failure(tmp_path):
+def test_section_restart_and_local_failure(tmp_path: Path) -> None:
     settings = Settings(_env_file=None, storage_root=tmp_path)
     case = uuid4()
     rows = [
@@ -51,7 +55,7 @@ def test_section_restart_and_local_failure(tmp_path):
         package_operations(rows + rows, 4500)
 
 
-def test_guarded_service_and_shared_transport(tmp_path):
+def test_guarded_service_and_shared_transport(tmp_path: Path) -> None:
     tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     files = {
         "routes/web.php": r"""<?php
@@ -153,8 +157,8 @@ final class Check implements \Illuminate\Contracts\Queue\ShouldQueue {
     assert rows["GET /jobs/{id} X-Branch"].status == "missing"
     assert rows["POST /jobs Idempotency-Key"].status == "missing"
     assert "site.unit" in rows["POST /jobs request"].explanation
-    for path, code, method in (("", "201", "book"), ("/{id}/stop", "204", "cancel")):
-        row = rows["POST /jobs" + path + " responses"]
+    for suffix, code, method in (("", "201", "book"), ("/{id}/stop", "204", "cancel")):
+        row = rows["POST /jobs" + suffix + " responses"]
         assert row.status == "partially_implemented" and code in row.explanation
         assert "409" in row.explanation
         [anchor] = facts.scope_by_requirement[row.requirement_id]
@@ -190,7 +194,7 @@ final class Check implements \Illuminate\Contracts\Queue\ShouldQueue {
     final = build_plan_facts(spec, revised, cap, set(files))
     final = with_developer_guidance(final, cap, spec, files, ())
     draft = compile_reviewed_plan(_draft(), final)
-    plan = SimpleNamespace(
+    plan = sparse(IntegrationPlanResponse,
         plan_json=draft, version=1, is_stale=False, is_current=True,
         status="ready_for_review", primary_framework="laravel", snapshot_hash=cap.snapshot_hash,
         service_spec_version=1, capability_map_version=1, gap_matrix_version=1,
@@ -231,11 +235,11 @@ final class Check implements \Illuminate\Contracts\Queue\ShouldQueue {
         check_export(revised, plan)
     plan.status = "ready_for_review"
     broken = draft.model_copy(deep=True)
-    broken.plan_review.dispositions.pop()
+    required(broken.plan_review).dispositions.pop()
     with pytest.raises(ValidationDomainError, match="disposition"):
         check_draft(revised, broken)
     mixed = draft.model_copy(deep=True)
-    target = next(g for step in mixed.plan_review.steps for g in step.guidance.values()
+    target = next(g for step in required(mixed.plan_review).steps for g in step.guidance.values()
                   if g.operation == "POST /jobs")
     target.instructions.append("Expect HTTP 204.")
     with pytest.raises(ValidationDomainError, match="204"):

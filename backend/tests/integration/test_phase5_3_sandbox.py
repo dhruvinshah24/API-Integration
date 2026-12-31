@@ -319,7 +319,9 @@ def test_validation_receipts_and_bounded_repairs(p44_world: dict[str, Any]) -> N
     def validate(target: str = url) -> dict[str, Any]:
         response = client.post(f"{target}/validate", headers=headers)
         assert response.status_code == 200, response.text
-        return response.json()
+        result = response.json()
+        assert isinstance(result, dict)
+        return result
 
     assert client.post(f"{url}/validate", headers=headers).status_code == 409
     good = b"<?php function check_fixture(): int { return 7; }"

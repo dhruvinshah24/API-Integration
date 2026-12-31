@@ -16,7 +16,7 @@ dependencies = [
     "beautifulsoup4==4.15.0",
     "python-multipart==0.0.31",
     "PyYAML==6.0.4",
-    "pdfplumber==0.11.11",
+    "pdfminer.six==20260107",
     "python-docx==1.2.0",
     "sqlalchemy==2.1.9",
     "alembic==1.20.1",
@@ -75,7 +75,7 @@ disallow_untyped_defs = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["pdfplumber", "pdfplumber.*", "pdfminer", "pdfminer.*"]
+module = ["pdfminer", "pdfminer.*"]
 ignore_missing_imports = true
 
 [tool.bandit]

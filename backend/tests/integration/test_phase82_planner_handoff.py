@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from typing import Any
 from uuid import UUID
 
 import pytest
@@ -21,7 +22,10 @@ from app.services.ai.base import AIProvenanceError
 from app.services.ai.context_builder import build_secure_planning_context
 from app.services.ai.mock_provider import MockAIProvider
 from app.services.ai.prompts import build_default_prompt_registry
-from app.services.ai.review_coordinator import ReviewStoppedError, coordinate_plan_review
+from app.services.ai.review_coordinator import (
+    ReviewStoppedError,
+    coordinate_plan_review,
+)
 from app.services.ai.review_findings import inspect_packet, project_review
 from app.services.planning.gap_matcher import GapMatcher
 from app.services.planning.plan_compiler import compile_reviewed_plan
@@ -29,16 +33,19 @@ from app.services.planning.plan_review import build_plan_facts, validate_plan_re
 from app.services.policy.approval_service import compute_plan_content_hash
 from evaluation.phase82.v1.measure import main
 from evaluation.run import replay
+from tests.fixtures_typed import required
 from tests.unit.test_plan_self_review import MemoryLedger
 
 
 @pytest.fixture(scope="module")
-def cases(tmp_path_factory):
+def cases(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]]:
     reports = {}
     build = GapMatcher.build_gap_matrix
     output = tmp_path_factory.mktemp("planner-handoff") / "phase82.json"
 
-    def capture(self, **kwargs):
+    def capture(self: GapMatcher, **kwargs: Any) -> GapMatrix:
         matrix = build(self, **kwargs)
         reports[kwargs["capability_map_id"]] = (kwargs["spec"], kwargs["capability_map"], matrix)
         return matrix
@@ -60,11 +67,20 @@ def candidate() -> IntegrationPlanDraft:
     }, context={"allow_investigation_only": True})
 
 
-def sections(matrix):
+def sections(matrix: GapMatrix) -> dict[str, str]:
     return {row.service_spec_fact.spec_section: row.requirement_id for row in matrix.items}
 
 
-def reviewed_generation(spec, cap, matrix, paths, draft, ledger, *, trusted_deferrals=()):
+def reviewed_generation(
+    spec: ServiceSpec,
+    cap: CapabilityMap,
+    matrix: GapMatrix,
+    paths: set[str],
+    draft: IntegrationPlanDraft,
+    ledger: MemoryLedger,
+    *,
+    trusted_deferrals: tuple[ApprovedPlanDeferral, ...] = (),
+) -> IntegrationPlanDraft:
     facts = build_plan_facts(spec, matrix, cap, paths)
     context = build_secure_planning_context(
         integration_title="Planner regression", integration_goal="Integrate provider operations",
@@ -82,7 +98,7 @@ def reviewed_generation(spec, cap, matrix, paths, draft, ledger, *, trusted_defe
     ).draft
 
 
-def test_legacy_payments_review_rejects_related_post_scope_for_both_get_operations():
+def test_legacy_payments_review_rejects_related_post_scope_for_both_get_operations() -> None:
     row = next(x for x in replay("v1", "mock")[0]["cases"] if x["case"] == "payments")
     cap = CapabilityMap.model_validate(row["repository"]["capability_map"])
     spec = ServiceSpec.model_validate(row["documentation"]["spec"])
@@ -93,7 +109,7 @@ def test_legacy_payments_review_rejects_related_post_scope_for_both_get_operatio
         historical
     )
     [post] = cap.external_http_clients
-    assert post.call_site_id is None and post.caller_symbol.endswith("::create")
+    assert post.call_site_id is None and required(post.caller_symbol).endswith("::create")
     ids = {
         item.service_spec_fact.fact_key: item.requirement_id for item in matrix.items
     }
@@ -124,7 +140,9 @@ def test_legacy_payments_review_rejects_related_post_scope_for_both_get_operatio
             assert compiled.plan_review.operation_evidence[disposition.requirement_id].calls == []
 
 
-def test_provider_generic_deferral_keeps_actionable_header_and_critic_reports_it(cases):
+def test_provider_generic_deferral_keeps_actionable_header_and_critic_reports_it(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     spec, cap, matrix = cases["31-header-on-other-endpoint"]
     rid = sections(matrix)["required_headers"]
     raw = candidate()
@@ -152,7 +170,9 @@ def test_provider_generic_deferral_keeps_actionable_header_and_critic_reports_it
     )
 
 
-def test_conflicting_auth_contract_deferral_requires_pinned_choice_and_human(cases):
+def test_conflicting_auth_contract_deferral_requires_pinned_choice_and_human(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     spec, cap, original = cases["31-header-on-other-endpoint"]
     docs = [
         EvidenceRef(source_id=source, filename=f"{source}.yaml", format="openapi_yaml")
@@ -213,7 +233,9 @@ def test_conflicting_auth_contract_deferral_requires_pinned_choice_and_human(cas
     assert approved_row.kind == "deferred"
 
 
-def test_openapi_operation_ids_survive_context_critic_and_plan_digest(cases):
+def test_openapi_operation_ids_survive_context_critic_and_plan_digest(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     spec, cap, original = cases["31-header-on-other-endpoint"]
     [orders] = spec.endpoints
     returns = orders.model_copy(update={
@@ -260,7 +282,12 @@ def test_openapi_operation_ids_survive_context_critic_and_plan_digest(cases):
     ("35-guard-on-other-request", "endpoints.request", r"Case35\Entry::run"),
     ("36-nested-in-correct-body", "endpoints.request", r"Case36\Entry::run"),
 ])
-def test_compiled_plan_pins_implementation_to_the_consuming_call(cases, case, section, symbol):
+def test_compiled_plan_pins_implementation_to_the_consuming_call(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+    case: str,
+    section: str,
+    symbol: str,
+) -> None:
     spec, cap, matrix = cases[case]
     ids = sections(matrix)
     rid = ids[section]
@@ -300,7 +327,9 @@ def test_compiled_plan_pins_implementation_to_the_consuming_call(cases, case, se
     "17-two-local-helpers", "20-conditional-host", "22-operation-in-one-branch",
     "32-header-only-one-matching-call", "38-guard-only-first-call",
 ])
-def test_unresolved_operation_cannot_enter_a_patch_step(cases, case):
+def test_unresolved_operation_cannot_enter_a_patch_step(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]], case: str
+) -> None:
     spec, cap, matrix = cases[case]
     facts = build_plan_facts(spec, matrix, cap, {"Case.php"})
     plan = compile_reviewed_plan(candidate(), facts)
@@ -313,7 +342,9 @@ def test_unresolved_operation_cannot_enter_a_patch_step(cases, case):
     assert all(row.reason for row in plan.plan_review.dispositions)
 
 
-def _wrong_method_matrix(cases, rules_version):
+def _wrong_method_matrix(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]], rules_version: str
+) -> tuple[ServiceSpec, CapabilityMap, GapMatrix]:
     """Replay the same parsed fixture under an explicit response-evidence policy."""
     spec, cap, original = cases["33-payload-on-wrong-method"]
     matrix = GapMatcher(
@@ -327,7 +358,9 @@ def _wrong_method_matrix(cases, rules_version):
     return spec, cap, matrix
 
 
-def test_payload_uncertainty_does_not_remove_independent_response_scope(cases):
+def test_payload_uncertainty_does_not_remove_independent_response_scope(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     # 1.9 treated an unobserved status as a partial implementation.
     spec, cap, matrix = _wrong_method_matrix(cases, "gap-rules-1.9")
     response = next(row for row in matrix.items if row.category == "response_handling")
@@ -345,7 +378,9 @@ def test_payload_uncertainty_does_not_remove_independent_response_scope(cases):
     assert step.target_requirement_ids == [ids["endpoints.responses"]]
 
 
-def test_rules_1_11_unverified_response_caller_requires_investigation(cases):
+def test_rules_1_11_unverified_response_caller_requires_investigation(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     # Entry::run returns the POST response unchanged. The fixture has no consuming
     # caller, so neither a response edit nor a human deferral has supporting evidence.
     spec, cap, matrix = _wrong_method_matrix(cases, "gap-rules-1.11")
@@ -366,7 +401,9 @@ def test_rules_1_11_unverified_response_caller_requires_investigation(cases):
     assert not plan.plan_review.approved_deferrals
 
 
-def test_missing_nested_fields_remain_distinct_from_call_mapping(cases):
+def test_missing_nested_fields_remain_distinct_from_call_mapping(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     spec, cap, matrix = cases["37-nested-in-unrelated-data"]
     facts = build_plan_facts(spec, matrix, cap, {"Case.php"})
     plan = compile_reviewed_plan(candidate(), facts)
@@ -379,7 +416,9 @@ def test_missing_nested_fields_remain_distinct_from_call_mapping(cases):
     assert any("item.quantity" in rule for rule in evidence.documented_constraints)
 
 
-def test_fully_mapped_documented_operation_does_not_create_work(cases):
+def test_fully_mapped_documented_operation_does_not_create_work(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     spec, cap, original = cases["01-laravel-injected"]
     [endpoint] = spec.endpoints
     # This contract requires the mapped method and header only.
@@ -408,7 +447,9 @@ def test_fully_mapped_documented_operation_does_not_create_work(cases):
     )
 
 
-def test_review_loop_records_investigations_and_stops_without_patchable_work(cases):
+def test_review_loop_records_investigations_and_stops_without_patchable_work(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     spec, cap, matrix = cases["17-two-local-helpers"]
     facts = build_plan_facts(spec, matrix, cap, {"Case.php"})
     context = build_secure_planning_context(
@@ -448,7 +489,9 @@ def test_review_loop_records_investigations_and_stops_without_patchable_work(cas
             assert ledger.results[1]["raw_quality"]["unsupported_scope"] >= 1
 
 
-def test_critic_and_digest_bind_call_evidence_and_authenticated_deferral(cases):
+def test_critic_and_digest_bind_call_evidence_and_authenticated_deferral(
+    cases: dict[str, tuple[ServiceSpec, CapabilityMap, GapMatrix]],
+) -> None:
     spec, cap, matrix = cases["12-public-no-verified-caller"]
     facts = build_plan_facts(spec, matrix, cap, {"Case.php"})
     rid = sections(matrix)["endpoints"]

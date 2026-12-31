@@ -1,4 +1,5 @@
 """Replay the immutable operation controls and inspect adjudicated evidence directly."""
+from __future__ import annotations
 
 import json
 import shutil
@@ -7,12 +8,14 @@ import sys
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
+from typing import Any
 from uuid import uuid4
 
 import pytest
 
 from app.core.config import Settings
-from app.schemas.capability_map import PhpAstScannerResult
+from app.schemas.capability_map import CapabilityMap, PhpAstScannerResult
+from app.schemas.planning import GapMatrix
 from app.services.analysis import (
     DockerPhpAstRunner,
     inspect_composer_manifest,
@@ -23,15 +26,18 @@ from app.services.planning.gap_matcher import GapMatcher
 from app.services.spec.normalizer import build_service_spec_bundle
 from evaluation.phase82.v1.measure import ROOT as FROZEN_CORPUS
 from evaluation.phase82.v1.measure import main
+from tests.fixtures_typed import required
 
 
 @pytest.fixture(scope="module")
-def replay(tmp_path_factory):
+def replay(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> tuple[dict[str, Any], dict[str, list[tuple[CapabilityMap, GapMatrix]]]]:
     reports = defaultdict(list)
     build = GapMatcher.build_gap_matrix
     output = tmp_path_factory.mktemp("phase82") / "report.json"
 
-    def capture(self, **kwargs):
+    def capture(self: GapMatcher, **kwargs: Any) -> GapMatrix:
         matrix = build(self, **kwargs)
         reports[kwargs["capability_map_id"]].append((kwargs["capability_map"], matrix))
         return matrix
@@ -43,7 +49,9 @@ def replay(tmp_path_factory):
     return json.loads(output.read_bytes()), reports
 
 
-def test_frozen_operation_evidence_gates(replay):
+def test_frozen_operation_evidence_gates(
+    replay: tuple[dict[str, Any], dict[str, list[tuple[CapabilityMap, GapMatrix]]]],
+) -> None:
     report, _ = replay
     metrics = report["metrics"]
     assert report["fixture_count"] == metrics["provenance_passed"] == 44
@@ -65,7 +73,9 @@ def test_frozen_operation_evidence_gates(replay):
         "22-operation-in-one-branch",
     ],
 )
-def test_unverified_call_path_keeps_call_and_header_unresolved(replay, case):
+def test_unverified_call_path_keeps_call_and_header_unresolved(
+    replay: tuple[dict[str, Any], dict[str, list[tuple[CapabilityMap, GapMatrix]]]], case: str
+) -> None:
     _, reports = replay
     [(cap, matrix)] = reports[case]
     [call] = cap.external_http_clients
@@ -87,7 +97,9 @@ def test_unverified_call_path_keeps_call_and_header_unresolved(replay, case):
     assert endpoint.matched_capabilities[0].match_signals == ["outbound_call_path_unverified"]
 
 
-def test_guzzle_verb_and_local_wrapper_adjudications(replay):
+def test_guzzle_verb_and_local_wrapper_adjudications(
+    replay: tuple[dict[str, Any], dict[str, list[tuple[CapabilityMap, GapMatrix]]]],
+) -> None:
     _, reports = replay
     [(local, _)] = reports["04-local-wrapper"]
     assert not local.external_http_clients
@@ -128,7 +140,9 @@ def test_guzzle_verb_and_local_wrapper_adjudications(replay):
         pytest.param("orders", "orders", True, id="same-host-on-both-branches"),
     ],
 )
-def test_guzzle_branch_merge_resolves_only_a_shared_base_uri(tmp_path, first, second, same_origin):
+def test_guzzle_branch_merge_resolves_only_a_shared_base_uri(
+    tmp_path: Path, first: str, second: str, same_origin: bool
+) -> None:
     tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     source = tmp_path / "Checkout.php"
     source.write_text(
@@ -187,7 +201,9 @@ def test_guzzle_branch_merge_resolves_only_a_shared_base_uri(tmp_path, first, se
         assert statuses["endpoints.request"] == "requires_investigation"
 
 
-def test_payload_and_guard_stay_with_exact_request(replay):
+def test_payload_and_guard_stay_with_exact_request(
+    replay: tuple[dict[str, Any], dict[str, list[tuple[CapabilityMap, GapMatrix]]]],
+) -> None:
     _, reports = replay
     [(cap, matrix)] = reports["33-payload-on-wrong-method"]
     calls = {call.http_method: call for call in cap.external_http_clients}
@@ -214,17 +230,19 @@ def test_payload_and_guard_stay_with_exact_request(replay):
     assert operation.validation_guards == []
 
 
-def test_helper_path_contains_exact_caller_witnesses(replay):
+def test_helper_path_contains_exact_caller_witnesses(
+    replay: tuple[dict[str, Any], dict[str, list[tuple[CapabilityMap, GapMatrix]]]],
+) -> None:
     _, reports = replay
     [(cap, _)] = reports["11-helper-chain"]
     [call] = cap.external_http_clients
-    assert [ref.symbol_name.rsplit("::", 1)[-1] for ref in call.invocation_evidence] == [
+    assert [required(ref.symbol_name).rsplit("::", 1)[-1] for ref in call.invocation_evidence] == [
         "run", "forward",
     ]
     assert all(ref.file_path == "Case.php" for ref in call.invocation_evidence)
 
 
-def test_same_line_ids_are_stable_and_unverified_curl_is_not_an_operation(tmp_path):
+def test_same_line_ids_are_stable_and_unverified_curl_is_not_an_operation(tmp_path: Path) -> None:
     tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     source = tmp_path / "SameLine.php"
     source.write_text(

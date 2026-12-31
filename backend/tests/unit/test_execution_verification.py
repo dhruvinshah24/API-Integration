@@ -1,12 +1,15 @@
 """Post-execution findings must be grounded independently of sandbox success."""
+from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
 
 from app.core.config import Settings
 from app.core.errors import ConflictError
+from app.schemas.ai import GapStatus
 from app.schemas.capability_map import CapabilityMap, PhpAstScannerResult
 from app.schemas.documentation import ServiceSpec
 from app.schemas.execution_validation import ExecutionValidationResult, ValidationCheck
@@ -42,15 +45,20 @@ def receipt(*checks: ValidationCheck, commit: str = "a" * 40) -> ExecutionValida
     )
 
 
-def test_static_change_classifies_partial_resolution_regression_and_unknown(inputs) -> None:
+def test_static_change_classifies_partial_resolution_regression_and_unknown(
+    inputs: VerificationInputs,
+) -> None:
     original = inputs.original
     final = original.model_copy(deep=True)
     source = next(row for row in final.items if row.code_evidence)
     partial, resolved, regression, uncertain, unsupported = final.items[:5]
     baseline = original.model_copy(deep=True)
+    statuses: list[GapStatus] = [
+        "missing", "partially_implemented", "already_implemented", "missing", "missing"
+    ]
     for row, status in zip(
         baseline.items,
-        ["missing", "partially_implemented", "already_implemented", "missing", "missing"],
+        statuses,
         strict=False,
     ):
         row.status = status
@@ -96,7 +104,9 @@ def test_behavioral_receipts_distinguish_all_four_states() -> None:
     assert all(row["requirement_attribution"] == "unavailable" for row in full)
 
 
-def test_analysis_unavailable_never_resolves_requirements_with_passing_tests(inputs) -> None:
+def test_analysis_unavailable_never_resolves_requirements_with_passing_tests(
+    inputs: VerificationInputs,
+) -> None:
     git, runner = MagicMock(), MagicMock()
     git.ref.return_value = "a" * 40
     git.tree.return_value = {"Client.php": "c" * 40}
@@ -116,7 +126,7 @@ def test_analysis_unavailable_never_resolves_requirements_with_passing_tests(inp
     assert output["behavioral_tests"][0]["suite_checks"][0]["status"] == "passed"
 
 
-def test_stale_head_rejected_before_or_after_snapshot_scan(inputs) -> None:
+def test_stale_head_rejected_before_or_after_snapshot_scan(inputs: VerificationInputs) -> None:
     git, runner = MagicMock(), MagicMock()
     git.tree.return_value = {}
     runner.run_scan.side_effect = AstRunnerTransientError("offline")
@@ -132,14 +142,14 @@ def test_stale_head_rejected_before_or_after_snapshot_scan(inputs) -> None:
     runner.run_scan.assert_called_once()
 
 
-def test_fresh_capability_uses_exact_materialized_git_tree(inputs) -> None:
+def test_fresh_capability_uses_exact_materialized_git_tree(inputs: VerificationInputs) -> None:
     git, runner = MagicMock(), MagicMock()
     head = "a" * 40
     git.ref.return_value = head
     git.tree.return_value = {"Client.php": "c" * 40}
     git.blob.return_value = b"<?php\n"
 
-    def scan(**kwargs):
+    def scan(**kwargs: Any) -> PhpAstScannerResult:
         assert kwargs["allowed_relative_paths"] == {"Client.php"}
         assert Path(kwargs["snapshot_dir"], "Client.php").read_bytes() == b"<?php\n"
         return PhpAstScannerResult(

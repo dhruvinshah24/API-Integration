@@ -37,7 +37,7 @@ def lf(data: bytes) -> bytes:
 
 
 def read_record(root: Path, record: dict[str, Any]) -> bytes:
-    path = root / record["path"]
+    path: Path = root / record["path"]
     data = path.read_bytes()
     if "lf_sha256" in record:
         canonical = lf(data)

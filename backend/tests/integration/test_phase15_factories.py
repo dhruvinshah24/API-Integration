@@ -1,12 +1,19 @@
 """Run a real parser scan against inert Laravel syntax, without executing PHP."""
+from __future__ import annotations
 
 import hashlib
 import json
+from pathlib import Path
 
+import pytest
+
+from app.services.ai.mock_provider import MockAIProvider
 from evaluation.phase9 import run
 
 
-def test_callable_references_and_private_factory_do_not_cross_operations(tmp_path, monkeypatch):
+def test_callable_references_and_private_factory_do_not_cross_operations(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     source = r"""<?php
 namespace App;
 use Illuminate\Support\Facades\Http;
@@ -85,7 +92,7 @@ class Entry {}
     }
     (root / "pins.json").write_text(json.dumps(pins))
     monkeypatch.setattr(run, "ROOT", root)
-    result = run.replay(tmp_path, run.api.MockAIProvider())
+    result = run.replay(tmp_path, MockAIProvider())
     clients = result["cap"].external_http_clients
     assert len(clients) == 1
     assert clients[0].bearer_token

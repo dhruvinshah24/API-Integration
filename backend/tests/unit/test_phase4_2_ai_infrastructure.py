@@ -376,7 +376,9 @@ def test_investigation_only_mock_respects_the_requested_plan_contract() -> None:
             output_schema=template.output_json_schema(allow_investigation_only=allow),
             timeout_seconds=10.0,
         )
-        return json.loads(MockAIProvider().generate_structured_json(request).raw_text)
+        result = json.loads(MockAIProvider().generate_structured_json(request).raw_text)
+        assert isinstance(result, dict)
+        return result
 
     draft = generate(True)
     assert draft["api_integration_steps"] == []

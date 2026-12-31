@@ -37,7 +37,7 @@ def key(fact: dict[str, Any]) -> tuple[str, str]:
     return fact["spec_section"], fact["fact_key"]
 
 
-def gap_score(labels: list[dict], items: list[dict]) -> dict[str, Any]:
+def gap_score(labels: list[dict[str, Any]], items: list[dict[str, Any]]) -> dict[str, Any]:
     expected = {key(row): row for row in labels}
     observed = {key(row["service_spec_fact"]): row for row in items}
     if len(expected) != len(labels) or len(observed) != len(items):
@@ -67,7 +67,7 @@ def gap_score(labels: list[dict], items: list[dict]) -> dict[str, Any]:
             continue
         observed_anchors = observed.get(k, {}).get("code_evidence", [])
 
-        def match(a: dict, b: dict) -> bool:
+        def match(a: dict[str, Any], b: dict[str, Any]) -> bool:
             actual_symbol = b.get("symbol_name") or ""
             symbol = a["symbol"] or ""
             return a["path"] == b["file_path"] and (
@@ -94,7 +94,7 @@ def gap_score(labels: list[dict], items: list[dict]) -> dict[str, Any]:
     }
 
 
-def per_class(pairs: list[dict]) -> dict[str, Any]:
+def per_class(pairs: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         cls: {
             "precision": rate(
@@ -148,7 +148,7 @@ def declared_ancestors(step: PlanStepDraft, steps: dict[str, PlanStepDraft]) -> 
 
 
 def plan_score(
-    labels: list[dict], items: list[dict], draft: IntegrationPlanDraft, source_paths: set[str]
+    labels: list[dict[str, Any]], items: list[dict[str, Any]], draft: IntegrationPlanDraft, source_paths: set[str]
 ) -> dict[str, Any]:
     expected = {key(row): row for row in labels}
     by_id = {row["requirement_id"]: key(row["service_spec_fact"]) for row in items}
@@ -303,7 +303,7 @@ def plan_score(
     }
 
 
-def execution_receipts(receipts: list[dict]) -> dict[str, Any]:
+def execution_receipts(receipts: list[dict[str, Any]]) -> dict[str, Any]:
     checks = [check for receipt in receipts for check in receipt["checks"]]
     tests = [check for check in checks if check["kind"] == "tests"]
     return {

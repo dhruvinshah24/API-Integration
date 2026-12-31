@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 import pytest
 from tree_sitter import Parser
@@ -12,6 +13,7 @@ from app.services.analysis.lifecycle import PHP
 from app.services.planning.framework_review import Task, read_context
 from app.services.repair.candidate import digest
 from app.services.repair.framework import guard
+from tests.fixtures_typed import required
 from tests.unit.test_curl_repairs import contract
 
 PATH = "app/Services/Catalog.php"
@@ -35,7 +37,7 @@ GUZZLE = (
 )
 
 
-def analyze(code: str):
+def analyze(code: str) -> tuple[Task, dict[str, Any]] | None:
     spec = contract()
     ep = spec.endpoints[0]
     ep.responses[0].schemas_by_content_type["application/json"] = {
@@ -62,8 +64,8 @@ def analyze(code: str):
 
 
 @pytest.mark.parametrize("code", [SOURCE, GUZZLE])
-def test_real_shapes_and_reanalysis(code):
-    task, shape = analyze(code)
+def test_real_shapes_and_reanalysis(code: str) -> None:
+    task, shape = required(analyze(code))
     h = guard(task, shape, code.encode())
     changed = code.replace(h.search_block, h.replace_block)
     assert "is_string" in changed and "!== 200" in changed
@@ -90,7 +92,7 @@ def test_real_shapes_and_reanalysis(code):
         GUZZLE.replace("'GET'", "'POST'"),
     ],
 )
-def test_no_edits_for_unresolved_or_guarded_calls(code):
+def test_no_edits_for_unresolved_or_guarded_calls(code: str) -> None:
     assert analyze(code) is None
 
 
@@ -103,11 +105,11 @@ def test_no_edits_for_unresolved_or_guarded_calls(code):
         "tests/Feature/FooTest.php",
     ],
 )
-def test_nonproduction_files_excluded(path):
+def test_nonproduction_files_excluded(path: str) -> None:
     assert not methods(path, SOURCE.encode())
 
 
-def test_ambiguous_origin_and_configuration():
+def test_ambiguous_origin_and_configuration() -> None:
     spec = contract()
     spec.endpoints[0].path = "/shops/{company}/{location}/books"
     code = SOURCE.replace(
@@ -116,13 +118,13 @@ def test_ambiguous_origin_and_configuration():
     (s,) = sites(methods(PATH, code.encode())[0])
     assert bind(s, spec, {}) is None
     files = {"config/desk.php": b"<?php return ['store'=>env('SHOP', 'uk/one')];"}
-    assert bind(s, spec, files).certainty == "configured"
+    assert required(bind(s, spec, files)).certainty == "configured"
     spec.endpoints.append(spec.endpoints[0].model_copy())
     assert bind(s, spec, files) is None
 
 
 @pytest.mark.parametrize("different", [True, False])
-def test_follow_local_identity_only_through_exact_queue_arguments(different):
+def test_follow_local_identity_only_through_exact_queue_arguments(different: bool) -> None:
     code = r"""<?php
 namespace App\Jobs;
 use Illuminate\Support\Facades\Http;
@@ -154,13 +156,13 @@ class Sync {
     ep = spec.endpoints[0]
     ep.method = "PATCH"
     ep.path = "/shops/{shop}/books/{book_number}"
-    ob = bind(site, spec, {})
+    ob = required(bind(site, spec, {}))
     assert ob.certainty == "candidate"
-    assert consume(ob, ep, funcs).kind == "discarded_write"
+    assert required(consume(ob, ep, funcs)).kind == "discarded_write"
     assert (identity(ob, funcs) is None) == different
 
 
-def test_context_allows_pinned_read_only_metadata_but_not_drift(tmp_path: Path):
+def test_context_allows_pinned_read_only_metadata_but_not_drift(tmp_path: Path) -> None:
     (tmp_path / "composer.lock").write_bytes(b"{}")
     original = {"composer.lock": digest(b"{}")}
     assert read_context(tmp_path, original) == {"composer.lock": b"{}"}

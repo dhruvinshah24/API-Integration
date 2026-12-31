@@ -13,7 +13,6 @@ import httpx
 import pytest
 from alembic.config import Config
 from fastapi.testclient import TestClient
-from PIL import Image, ImageDraw
 from sqlalchemy import Engine, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -102,7 +101,7 @@ _HTML_AUTH_WEBHOOKS = b"""<!DOCTYPE html>
 
 def _build_pdf_with_text(lines: list[str]) -> bytes:
     """Build a valid multi-line single-page PDF using PIL for quick deterministic text."""
-    # Use raw minimal PDF content stream (Helvetica Type1) so pdfplumber extracts exact text cleanly
+    # Use raw minimal PDF content stream (Helvetica Type1) so the parser extracts exact text cleanly
     body_ops = ["BT /F1 18 Tf 50 750 Td (PDF Manual) Tj ET"]
     for idx, line in enumerate(lines):
         escaped = line.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
@@ -135,8 +134,6 @@ def _build_pdf_with_text(lines: list[str]) -> bytes:
         f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n"
         .encode("ascii")
     )
-    # Keep Image/ImageDraw import cleanly referenced for helper parity
-    _ = (Image, ImageDraw)
     return bytes(out)
 
 

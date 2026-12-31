@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import io
 import os
 import uuid
 from collections.abc import Generator
@@ -11,7 +10,6 @@ from pathlib import Path
 import pytest
 from alembic.config import Config
 from fastapi.testclient import TestClient
-from PIL import Image
 from sqlalchemy import Engine, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -330,9 +328,10 @@ def test_worker_flags_scanned_pdf_and_fails_corrupted_pdf_permanently(
     assert isinstance(dev_headers, dict)
 
     # Image-only scanned PDF
-    buf = io.BytesIO()
-    Image.new("RGB", (300, 300), "white").save(buf, format="PDF")
-    scanned_bytes = buf.getvalue()
+    scanned_bytes = build_synthetic_pdf([
+        "q 400 0 0 400 0 0 cm BI /W 1 /H 1 /CS /RGB /BPC 8 /F /ASCIIHexDecode "
+        "ID FFFFFF> EI Q"
+    ])
 
     up_scan = client.post(
         f"/api/v1/integrations/{case_id}/documentation",

@@ -43,7 +43,7 @@ flowchart LR
 | Client | React 18.3.1, TypeScript 5.7.2, Vite 6.4.6, React Router and TanStack Query | Browser interface, development proxy, builds, route and request state |
 | API and worker | Python 3.12, FastAPI, Uvicorn, Pydantic | REST API, contracts, job processing and workflow |
 | Persistence | PostgreSQL 16, SQLAlchemy 2.x, psycopg, Alembic | Relational state, transactions, leases, versioning and schema migrations |
-| Documents | PyYAML, Beautiful Soup, pdfplumber, python-docx | YAML decoding, HTML and PDF extraction, Word export generation |
+| Documents | PyYAML, Beautiful Soup, pdfminer.six, python-docx | YAML decoding, HTML and PDF extraction, Word export generation |
 | AI | Offline mock, optional HTTPX OpenAI-compatible provider | Structured plan generation and critique |
 | PHP evidence | PHP 8.3, nikic/php-parser 5.10.0, Docker parser 1.2.8 | Bounded static records from read-only snapshots |
 | Controlled execution | Git, Docker validation images 1.1.1 and 1.1.4, PHP lint, PHPStan and PHPUnit | Approved patching, validation, and commit-bound receipts |

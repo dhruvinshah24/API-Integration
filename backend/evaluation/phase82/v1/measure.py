@@ -1,5 +1,4 @@
 """Replay source-authored operation labels against the real PHP parser and GapMatrix."""
-
 import argparse
 import json
 import shutil
@@ -7,11 +6,13 @@ import subprocess
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 from uuid import uuid4
 
 from app.core.config import Settings
-from app.schemas.capability_map import AstMethodCall, AstStaticCall
+from app.schemas.capability_map import AstMethodCall, AstStaticCall, CapabilityMap, PhpParsedFileAst
+from app.schemas.planning import GapMatrix
 from app.services.analysis import (
     DockerPhpAstRunner,
     inspect_composer_manifest,
@@ -39,7 +40,7 @@ def digest(data: bytes) -> str:
     return sha256(data).hexdigest()
 
 
-def verified_corpus() -> tuple[dict, dict]:
+def verified_corpus() -> tuple[dict[str, Any], dict[str, Any]]:
     manifest = json.loads((ROOT / "manifest.json").read_bytes())
     gold = json.loads((ROOT / "gold.json").read_bytes())
     expected_paths = {case["source"] for case in gold["cases"]}
@@ -77,18 +78,18 @@ def receiver_identity(call: AstMethodCall | AstStaticCall | None) -> str | None:
     return None
 
 
-def dimension_diff(expected: set, observed: set, counts: Counter, name: str) -> None:
+def dimension_diff(expected: set[Any], observed: set[Any], counts: Counter[str], name: str) -> None:
     counts[f"{name}_expected"] += len(expected)
     counts[f"{name}_correct"] += len(expected & observed)
     counts[f"{name}_missing"] += len(expected - observed)
     counts[f"{name}_extra"] += len(observed - expected)
 
 
-def score_case(case: dict, capability, source, matrix, counts: Counter) -> dict:
+def score_case(case: dict[str, Any], capability: CapabilityMap, source: PhpParsedFileAst, matrix: GapMatrix, counts: Counter[str]) -> dict[str, Any]:
     expected = case["expected"]
     by_line = {call["line"]: call for call in expected["calls"]}
     resolved: set[int] = set()
-    ast_calls = [*source.static_calls, *source.method_calls]
+    ast_calls: list[AstMethodCall | AstStaticCall] = [*source.static_calls, *source.method_calls]
     rows = []
     actual_by_id = {}
     cap_ids = build_capability_index(capability).http_client_ids
@@ -109,7 +110,7 @@ def score_case(case: dict, capability, source, matrix, counts: Counter) -> dict:
             None,
         )
         flow = client.outbound_flow
-        actual = {
+        actual: dict[str, Any] = {
             "id": cap_id,
             "target": client.target_url_or_expr,
             "method": client.http_method,
@@ -137,6 +138,7 @@ def score_case(case: dict, capability, source, matrix, counts: Counter) -> dict:
             dimension_diff(set(), set(actual["payload"]), counts, "payload")
             dimension_diff(set(), {tuple(guard) for guard in actual["guards"]}, counts, "guard")
             continue
+        assert anchor is not None
         resolved.add(anchor)
         counts["recovered_call_sites"] += 1
         counts["wrong_receiver"] += (
@@ -301,7 +303,7 @@ def main() -> None:
     if {file.relative_path for file in ast.files} != paths:
         raise ValueError("The parser did not return every frozen fixture.")
     sources = {file.relative_path: file for file in ast.files}
-    counts: Counter = Counter()
+    counts: Counter[str] = Counter()
     rows = []
     for case in gold["cases"]:
         case_id = case["case"]

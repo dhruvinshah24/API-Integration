@@ -1,9 +1,10 @@
 """Test the selector, registration and caller together on inert PHP."""
-
 from hashlib import sha256
 from pathlib import Path
 from uuid import uuid4
 
+from app.core.config import Settings
+from app.services.analysis.batches import scan_repository
 from app.services.analysis.provider_dispatch import DispatchIndex
 from evaluation.enterprise import measure as api
 
@@ -60,9 +61,9 @@ class Submit {
         data = src.replace("namespace Branch;", f"namespace {key};").encode()
         file.write_bytes(data)
         manifest[file.name] = sha256(data).hexdigest()
-    conf = api.Settings(_env_file=None, storage_root=tmp_path)
+    conf = Settings(_env_file=None, storage_root=tmp_path)
     with api.mounted(root, conf) as runner:
-        ast = api.scan_repository(
+        ast = scan_repository(
             runner,
             conf,
             case_id=uuid4(),

@@ -400,7 +400,7 @@ def test_delivery_review_and_retention(
         ):
             with world[engine_name].begin() as connection, pytest.raises(DBAPIError) as blocked:
                 connection.execute(text(statement))
-            assert blocked.value.orig.sqlstate == expected_state
+            assert getattr(blocked.value.orig, "sqlstate", None) == expected_state
 
     sibling = root.parent / "unrelated"
     sibling.mkdir()

@@ -1,11 +1,15 @@
 """Static input only. No fixture code is executed."""
-
 from hashlib import sha256
+from itertools import chain
 from pathlib import Path
 from uuid import uuid4
 
+from app.core.config import Settings
+from app.schemas.capability_map import AstMethodCall, AstStaticCall
+from app.services.analysis.batches import scan_repository
 from app.services.analysis.receiver_urls import ReceiverIndex
 from evaluation.enterprise import measure as api
+from tests.fixtures_typed import required
 
 
 def test_receiver_associations(tmp_path: Path) -> None:
@@ -62,7 +66,7 @@ test('store', function () {
 });
 """,
     }
-    conf = api.Settings(_env_file=None, storage_root=tmp_path)
+    conf = Settings(_env_file=None, storage_root=tmp_path)
     root = tmp_path / "src"
     manifest = {}
     for name, text in samples.items():
@@ -71,7 +75,7 @@ test('store', function () {
         file.write_bytes(text.encode())
         manifest[name] = sha256(text.encode()).hexdigest()
     with api.mounted(root, conf) as runner:
-        ast = api.scan_repository(
+        ast = scan_repository(
             runner,
             conf,
             case_id=uuid4(),
@@ -85,20 +89,22 @@ test('store', function () {
         )
     idx = ReceiverIndex(ast)
     seen = {
-        c.symbol_name.split("\\")[-1]: idx.resolve(c.symbol_name, c.outbound.flow)
+        required(c.symbol_name).split("\\")[-1]: required(
+            idx.resolve(required(c.symbol_name), c.outbound.flow)
+        )
         for f in ast.files
-        for c in [*f.static_calls, *f.method_calls]
+        for c in chain[AstMethodCall | AstStaticCall](f.static_calls, f.method_calls)
         if c.outbound
     }
     assert seen["Client::send"].target == "https://sample.test/v1/tasks"
-    assert seen["Client::send"].guard_info.fields == ["error.message"]
-    assert seen["Client::send"].receiver_url.test_fakes
-    assert seen["Client::check"].guard_info.failure == "return_false"
-    assert seen["Client::check"].receiver_url.segments == ["$this->model->data['id']"]
-    assert seen["Client::check"].target.endswith("/tasks/{dyn}")
-    assert seen["Client::local"].target.endswith("/other")
-    assert seen["Client::interpolated"].target.endswith("/sample")
-    assert seen["Client::helper"].target.endswith("/test")
+    assert required(seen["Client::send"].guard_info).fields == ["error.message"]
+    assert required(seen["Client::send"].receiver_url).test_fakes
+    assert required(seen["Client::check"].guard_info).failure == "return_false"
+    assert required(seen["Client::check"].receiver_url).segments == ["$this->model->data['id']"]
+    assert required(seen["Client::check"].target).endswith("/tasks/{dyn}")
+    assert required(seen["Client::local"].target).endswith("/other")
+    assert required(seen["Client::interpolated"].target).endswith("/sample")
+    assert required(seen["Client::helper"].target).endswith("/test")
     for key, host in [("Other", "other"), ("Constructor", "fixed"), ("T", "trait")]:
         assert seen[key + "::send"].target == f"https://{host}.test/tasks"
     for method in (

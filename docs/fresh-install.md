@@ -16,7 +16,13 @@ docker ps -a --format "{{.Names}}  {{.Ports}}"
 docker volume ls
 ```
 
-Use a free project name, such as `iapdev`, and an unused database port. If `iapdev-postgres` or `iapdev_postgres_data` already exists, choose a different **new** project name. Ports 8000 and 5173 should be free. Stop and investigate any failed command before continuing.
+Start in a new terminal with no inherited project credentials or database settings. Check for conflicts without printing any values.
+
+```powershell
+Get-ChildItem Env: | Where-Object Name -Match '^(COMPOSE_|POSTGRES_|IAP_|AI_|PHP_AST_|STORAGE_ROOT|JWT_|(TEST_)?(MIGRATION_)?DATABASE_URL)' | Select-Object Name
+```
+
+If a name is listed, use a clean shell or a separate account before continuing. Use a free project name, such as `iapdev`, and an unused database port. If `iapdev-postgres` or `iapdev_postgres_data` already exists, choose a different **new** project name. Ports 8000 and 5173 should be free. Stop and investigate any failed command before continuing.
 
 ## 2. Set up local services
 
@@ -86,6 +92,8 @@ Open [API health](http://127.0.0.1:8000/api/v1/health), then [health through the
 4. In **Gap Analysis**, run the comparison and download the Word report. Find `POST /v1/orders`. The sample client sends a customer ID and the specification calls for Bearer authentication.
 5. In **Plan Review**, choose **Generate Integration Plan**. Wait for completion and download the implementation plan. Check the evidence and unresolved items. Stop before approval or execution. This fixture is a small PHP client for static analysis, with no live payment service.
 
+The demo produces two Word downloads, `gap-analysis-v1.docx` and `implementation-plan-v1.docx`. The PDF reader extracts text and ruled tables directly with pdfminer.six. Scanned pages still need OCR or manual review. Check complex tables against their sources.
+
 ## 6. Stop and restart
 
 Use Ctrl+C in each terminal once jobs finish. From the repository root run `docker compose stop postgres`. Leave the volume and .env in place. Next time use `docker compose start postgres` and repeat step 4 only.
@@ -94,13 +102,18 @@ If jobs stay queued, check the worker terminal. For parser errors check Docker a
 
 ## Optional regression checks
 
-Only on a disposable test environment, verify both test URLs point to this installation's local `iap_test_db`. Tests reset that database. Stop the servers first and run the suites one at a time. Never target a shared instance.
+Use a fresh Python virtual environment for releases. Updating an older environment in place can retain removed transitive dependencies such as Pillow. Run the following commands from the repository root. Only on a disposable test environment, verify both test URLs point to this installation's local `iap_test_db`. Tests reset that database. Stop the servers first and run the suites one at a time. Never target a shared instance.
 
 ```powershell
 Push-Location backend
+.\.venv\Scripts\ruff.exe check app tests alembic
+.\.venv\Scripts\mypy.exe app tests
+.\.venv\Scripts\bandit.exe -r app -c pyproject.toml
+.\.venv\Scripts\pip-audit.exe --local
 .\.venv\Scripts\python.exe -m pytest
 Pop-Location
 Push-Location frontend
+npm.cmd audit
 npm.cmd run typecheck
 npm.cmd run lint
 npm.cmd test
