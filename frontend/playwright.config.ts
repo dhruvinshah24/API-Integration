@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const python = process.platform === "win32" ? "..\\backend\\.venv\\Scripts\\python.exe" : "../backend/.venv/bin/python";
+const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const uiPort = Number(process.env.E2E_FRONTEND_PORT ?? 5173);
 const apiPort = Number(process.env.E2E_BACKEND_PORT ?? 8000);
 
@@ -24,13 +26,13 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: "..\\backend\\.venv\\Scripts\\python.exe ../backend/tests/e2e_server.py",
+      command: `${python} ../backend/tests/e2e_server.py`,
       url: `http://127.0.0.1:${apiPort}/api/v1/health`,
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: `npm.cmd run dev -- --host 127.0.0.1 --port ${uiPort}`,
+      command: `${npm} run dev -- --host 127.0.0.1 --port ${uiPort}`,
       url: `http://127.0.0.1:${uiPort}`,
       reuseExistingServer: false,
       timeout: 30_000,

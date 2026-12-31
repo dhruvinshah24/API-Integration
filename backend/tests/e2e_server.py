@@ -127,7 +127,10 @@ def _seed_execution_fixture(app: FastAPI, worker: ExecutionWorker) -> None:
 
 
 def main() -> None:
+    from tests.isolated_database import pin_test_database
+
     base_settings = get_settings()
+    pin_test_database(base_settings)
     migration_url = base_settings.test_migration_database_url
     test_db_url = base_settings.test_database_url
     if "iap_test_db" not in migration_url or "iap_test_db" not in test_db_url:

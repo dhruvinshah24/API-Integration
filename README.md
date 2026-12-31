@@ -30,10 +30,16 @@ Start with the [handover index](docs/project-closure/README.md) for the verified
 - [Complete workflow](docs/project-closure/03-complete-workflow.md), [technical handover](docs/project-closure/04-technical-handover.md), and [installation and operations](docs/project-closure/05-installation-and-operations.md)
 - [Demonstration runbook](docs/project-closure/06-demonstration-runbook.md), [verification and benchmarks](docs/project-closure/07-verification-and-benchmarks.md), [security and safety](docs/project-closure/08-security-and-safety.md), and [known limitations](docs/project-closure/09-known-limitations.md)
 
+## Installing from a fresh clone
+
+Start with the [Windows installation and first report walkthrough](docs/fresh-install.md).
+It includes a new database, a private login and a reproducible offline case.
+Saved workspaces and accounts belong to their original installation.
+
 ## Prerequisites
 
 - **Python 3.12** (use `py -3.12` on Windows when another Python version is default)
-- **Node.js & npm** (use `npm.cmd` in Windows PowerShell if script execution policy blocks `npm.ps1`)
+- **Node.js 22.13+ or 24 LTS and npm** (use `npm.cmd` in Windows PowerShell if script execution policy blocks `npm.ps1`)
 - **Git** (verified `2.56.1`)
 - **Docker Desktop & Docker Compose** (verified `29.10.1` / `v5.8.1`)
 
@@ -41,11 +47,11 @@ Start with the [handover index](docs/project-closure/README.md) for the verified
 
 ### 1. Environment Variables & Local PostgreSQL
 
-Copy `.env.example` to `.env` for local development (never commit `.env`), then start PostgreSQL 16:
+For a new development instance, first verify that the Compose project name and port are unused. Existing installations should keep their current settings.
 
 ```powershell
-Copy-Item .env.example .env
-docker compose up -d
+py -3.12 scripts/init_dev.py --project iapdev --db-port 5432
+docker compose up -d --wait postgres
 docker compose ps
 ```
 
@@ -68,7 +74,7 @@ Run migrations, optional dev-only seed (`APP_ENV=development` only), and backend
 
 ```powershell
 .\.venv\Scripts\alembic.exe upgrade head
-.\.venv\Scripts\python.exe -m app.db.seed
+.\.venv\Scripts\python.exe ..\scripts\seed_private.py
 .\.venv\Scripts\alembic.exe current
 .\.venv\Scripts\ruff.exe check app tests alembic
 .\.venv\Scripts\mypy.exe app tests
