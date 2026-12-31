@@ -1,0 +1,22 @@
+{
+  "depot.json": "196b3e86f574d38af29085bd864f19b487f3486a0a589c1e0d580082f6bb0acd",
+  "expected.json": "d7912786f4595519443a170e6f1c7b82b2af03e0f04df7874a347cce4c6b414f",
+  "warehouse/app/Clients/Depot.php": "bdf3129fb79e652d8fc36b4ef83cfefe87911c18d5b5b726d061788553052e5d",
+  "warehouse/app/Controllers/OrderController.php": "b34052a6441a4b23f6e175c2ff7dde95ecd94c5d45247d19ad8c1d54714826d5",
+  "warehouse/app/Controllers/RefundHook.php": "8e47c693104541132d7a0e644a8e9e62a2ac04cc4f1524ecb854da3045f8c880",
+  "warehouse/app/DTO/Placement.php": "8740342cd45475d53d037edfd99695a75fbbdb5fffe3688e31a252155ff09a8a",
+  "warehouse/app/Events/Placed.php": "105dfabf8335e2d4c1bf5f5b27d259dd01d6805f58621c3453dcd82ec066d936",
+  "warehouse/app/Jobs/Resubmit.php": "ccea06169be84bc697fac49915a217ad88554fb4a022bbbdfe892a4282c8f16d",
+  "warehouse/app/Jobs/SyncStock.php": "1e94aa8686be95678a28331702c4b74b6c2872f56c65bf8eb83a5d6f87400b5e",
+  "warehouse/app/Models/Purchase.php": "e6d24ff427bd67800f1af6d97fa9c9e91ad7821206295bfb9c85e296a1eb3628",
+  "warehouse/app/Models/Supplier.php": "d9f5a03cebc206e32ec085fa1a7c32ebf844c5e2696964032f59287d918db6b1",
+  "warehouse/app/Repositories/Inventory.php": "c3ea6f1a3a62d5c96257762d4c5fca52c5dc4de37a3f6dc30825528bd5a5727f",
+  "warehouse/app/Requests/OrderRequest.php": "cb48f19ab7436e3a5ecf00683a1e81e75602d9776553af28b0abfbf9da18fac4",
+  "warehouse/app/Services/Onboarding.php": "b508cb411525a71e81721ce42d383a5e46d3c4218cf68b14e71833898ac2f137",
+  "warehouse/app/Services/Purchasing.php": "6bfedecc08eba0195505632dc18dedc35990ba72254339cc72f1813a029af90d",
+  "warehouse/app/Services/Returns.php": "801c867a525b791ebc3849cc989e5d3748cc9073b79bc2fc37f8d25c1c840441",
+  "warehouse/composer.json": "7df37c0ab56a81e985372a7fdf8b8bd78c33fb3789fd1bc630d6fde4e83a9566",
+  "warehouse/routes/api.php": "5c6d72eb8776bb1e68addd3c8fcdfcbee3d4da572b3cd686bb432291b6e2d748",
+  "warehouse/routes/console.php": "d970c104a86b265d8ea9377e9a1fe67e787a4e453676ca72f74fb6b1decaaa0c",
+  "warehouse/tests/Feature/DepotTest.php": "f97c63207dce6547ee574fa10148d6e716c3a2be663988ffe1f196cd49d773b5"
+}

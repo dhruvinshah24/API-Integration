@@ -1,0 +1,169 @@
+{
+  "run_id": "6be47809-eead-47cf-b5a0-14b0ee9f1a6d",
+  "baseline_tree": "1cd999d323974e671a832b76170d1b11b1f75499",
+  "original_archive_sha256": "75c771baef5f9db1c38c683f17d842170e61dd935627c6216d0a4de99eb39d43",
+  "original_archive_files": 36,
+  "matched_baseline_files": 23,
+  "receipts": [
+    {
+      "step_id": "STEP-03",
+      "step_commit": "546964e11e055cf63b661a100f3a0e4164ad508a",
+      "status": "passed",
+      "repair_attempt": 1,
+      "checks": [
+        {
+          "kind": "scope",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "security",
+          "status": "passed",
+          "code": "ok",
+          "files": [],
+          "tool_version": null
+        },
+        {
+          "kind": "lint",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "static",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "tests",
+          "status": "passed",
+          "code": "ok",
+          "files": [],
+          "tool_version": "12.5.47"
+        }
+      ],
+      "replayed": false
+    },
+    {
+      "step_id": "STEP-04",
+      "step_commit": "30d8d459710a88d6e5e10910dc0f8d19160890f4",
+      "status": "passed",
+      "repair_attempt": 0,
+      "checks": [
+        {
+          "kind": "scope",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "security",
+          "status": "passed",
+          "code": "ok",
+          "files": [],
+          "tool_version": null
+        },
+        {
+          "kind": "lint",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "static",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "tests",
+          "status": "passed",
+          "code": "ok",
+          "files": [],
+          "tool_version": "12.5.47"
+        }
+      ],
+      "replayed": false
+    },
+    {
+      "step_id": "STEP-05",
+      "step_commit": "bd1de521c3f9b24e36fbac4b6b1cc909bea8c54e",
+      "status": "passed",
+      "repair_attempt": 0,
+      "checks": [
+        {
+          "kind": "scope",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "security",
+          "status": "passed",
+          "code": "ok",
+          "files": [],
+          "tool_version": null
+        },
+        {
+          "kind": "lint",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "static",
+          "status": "passed",
+          "code": "ok",
+          "files": [
+            "app/Services/NorthstarInventoryClient.php"
+          ],
+          "tool_version": null
+        },
+        {
+          "kind": "tests",
+          "status": "passed",
+          "code": "ok",
+          "files": [],
+          "tool_version": "12.5.47"
+        }
+      ],
+      "replayed": false
+    }
+  ],
+  "scope_claim": {
+    "reported_without_eligible_php_files": 9,
+    "reported_total": 13,
+    "verification": "unverified",
+    "missing_evidence": [
+      "complete approved Plan v1",
+      "authoritative approved proposed file changes and requirement-to-step bindings"
+    ]
+  },
+  "contract_association": "Candidate matches the supplied kit file and stored artifact bytes. Historical case-to-document binding is unverified offline."
+}

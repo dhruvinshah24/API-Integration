@@ -1,0 +1,102 @@
+{
+  "repo_source_id": "northstar_blocked:repository",
+  "snapshot_hash": "5be522f340cb023a67cf90969a550474ede82a8bf3d7b30d5796384d57c03a85",
+  "framework_detection": {
+    "primary_framework": "laravel"
+  },
+  "coverage": {
+    "total_files_in_archive": 23,
+    "analyzed_php_files": 21,
+    "excluded_files_count": 0,
+    "limitations": [
+      "Curated offline CapabilityMap; PHP parser and adapter execution were not measured."
+    ]
+  },
+  "external_http_clients": [
+    {
+      "client_library": "laravel_http",
+      "http_method": "POST",
+      "target_url_or_expr": "{dyn}/items",
+      "evidence": [
+        {
+          "file_path": "app/Services/NorthstarInventoryClient.php",
+          "line_start": 12,
+          "line_end": 20,
+          "symbol_name": "App\\Services\\NorthstarInventoryClient::createItem",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "northstar_blocked:repository"
+        }
+      ],
+      "caller_symbol": "App\\Services\\NorthstarInventoryClient::createItem",
+      "auth_header_hints": [
+        "Authorization"
+      ],
+      "bearer_token": true,
+      "payload_fields": [
+        "sku",
+        "name",
+        "quantity"
+      ],
+      "payload_evidence": [],
+      "json_response_evidence": [
+        {
+          "file_path": "app/Http/Controllers/InventoryImportController.php",
+          "line_start": 19,
+          "line_end": 27,
+          "symbol_name": "App\\Http\\Controllers\\InventoryImportController::__invoke",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "northstar_blocked:repository"
+        }
+      ],
+      "is_dynamic_target": true,
+      "target_config_key": "services.northstar.url",
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/inventory/import",
+      "handler_symbol": "App\\Http\\Controllers\\InventoryImportController::__invoke",
+      "evidence": [
+        {
+          "file_path": "routes/api.php",
+          "line_start": 6,
+          "line_end": 6,
+          "symbol_name": "App\\Http\\Controllers\\InventoryImportController::__invoke",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "northstar_blocked:repository"
+        }
+      ],
+      "response_statuses": [],
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ],
+  "config_references": [
+    {
+      "config_key": "services.northstar.url",
+      "source_file": "config/services.php",
+      "access_pattern": "env()",
+      "evidence": [
+        {
+          "file_path": "config/services.php",
+          "line_start": 6,
+          "line_end": 6,
+          "symbol_name": null,
+          "extraction_method": "config_file",
+          "confidence": "documented",
+          "repo_source_id": "northstar_blocked:repository"
+        }
+      ],
+      "declared_url_default": "http://127.0.0.1:8010/v1",
+      "environment_override": "NORTHSTAR_API_URL",
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ]
+}

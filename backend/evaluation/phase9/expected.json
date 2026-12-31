@@ -1,0 +1,180 @@
+{
+  "provenance": "Internally authored before replay. No independent review.",
+  "operations": {
+    "POST /orders": {
+      "expected": {
+        "": "covered",
+        "auth": "review",
+        "responses": "review",
+        "X-Warehouse": "covered",
+        "Idempotency-Key": "missing",
+        "409 application/json": "review",
+        "422 application/json": "review",
+        "request": "partial"
+      },
+      "evidence": "Depot::submit lacks location.bin and key. OrderRequest::rules validates bin and quantity only on the HTTP route. Purchasing::place saves without checking id. Resubmit::handle retries.",
+      "checks": [
+        "extend DepotTest::test_order_reference",
+        "same reference across attempts, different bookings distinct",
+        "keep X-Warehouse and location.warehouse",
+        "no placed event or state advance on malformed 201",
+        "test queue separately"
+      ],
+      "policy": "Reuse the order reference as Idempotency-Key on each retry. Only mark placed after 201 and a valid id."
+    },
+    "GET /orders/{id}": {
+      "expected": {
+        "": "covered",
+        "auth": "review",
+        "responses": "review",
+        "id": "review"
+      },
+      "evidence": "Depot::find concatenates id. Encoding unresolved.",
+      "checks": [
+        "encoded id",
+        "missing id in reply"
+      ],
+      "policy": ""
+    },
+    "POST /shipments": {
+      "expected": {
+        "": "covered",
+        "auth": "review",
+        "responses": "review",
+        "request": "covered"
+      },
+      "evidence": "Depot::ship sends both fields. Purchasing::fulfill unconditionally marks complete.",
+      "checks": [
+        "partial vs complete",
+        "failure preserves prior state"
+      ],
+      "policy": "Only complete the order on complete state. Partial quantities leave the order open."
+    },
+    "GET /stock": {
+      "expected": {
+        "": "covered",
+        "auth": "review",
+        "responses": "review",
+        "X-Warehouse": "covered",
+        "cursor": "review",
+        "429 application/json": "review"
+      },
+      "evidence": "Depot::stock reads first items only. SyncStock::handle calls Inventory::reconcile.",
+      "checks": [
+        "extend DepotTest::test_stock_empty",
+        "two pages, throttled retry",
+        "preserve reserved stock"
+      ],
+      "policy": "Follow next_cursor with cursor until absent. Limit 60 requests per minute. Respect Retry-After on 429."
+    },
+    "GET /suppliers/{id}": {
+      "expected": {
+        "": "covered",
+        "auth": "review",
+        "responses": "review",
+        "id": "review"
+      },
+      "evidence": "Depot::supplier uses rawurlencode. Runtime path matching unverified.",
+      "checks": [
+        "escaped supplier id"
+      ],
+      "policy": ""
+    },
+    "POST /suppliers": {
+      "expected": {
+        "": "covered",
+        "auth": "review",
+        "responses": "review",
+        "request": "partial"
+      },
+      "evidence": "Onboarding::register and Depot::onboard lack region. Region source unknown.",
+      "checks": [
+        "resolve region source first",
+        "reject unknown region"
+      ],
+      "policy": ""
+    },
+    "POST /orders/{id}/cancel": {
+      "expected": {
+        "": "missing",
+        "auth": "review",
+        "responses": "review",
+        "id": "review"
+      },
+      "evidence": "Purchasing::cancel guards shipped units but has no outbound call. Investigate client scope.",
+      "checks": [
+        "shipped stock stays intact"
+      ],
+      "policy": ""
+    },
+    "POST /returns": {
+      "expected": {
+        "": "review",
+        "auth": "review",
+        "responses": "review",
+        "request": "review"
+      },
+      "evidence": "Returns::send resolves driver dynamically. No statically verified request.",
+      "checks": [
+        "resolve driver binding",
+        "test refund adjustments once"
+      ],
+      "policy": ""
+    }
+  },
+  "global_rows": {
+    "DepotOAuth": "review",
+    "https://depot.test": "covered"
+  },
+  "policy": [
+    "Injection alone cannot prove refresh or scopes",
+    "Endpoint coverage measures transport only. Request coverage measures required field paths, not value validation. Investigate unproven constraints, responses and all missing caller bindings.",
+    "RefundHook::receive increments per delivery. Require event_id deduplication before adjustment. Signed middleware wiring unverified.",
+    "Inventory::reserve locks row and guards stock minus reserved. Preserve separate counters."
+  ],
+  "edges": [
+    [
+      "OrderController::store",
+      "Purchasing::place"
+    ],
+    [
+      "Purchasing::place",
+      "Depot::submit"
+    ],
+    [
+      "Resubmit::handle",
+      "Depot::submit"
+    ],
+    [
+      "Purchasing::fulfill",
+      "Depot::ship"
+    ],
+    [
+      "SyncStock::handle",
+      "Depot::stock"
+    ],
+    [
+      "SyncStock::handle",
+      "Inventory::reconcile"
+    ],
+    [
+      "Onboarding::register",
+      "Depot::onboard"
+    ]
+  ],
+  "steps": {
+    "POST /orders Idempotency-Key": "Depot::submit",
+    "POST /orders request": "Depot::submit"
+  },
+  "dependencies": [],
+  "tests": {
+    "POST /orders request": "DepotTest::test_order_reference"
+  },
+  "pending": [
+    "resolve OAuth lifecycle",
+    "resolve supplier region",
+    "verify response contracts and state changes",
+    "prove dynamic driver and webhook wiring",
+    "verify pagination and retry limits"
+  ]
+}

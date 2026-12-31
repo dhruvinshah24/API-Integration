@@ -1,0 +1,8 @@
+gateway:
+  url: https://api.partner.example/v2
+  api_key: "%env(PARTNER_API_KEY)%"
+routes:
+  health_check:
+    path: /config-health
+    methods: [GET]
+    controller: App\ConfigApp\HealthController::check

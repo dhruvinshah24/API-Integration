@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "integration-automation-platform-backend"
+version = "0.1.0"
+description = "Backend API and execution worker for the Integration Automation Platform."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.165.1",
+    "uvicorn[standard]==0.55.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "httpx==0.29.0",
+    "beautifulsoup4==4.15.0",
+    "python-multipart==0.0.31",
+    "PyYAML==6.0.4",
+    "pdfplumber==0.11.11",
+    "python-docx==1.2.0",
+    "sqlalchemy==2.1.9",
+    "alembic==1.20.1",
+    "psycopg[binary]==3.3.9",
+    "pyjwt==2.15.1",
+    "cryptography==51.0.1",
+    "tree-sitter==0.25.2",
+    "tree-sitter-php==0.24.1",
+    "argon2-cffi==25.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx2==2.17.2",
+    "pytest==9.2.0",
+    "ruff==0.17.6",
+    "mypy==1.20.2",
+    "types-PyYAML==6.0.12.20250915",
+    "bandit==1.9.4",
+    "pip-audit==2.10.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"
+markers = [
+    "integration: tests requiring an isolated PostgreSQL test database",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "N", "SIM"]
+ignore = ["S101"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pdfplumber", "pdfplumber.*", "pdfminer", "pdfminer.*"]
+ignore_missing_imports = true
+
+[tool.bandit]
+targets = ["app"]
+exclude_dirs = ["tests", ".venv"]

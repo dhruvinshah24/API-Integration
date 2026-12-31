@@ -1,0 +1,10 @@
+openapi: 3.0.3
+info: {title: Outbound Health Synchronization, version: 1.0.0}
+servers:
+  - url: https://status.partner.example
+paths:
+  /health:
+    get:
+      operationId: getRemoteHealth
+      responses:
+        '200': {description: Partner health returned}

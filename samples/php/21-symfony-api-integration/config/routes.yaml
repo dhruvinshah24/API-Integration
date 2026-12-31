@@ -1,0 +1,9 @@
+config_status:
+  path: /config-status
+  methods: [GET]
+  controller: App\Controller\InvoiceController::publicPing
+
+duplicate_invoice:
+  path: /api/invoices
+  methods: [POST]
+  controller: App\Controller\InvoiceController::create

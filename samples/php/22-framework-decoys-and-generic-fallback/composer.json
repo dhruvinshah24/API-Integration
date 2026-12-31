@@ -1,0 +1,8 @@
+{
+  "name": "fixture/generic-decoy-fallback",
+  "require": {
+    "php": "^8.2",
+    "psr/log": "^3.0",
+    "symfony/http-client": "^7.0"
+  }
+}

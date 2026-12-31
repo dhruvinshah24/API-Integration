@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: Acme Payments API
+  version: 1.0.0
+servers:
+  - url: https://api.acme.test/v1
+security:
+  - BearerAuth: []
+paths:
+  /payments:
+    post:
+      summary: Create a payment
+      operationId: createPayment
+      parameters:
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, currency]
+              properties:
+                amount: { type: number }
+                currency: { type: string }
+      responses:
+        '201': { description: Payment created }
+    get:
+      summary: List payments
+      operationId: listPayments
+      responses:
+        '200': { description: Payment list }
+  /payments/{payment_id}:
+    get:
+      summary: Get a payment
+      operationId: getPayment
+      parameters:
+        - in: path
+          name: payment_id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Payment details }
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer

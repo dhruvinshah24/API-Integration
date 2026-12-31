@@ -1,0 +1,249 @@
+{
+  "base": "af6b936f21a3e0de0baae3c17e2df1dc47625c4a",
+  "record_cap_per_file": 80,
+  "benchmark_type": "synthetic PHP, authored before current-parser observation",
+  "cases": [
+    {
+      "id": "01-direct",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "headers": [
+          "Authorization",
+          "X-Store-ID"
+        ],
+        "bearer": true,
+        "payload": [
+          "order_ref"
+        ],
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 9
+      }
+    },
+    {
+      "id": "02-config",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "{dyn}/v1/orders",
+        "config": "services.basketpay.url",
+        "runtime_origin": "overrideable",
+        "contract": "conditional",
+        "path": "app/Checkout.php",
+        "outbound_line": 9
+      }
+    },
+    {
+      "id": "03-headers",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "headers": [
+          "X-Store-ID",
+          "Idempotency-Key"
+        ],
+        "absent_headers": [
+          "X-Stale"
+        ],
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 10
+      }
+    },
+    {
+      "id": "04-payload",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "payload": [
+          "order_ref",
+          "items"
+        ],
+        "nested_payload": [
+          "items[].sku",
+          "items[].quantity"
+        ],
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 10
+      }
+    },
+    {
+      "id": "05-guard",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "payload": [
+          "items"
+        ],
+        "guards": [
+          "items nonempty",
+          "items[0].quantity integer"
+        ],
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 9
+      }
+    },
+    {
+      "id": "06-unused-helper",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::unused",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "entry_link": false,
+        "contract": "unconnected",
+        "path": "app/Checkout.php",
+        "outbound_line": 8
+      }
+    },
+    {
+      "id": "07-invoked-helper",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\BasketPayClient::createOrder",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "entry_link": true,
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 13
+      }
+    },
+    {
+      "id": "08-injected-client",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "library": "laravel_http",
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 8
+      }
+    },
+    {
+      "id": "09-wrong-method",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "PUT",
+        "target": "https://basketpay.test/v1/orders",
+        "contract": "wrong_method",
+        "path": "app/Checkout.php",
+        "outbound_line": 7
+      }
+    },
+    {
+      "id": "10-wrong-host",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://other.test/v1/orders",
+        "contract": "wrong_origin",
+        "path": "app/Checkout.php",
+        "outbound_line": 7
+      }
+    },
+    {
+      "id": "11-inbound-only",
+      "expected": {
+        "outbound": 0,
+        "inbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "contract": "inbound_only",
+        "path": "app/Checkout.php",
+        "outbound_line": null,
+        "caller": null
+      }
+    },
+    {
+      "id": "12-header-wrong-operation",
+      "expected": {
+        "outbound": 2,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "headers": [],
+        "absent_headers": [
+          "X-Store-ID"
+        ],
+        "other_headers": [
+          "X-Store-ID"
+        ],
+        "contract": "header_wrong_operation",
+        "path": "app/Checkout.php",
+        "outbound_line": 7
+      }
+    },
+    {
+      "id": "13-record-budget",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "coverage": "truncated",
+        "contract": "unknown_budget",
+        "path": "app/Checkout.php",
+        "outbound_line": 157
+      }
+    },
+    {
+      "id": "14-ambiguous-origin",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "runtime_origin": "ambiguous",
+        "contract": "unknown_origin",
+        "path": "app/Checkout.php",
+        "outbound_line": 9
+      }
+    }
+  ],
+  "input_hashes": {
+    "inputs/01-direct/app/Checkout.php": "3a3623cb87d18da24c75cf5cddb3bc0c4a026fe5d2176a916c967dfd24c30266",
+    "inputs/02-config/app/Checkout.php": "64274e7c94cd642502ab8948d8083eafef8cf4c1b894c8bb7f35c9783e010412",
+    "inputs/02-config/config/services.php": "0f0d9c8e1ec819db652b7e1e7bf8d1457ffb913adb96fff345064df14ab73a4a",
+    "inputs/03-headers/app/Checkout.php": "3abd58940022827ac466b075facab4b775d8e61fe1be5ed3d538980ae2f4a3bf",
+    "inputs/04-payload/app/Checkout.php": "e513e6db17e3d56ebc4d60a18781180d55d21137a3227c61451518c2815dde9c",
+    "inputs/05-guard/app/Checkout.php": "85336303522482058de7817db4607b7969c44101bf2e1ecf1396a7af0466934e",
+    "inputs/06-unused-helper/app/Checkout.php": "dc2091f68d9e4eba34348178ec4d011c6fdcc9b7b22ee2643b0597956c2003e0",
+    "inputs/07-invoked-helper/app/Checkout.php": "b1632158f76b1566ca9bc33d37d4551bdc25da763d1a1975454514eb4a54dd17",
+    "inputs/08-injected-client/app/Checkout.php": "bda1b5db0e712113dbafebb1bcf385884aa88bdc5f41173ac7f94d1c3dba9d47",
+    "inputs/09-wrong-method/app/Checkout.php": "8479fb00956549084286938b6996020484c4f9895e339ceecf7d10e94c68c09f",
+    "inputs/10-wrong-host/app/Checkout.php": "fab86b7dd2cc0a1ea81c823d4b8a786d8477ac2842c65b9b5a5a9c84d6104f34",
+    "inputs/11-inbound-only/app/Checkout.php": "5ed72d42b031c487a44531d7a59fab526a704208915726b80179130dc7b94d77",
+    "inputs/12-header-wrong-operation/app/Checkout.php": "a888944bed961aa05768d2986de083cafd9499817560b5c35e4a4bda3ee4b5f5",
+    "inputs/13-record-budget/app/Checkout.php": "c7246041d29f8d3842509247df0bc0253f2055da485bcafe6fdaec30ba254d3d",
+    "inputs/14-ambiguous-origin/app/Checkout.php": "d18fb23f70f3f23d8e4781d45b12d805462123ce4aafb11fff49d24ab2050db4",
+    "contract.json": "60198297696edc153558c04d13e4fecbd680e6d9a7108898f507a5d13505991e"
+  }
+}

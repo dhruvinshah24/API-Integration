@@ -1,0 +1,335 @@
+{
+  "case": "payments",
+  "requirements": [
+    {
+      "spec_section": "auth_schemes",
+      "fact_key": "BearerAuth",
+      "documentation_pointer": "#/components/securitySchemes/BearerAuth",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "sample-php-app/app/Services/PaymentClient.php",
+          "symbol": "PaymentClient::create"
+        }
+      ],
+      "rationale": "Outbound client uses withToken.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "base_urls",
+      "fact_key": "https://api.acme.test/v1",
+      "documentation_pointer": "#/servers/0/url",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "sample-php-app/app/Services/PaymentClient.php",
+          "symbol": "PaymentClient::create"
+        }
+      ],
+      "rationale": "Configured target key is observed; the runtime value is unverified.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Inspect effective services.acme.url without collecting secrets."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "POST /payments",
+      "documentation_pointer": "#/paths/~1payments/post",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "sample-php-app/app/Services/PaymentClient.php",
+          "symbol": "PaymentClient::create"
+        }
+      ],
+      "rationale": "Method and path are explicit. The configured origin remains unverified.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Confirm environment target and an exact POST request."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "required_headers",
+      "fact_key": "POST /payments Idempotency-Key",
+      "documentation_pointer": "#/paths/~1payments/post/parameters/0",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "sample-php-app/app/Services/PaymentClient.php",
+          "symbol": "PaymentClient::create"
+        }
+      ],
+      "rationale": "The outbound call only sets Bearer auth.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient::create"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert key transmission and reuse across retries."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.request",
+      "fact_key": "POST /payments request",
+      "documentation_pointer": "#/paths/~1payments/post/requestBody",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "sample-php-app/app/Http/Controllers/PaymentController.php",
+          "symbol": "PaymentController::create"
+        },
+        {
+          "path": "sample-php-app/app/Services/PaymentClient.php",
+          "symbol": "PaymentClient::create"
+        }
+      ],
+      "rationale": "Both fields are forwarded. Code here does not establish requiredness or data types.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Http/Controllers/PaymentController.php",
+            "symbol": "PaymentController::create"
+          },
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient::create"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert amount and currency validation and JSON values."
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "POST /payments responses",
+      "documentation_pointer": "#/paths/~1payments/post/responses/201",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "sample-php-app/app/Services/PaymentClient.php",
+          "symbol": "PaymentClient::create"
+        }
+      ],
+      "rationale": "JSON decode is visible; no 201 handling. The contract supplies no response schema.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient::create"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert status behavior separately from body decoding."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.auth",
+      "fact_key": "POST /payments auth",
+      "documentation_pointer": "#/paths/~1payments/post",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "sample-php-app/app/Services/PaymentClient.php",
+          "symbol": "PaymentClient::create"
+        }
+      ],
+      "rationale": "Bearer applied on the target request.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "GET /payments",
+      "documentation_pointer": "#/paths/~1payments/get",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "No outbound call to this operation in the inspected fixture.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert exact outbound method and URL."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "GET /payments responses",
+      "documentation_pointer": "#/paths/~1payments/get/responses",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "No response handling for this outbound operation.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient"
+          }
+        ],
+        "dependencies": [
+          "GET /payments"
+        ],
+        "validation": "Fake documented HTTP statuses and assert operation-specific handling."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.auth",
+      "fact_key": "GET /payments auth",
+      "documentation_pointer": "#/paths/~1payments/get",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [],
+      "rationale": "Inherited auth is part of the missing operation. Review whether its separate row should be missing or indeterminate.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient"
+          }
+        ],
+        "dependencies": [
+          "GET /payments"
+        ],
+        "validation": "Assert Bearer on the exact request."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "GET /payments/{payment_id}",
+      "documentation_pointer": "#/paths/~1payments~1{payment_id}/get",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "No outbound call to this operation in the inspected fixture.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert exact outbound method and URL."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "GET /payments/{payment_id} responses",
+      "documentation_pointer": "#/paths/~1payments~1{payment_id}/get/responses",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "No response handling for this outbound operation.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient"
+          }
+        ],
+        "dependencies": [
+          "GET /payments/{payment_id}"
+        ],
+        "validation": "Fake documented HTTP statuses and assert operation-specific handling."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.auth",
+      "fact_key": "GET /payments/{payment_id} auth",
+      "documentation_pointer": "#/paths/~1payments~1{payment_id}/get",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [],
+      "rationale": "Inherited auth is part of the missing operation. Review whether its separate row should be missing or indeterminate.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient"
+          }
+        ],
+        "dependencies": [
+          "GET /payments/{payment_id}"
+        ],
+        "validation": "Assert Bearer on the exact request."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.parameters",
+      "fact_key": "GET /payments/{payment_id} payment_id",
+      "documentation_pointer": "#/paths/~1payments~1{payment_id}/get/parameters/0",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [],
+      "rationale": "No call binds this path parameter. Review whether its separate row should be missing or indeterminate.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "sample-php-app/app/Services/PaymentClient.php",
+            "symbol": "PaymentClient"
+          }
+        ],
+        "dependencies": [
+          "GET /payments/{payment_id}"
+        ],
+        "validation": "Assert encoded identifier in outgoing URL."
+      },
+      "critical_false_covered": true
+    }
+  ],
+  "adjudication": [
+    "Agree how dependent response/auth/parameter rows should be classified when their endpoint is missing. Response rows currently propose missing where there is no handler."
+  ]
+}

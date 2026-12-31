@@ -1,0 +1,15 @@
+{
+  "name": "iap/php-ast-parser",
+  "description": "Restricted read-only PHP AST scanner built with nikic/php-parser",
+  "type": "project",
+  "license": "BSD-3-Clause",
+  "require": {
+    "php": "^8.3",
+    "nikic/php-parser": "5.10.0"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "allow-plugins": false
+  }
+}

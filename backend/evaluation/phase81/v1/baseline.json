@@ -1,0 +1,1136 @@
+{
+  "commit": "af6b936f21a3e0de0baae3c17e2df1dc47625c4a",
+  "parser_image": "iap-php-ast-parser:1.2.4",
+  "rules": "gap-rules-1.6",
+  "gold_sha256": "e35df97901eac105e9f06b97c1cb799646b349011bd1a9a3bf9ebfbf3f0c0d4e",
+  "cases": [
+    {
+      "case": "01-direct",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "headers": [
+          "Authorization",
+          "X-Store-ID"
+        ],
+        "bearer": true,
+        "payload": [
+          "order_ref"
+        ],
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 9
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [
+              "X-Store-ID",
+              "Authorization"
+            ],
+            "bearer_token": true,
+            "payload_fields": [
+              "order_ref"
+            ],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-01-direct",
+                "file_path": "app/Checkout.php",
+                "line_start": 7,
+                "line_end": 9,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::withToken(config('services.basketpay.token')) ->withHeaders(['X-Store-ID' => 'store-demo']) ->post('https://basketpay.test/v1/orders', ['order_ref' => $value]); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [
+          "X-Store-ID",
+          "Authorization"
+        ],
+        "main_payload": [
+          "order_ref"
+        ],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [
+          {
+            "config_key": "services.basketpay.token",
+            "source_file": "app/Checkout.php",
+            "access_pattern": "config()",
+            "declared_url_default": null,
+            "environment_override": null,
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-01-direct",
+                "file_path": "app/Checkout.php",
+                "line_start": 7,
+                "line_end": 7,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "config()('services.basketpay.token' -> [VALUE_OMITTED])"
+              }
+            ]
+          }
+        ],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "already_implemented",
+        "endpoint_rule": "RULE-EP-EXACT-MATCH",
+        "header_status": "already_implemented",
+        "header_rule": "RULE-HDR-MATCH",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-PARTIAL-VALIDATION",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "02-config",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "{dyn}/v1/orders",
+        "config": "services.basketpay.url",
+        "runtime_origin": "overrideable",
+        "contract": "conditional",
+        "path": "app/Checkout.php",
+        "outbound_line": 9
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "<dynamic>",
+            "target_config_key": null,
+            "is_dynamic_target": true,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-02-config",
+                "file_path": "app/Checkout.php",
+                "line_start": 9,
+                "line_end": 9,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::post($endpoint, $body); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "<dynamic>",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [
+          {
+            "config_key": "services.basketpay.url",
+            "source_file": "app/Checkout.php",
+            "access_pattern": "config()",
+            "declared_url_default": null,
+            "environment_override": null,
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-02-config",
+                "file_path": "app/Checkout.php",
+                "line_start": 7,
+                "line_end": 7,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "$baseUrl = config('services.basketpay.url');"
+              }
+            ]
+          },
+          {
+            "config_key": "services.basketpay.url",
+            "source_file": "config/services.php",
+            "access_pattern": "env()",
+            "declared_url_default": "https://basketpay.test",
+            "environment_override": "BASKETPAY_BASE_URL",
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-02-config",
+                "file_path": "config/services.php",
+                "line_start": 1,
+                "line_end": 1,
+                "symbol_name": "services.basketpay.url",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "services.basketpay.url default: https://basketpay.test"
+              }
+            ]
+          },
+          {
+            "config_key": "BASKETPAY_BASE_URL",
+            "source_file": "config/services.php",
+            "access_pattern": "env()",
+            "declared_url_default": null,
+            "environment_override": null,
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-02-config",
+                "file_path": "config/services.php",
+                "line_start": 1,
+                "line_end": 1,
+                "symbol_name": null,
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "<?php return ['basketpay' => ['url' => env('BASKETPAY_BASE_URL', 'https://basketpay.test')]];"
+              }
+            ]
+          }
+        ],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "requires_investigation",
+        "endpoint_rule": "RULE-COVERAGE-INVESTIGATE",
+        "header_status": "requires_investigation",
+        "header_rule": "RULE-COVERAGE-INVESTIGATE",
+        "payload_status": "requires_investigation",
+        "payload_rule": "RULE-COVERAGE-INVESTIGATE",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "03-headers",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "headers": [
+          "X-Store-ID",
+          "Idempotency-Key"
+        ],
+        "absent_headers": [
+          "X-Stale"
+        ],
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 10
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-03-headers",
+                "file_path": "app/Checkout.php",
+                "line_start": 10,
+                "line_end": 10,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::withHeaders($headers)->post('https://basketpay.test/v1/orders', $body); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "partially_implemented",
+        "endpoint_rule": "RULE-EP-EXTEND-HEADERS",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-NO-VALIDATION-SEEN",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "04-payload",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "payload": [
+          "order_ref",
+          "items"
+        ],
+        "nested_payload": [
+          "items[].sku",
+          "items[].quantity"
+        ],
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 10
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-04-payload",
+                "file_path": "app/Checkout.php",
+                "line_start": 10,
+                "line_end": 10,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::post('https://basketpay.test/v1/orders', $payload); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "partially_implemented",
+        "endpoint_rule": "RULE-EP-EXTEND-HEADERS",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-NO-VALIDATION-SEEN",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "05-guard",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "payload": [
+          "items"
+        ],
+        "guards": [
+          "items nonempty",
+          "items[0].quantity integer"
+        ],
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 9
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [
+              "items"
+            ],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-05-guard",
+                "file_path": "app/Checkout.php",
+                "line_start": 9,
+                "line_end": 9,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::post('https://basketpay.test/v1/orders', ['items'=>$items]); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [
+          "items"
+        ],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [
+          {
+            "target_symbol": "Demo\\Checkout::send",
+            "rules_by_field": {
+              "quantity": [
+                "integer"
+              ]
+            },
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-05-guard",
+                "file_path": "app/Checkout.php",
+                "line_start": 8,
+                "line_end": 8,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "if (!is_int($items[0]['quantity'])) { throw new \\InvalidArgumentException('quantity'); }"
+              }
+            ]
+          }
+        ],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "partially_implemented",
+        "endpoint_rule": "RULE-EP-EXTEND-HEADERS",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-PARTIAL-VALIDATION",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "06-unused-helper",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::unused",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "entry_link": false,
+        "contract": "unconnected",
+        "path": "app/Checkout.php",
+        "outbound_line": 8
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::unused",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-06-unused-helper",
+                "file_path": "app/Checkout.php",
+                "line_start": 8,
+                "line_end": 8,
+                "symbol_name": "Demo\\Checkout::unused",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::post('https://basketpay.test/v1/orders', $body); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "partially_implemented",
+        "endpoint_rule": "RULE-EP-EXTEND-HEADERS",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-NO-VALIDATION-SEEN",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "07-invoked-helper",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\BasketPayClient::createOrder",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "entry_link": true,
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 13
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\BasketPayClient::createOrder",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-07-invoked-helper",
+                "file_path": "app/Checkout.php",
+                "line_start": 13,
+                "line_end": 13,
+                "symbol_name": "Demo\\BasketPayClient::createOrder",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::post('https://basketpay.test/v1/orders', $body); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "partially_implemented",
+        "endpoint_rule": "RULE-EP-EXTEND-HEADERS",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-NO-VALIDATION-SEEN",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "08-injected-client",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "library": "laravel_http",
+        "contract": "observed",
+        "path": "app/Checkout.php",
+        "outbound_line": 8
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "unknown",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": true,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "inferred",
+            "confidence": "inferred",
+            "evidence": [
+              {
+                "repo_source_id": "eval-08-injected-client",
+                "file_path": "app/Checkout.php",
+                "line_start": 8,
+                "line_end": 8,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "inferred",
+                "excerpt": "return $this->http->post('https://basketpay.test/v1/orders',$body); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "unknown",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [
+          {
+            "source_symbol": "Demo\\Checkout::send",
+            "relation": "calls",
+            "target_symbol": "Illuminate\\Http\\Client\\Factory::post",
+            "confidence": "inferred",
+            "evidence": [
+              {
+                "repo_source_id": "eval-08-injected-client",
+                "file_path": "app/Checkout.php",
+                "line_start": 8,
+                "line_end": 8,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "inferred",
+                "excerpt": "return $this->http->post('https://basketpay.test/v1/orders',$body); // OUTBOUND"
+              }
+            ]
+          },
+          {
+            "source_symbol": "Demo\\Checkout",
+            "relation": "injects",
+            "target_symbol": "Illuminate\\Http\\Client\\Factory",
+            "confidence": "inferred",
+            "evidence": [
+              {
+                "repo_source_id": "eval-08-injected-client",
+                "file_path": "app/Checkout.php",
+                "line_start": 5,
+                "line_end": 10,
+                "symbol_name": "Demo\\Checkout",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "class Checkout"
+              }
+            ]
+          }
+        ],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "partially_implemented",
+        "endpoint_rule": "RULE-EP-EXTEND-HEADERS",
+        "header_status": "requires_investigation",
+        "header_rule": "RULE-COVERAGE-INVESTIGATE",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-NO-VALIDATION-SEEN",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "09-wrong-method",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "PUT",
+        "target": "https://basketpay.test/v1/orders",
+        "contract": "wrong_method",
+        "path": "app/Checkout.php",
+        "outbound_line": 7
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "PUT",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-09-wrong-method",
+                "file_path": "app/Checkout.php",
+                "line_start": 7,
+                "line_end": 7,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::put('https://basketpay.test/v1/orders', $body); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "PUT",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "conflicting_implementation",
+        "endpoint_rule": "RULE-EP-WRONG-METHOD",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "missing",
+        "payload_rule": "RULE-REQ-MISSING",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "10-wrong-host",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://other.test/v1/orders",
+        "contract": "wrong_origin",
+        "path": "app/Checkout.php",
+        "outbound_line": 7
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://other.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-10-wrong-host",
+                "file_path": "app/Checkout.php",
+                "line_start": 7,
+                "line_end": 7,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::post('https://other.test/v1/orders', $body); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://other.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "missing",
+        "endpoint_rule": "RULE-EP-MISSING",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "missing",
+        "payload_rule": "RULE-REQ-MISSING",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "11-inbound-only",
+      "expected": {
+        "outbound": 0,
+        "inbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "contract": "inbound_only",
+        "path": "app/Checkout.php",
+        "outbound_line": null,
+        "caller": null
+      },
+      "actual": {
+        "outbound": 0,
+        "outbound_facts": [],
+        "main_method": null,
+        "main_target": null,
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": null,
+        "inbound": 1,
+        "config": [],
+        "validation": [],
+        "relationships": [
+          {
+            "source_symbol": "POST /v1/orders",
+            "relation": "routes_to",
+            "target_symbol": "Demo\\Checkout::send",
+            "confidence": "inferred",
+            "evidence": [
+              {
+                "repo_source_id": "eval-11-inbound-only",
+                "file_path": "app/Checkout.php",
+                "line_start": 5,
+                "line_end": 5,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "Route::post('/v1/orders', [Checkout::class, 'send']); // INBOUND"
+              }
+            ]
+          }
+        ],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "missing",
+        "endpoint_rule": "RULE-EP-INCOMING-ROUTE-ONLY",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "missing",
+        "payload_rule": "RULE-REQ-INCOMING-ONLY",
+        "exact_anchor": false,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "12-header-wrong-operation",
+      "expected": {
+        "outbound": 2,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "headers": [],
+        "absent_headers": [
+          "X-Store-ID"
+        ],
+        "other_headers": [
+          "X-Store-ID"
+        ],
+        "contract": "header_wrong_operation",
+        "path": "app/Checkout.php",
+        "outbound_line": 7
+      },
+      "actual": {
+        "outbound": 2,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-12-header-wrong-operation",
+                "file_path": "app/Checkout.php",
+                "line_start": 7,
+                "line_end": 7,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::post('https://basketpay.test/v1/orders', $body); // OUTBOUND"
+              }
+            ]
+          },
+          {
+            "client_library": "laravel_http",
+            "http_method": "GET",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::lookup",
+            "auth_header_hints": [
+              "X-Store-ID"
+            ],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-12-header-wrong-operation",
+                "file_path": "app/Checkout.php",
+                "line_start": 10,
+                "line_end": 10,
+                "symbol_name": "Demo\\Checkout::lookup",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::withHeaders(['X-Store-ID'=>'store-demo'])->get('https://basketpay.test/v1/orders'); // OTHER_OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "partially_implemented",
+        "endpoint_rule": "RULE-EP-EXTEND-HEADERS",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-NO-VALIDATION-SEEN",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "13-record-budget",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "target": "https://basketpay.test/v1/orders",
+        "coverage": "truncated",
+        "contract": "unknown_budget",
+        "path": "app/Checkout.php",
+        "outbound_line": 157
+      },
+      "actual": {
+        "outbound": 0,
+        "outbound_facts": [],
+        "main_method": null,
+        "main_target": null,
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": null,
+        "inbound": 0,
+        "config": [
+          {
+            "config_key": "demo.marker",
+            "source_file": "app/Checkout.php",
+            "access_pattern": "config()",
+            "declared_url_default": null,
+            "environment_override": null,
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-13-record-budget",
+                "file_path": "app/Checkout.php",
+                "line_start": 7,
+                "line_end": 7,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "config('demo.marker');"
+              }
+            ]
+          }
+        ],
+        "validation": [],
+        "relationships": [],
+        "truncated": true,
+        "truncation_reasons": [
+          "AST record cap reached while parsing 13-record-budget/app/Checkout.php."
+        ],
+        "endpoint_status": "undetermined",
+        "endpoint_rule": "RULE-COVERAGE-UNDETERMINED",
+        "header_status": "undetermined",
+        "header_rule": "RULE-COVERAGE-UNDETERMINED",
+        "payload_status": "undetermined",
+        "payload_rule": "RULE-COVERAGE-UNDETERMINED",
+        "exact_anchor": false,
+        "provenance": "passed"
+      }
+    },
+    {
+      "case": "14-ambiguous-origin",
+      "expected": {
+        "outbound": 1,
+        "entry": "Demo\\Checkout::send",
+        "caller": "Demo\\Checkout::send",
+        "method": "POST",
+        "runtime_origin": "ambiguous",
+        "contract": "unknown_origin",
+        "path": "app/Checkout.php",
+        "outbound_line": 9
+      },
+      "actual": {
+        "outbound": 1,
+        "outbound_facts": [
+          {
+            "client_library": "laravel_http",
+            "http_method": "POST",
+            "target_url_or_expr": "https://basketpay.test/v1/orders",
+            "target_config_key": null,
+            "is_dynamic_target": false,
+            "caller_symbol": "Demo\\Checkout::send",
+            "auth_header_hints": [],
+            "bearer_token": false,
+            "payload_fields": [],
+            "json_response_evidence": [],
+            "payload_evidence": [],
+            "implementation_status": "explicitly_implemented",
+            "confidence": "documented",
+            "evidence": [
+              {
+                "repo_source_id": "eval-14-ambiguous-origin",
+                "file_path": "app/Checkout.php",
+                "line_start": 9,
+                "line_end": 9,
+                "symbol_name": "Demo\\Checkout::send",
+                "extraction_method": "php_ast",
+                "confidence": "documented",
+                "excerpt": "return Http::post($url, $body); // OUTBOUND"
+              }
+            ]
+          }
+        ],
+        "main_method": "POST",
+        "main_target": "https://basketpay.test/v1/orders",
+        "main_headers": [],
+        "main_payload": [],
+        "main_config": null,
+        "main_client": "laravel_http",
+        "inbound": 0,
+        "config": [],
+        "validation": [],
+        "relationships": [],
+        "truncated": false,
+        "truncation_reasons": [],
+        "endpoint_status": "partially_implemented",
+        "endpoint_rule": "RULE-EP-EXTEND-HEADERS",
+        "header_status": "missing",
+        "header_rule": "RULE-HDR-MISSING",
+        "payload_status": "partially_implemented",
+        "payload_rule": "RULE-REQ-NO-VALIDATION-SEEN",
+        "exact_anchor": true,
+        "provenance": "passed"
+      }
+    }
+  ]
+}

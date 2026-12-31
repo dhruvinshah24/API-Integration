@@ -1,0 +1,2702 @@
+{
+  "artifact_sha256": {
+    "deterministic_replay": "a55b6dbe0cb8ffe5044f400b0f3b22bd96f87e430aa5becc6617ac9612e1a564",
+    "mock_replay": "389c554132496a33f8a86f6dfc6ae38fc271dc3edd5d013c0e3cceaa7b8463d9",
+    "scorecard": "a33e4a02fcf4c267cfd9d1b15a18342a83c0e6fd98570f76a55b7b00c1bc2a61"
+  },
+  "dataset": "v1",
+  "format_version": 1,
+  "historical_northstar_scope_claim": {
+    "missing_evidence": [
+      "complete approved Plan v1",
+      "authoritative approved proposed file changes and requirement-to-step bindings"
+    ],
+    "reported_total": 13,
+    "reported_without_eligible_php_files": 9,
+    "verification": "unverified"
+  },
+  "repeatability": {
+    "artifacts_byte_identical": true,
+    "gap_matrices_identical_between_profiles": true,
+    "independent_runs_per_profile": 2,
+    "runtime_metadata_excluded": true
+  },
+  "replay_summaries": [
+    {
+      "case": "payments",
+      "gap_counts": {
+        "already_implemented": 3,
+        "conflicting_implementation": 0,
+        "missing": 8,
+        "partially_implemented": 3,
+        "requires_investigation": 0,
+        "total_requirements": 14,
+        "undetermined": 0
+      },
+      "mock_context_truncated": false,
+      "mock_plan_status": "validated",
+      "mock_step_count": 10
+    },
+    {
+      "case": "northstar_blocked",
+      "gap_counts": {
+        "already_implemented": 2,
+        "conflicting_implementation": 0,
+        "missing": 9,
+        "partially_implemented": 4,
+        "requires_investigation": 0,
+        "total_requirements": 15,
+        "undetermined": 0
+      },
+      "mock_context_truncated": false,
+      "mock_plan_status": "validated",
+      "mock_step_count": 11
+    },
+    {
+      "case": "northstar_completed",
+      "gap_counts": {
+        "already_implemented": 4,
+        "conflicting_implementation": 0,
+        "missing": 0,
+        "partially_implemented": 2,
+        "requires_investigation": 0,
+        "total_requirements": 6,
+        "undetermined": 0
+      },
+      "mock_context_truncated": false,
+      "mock_plan_status": "validated",
+      "mock_step_count": 2
+    },
+    {
+      "case": "generic_php",
+      "gap_counts": {
+        "already_implemented": 0,
+        "conflicting_implementation": 0,
+        "missing": 2,
+        "partially_implemented": 2,
+        "requires_investigation": 0,
+        "total_requirements": 4,
+        "undetermined": 0
+      },
+      "mock_context_truncated": false,
+      "mock_plan_status": "validated",
+      "mock_step_count": 4
+    },
+    {
+      "case": "symfony",
+      "gap_counts": {
+        "already_implemented": 5,
+        "conflicting_implementation": 0,
+        "missing": 0,
+        "partially_implemented": 1,
+        "requires_investigation": 3,
+        "total_requirements": 9,
+        "undetermined": 0
+      },
+      "mock_context_truncated": false,
+      "mock_plan_status": "validated",
+      "mock_step_count": 4
+    },
+    {
+      "case": "held_out",
+      "gap_counts": {
+        "already_implemented": 4,
+        "conflicting_implementation": 0,
+        "missing": 2,
+        "partially_implemented": 2,
+        "requires_investigation": 1,
+        "total_requirements": 9,
+        "undetermined": 0
+      },
+      "mock_context_truncated": false,
+      "mock_plan_status": "validated",
+      "mock_step_count": 5
+    }
+  ],
+  "scorecard": {
+    "case_results": [
+      {
+        "case": "payments",
+        "gap": {
+          "adjudication_exclusions": 3,
+          "comparisons": [
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "auth_schemes",
+                "BearerAuth"
+              ],
+              "rule": "RULE-AUTH-EXACT-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "partially_implemented",
+              "observed": "partially_implemented",
+              "requirement": [
+                "base_urls",
+                "https://api.acme.test/v1"
+              ],
+              "rule": "RULE-CFG-KEY-ONLY"
+            },
+            {
+              "critical": true,
+              "expected": "partially_implemented",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints",
+                "POST /payments"
+              ],
+              "rule": "RULE-EP-EXTEND-HEADERS"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "required_headers",
+                "POST /payments Idempotency-Key"
+              ],
+              "rule": "RULE-HDR-MISSING"
+            },
+            {
+              "critical": false,
+              "expected": "partially_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints.request",
+                "POST /payments request"
+              ],
+              "rule": "RULE-REQ-FIELDS-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "partially_implemented",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints.responses",
+                "POST /payments responses"
+              ],
+              "rule": "RULE-RESP-UNOBSERVED"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints.auth",
+                "POST /payments auth"
+              ],
+              "rule": "RULE-EPAUTH-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "endpoints",
+                "GET /payments"
+              ],
+              "rule": "RULE-EP-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "endpoints.responses",
+                "GET /payments responses"
+              ],
+              "rule": "RULE-RESP-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "endpoints",
+                "GET /payments/{payment_id}"
+              ],
+              "rule": "RULE-EP-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "endpoints.responses",
+                "GET /payments/{payment_id} responses"
+              ],
+              "rule": "RULE-RESP-MISSING"
+            }
+          ],
+          "false_covered": [
+            {
+              "critical": false,
+              "expected": "partially_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints.request",
+                "POST /payments request"
+              ],
+              "rule": "RULE-REQ-FIELDS-MATCH"
+            }
+          ],
+          "indeterminate": {
+            "denominator": 14,
+            "fraction": 0.0,
+            "numerator": 0
+          },
+          "minimum_code_anchor_checks": [
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "sample-php-app/app/Services/PaymentClient.php",
+                  "line_end": 11,
+                  "line_start": 10,
+                  "repo_source_id": "payments:repository",
+                  "symbol_name": "App\\Services\\PaymentClient::create"
+                }
+              ],
+              "requirement": [
+                "auth_schemes",
+                "BearerAuth"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "sample-php-app/app/Services/PaymentClient.php",
+                  "line_end": 11,
+                  "line_start": 10,
+                  "repo_source_id": "payments:repository",
+                  "symbol_name": "App\\Services\\PaymentClient::create"
+                }
+              ],
+              "requirement": [
+                "base_urls",
+                "https://api.acme.test/v1"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "sample-php-app/app/Services/PaymentClient.php",
+                  "line_end": 11,
+                  "line_start": 10,
+                  "repo_source_id": "payments:repository",
+                  "symbol_name": "App\\Services\\PaymentClient::create"
+                }
+              ],
+              "requirement": [
+                "endpoints",
+                "POST /payments"
+              ]
+            },
+            {
+              "expected": 2,
+              "matched": 2,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "sample-php-app/app/Http/Controllers/PaymentController.php",
+                  "line_end": 12,
+                  "line_start": 12,
+                  "repo_source_id": "payments:repository",
+                  "symbol_name": "App\\Http\\Controllers\\PaymentController::create"
+                },
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "sample-php-app/app/Services/PaymentClient.php",
+                  "line_end": 11,
+                  "line_start": 10,
+                  "repo_source_id": "payments:repository",
+                  "symbol_name": "App\\Services\\PaymentClient::create"
+                }
+              ],
+              "requirement": [
+                "endpoints.request",
+                "POST /payments request"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "sample-php-app/app/Services/PaymentClient.php",
+                  "line_end": 11,
+                  "line_start": 10,
+                  "repo_source_id": "payments:repository",
+                  "symbol_name": "App\\Services\\PaymentClient::create"
+                },
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "sample-php-app/app/Services/PaymentClient.php",
+                  "line_end": 13,
+                  "line_start": 13,
+                  "repo_source_id": "payments:repository",
+                  "symbol_name": "App\\Services\\PaymentClient::create"
+                }
+              ],
+              "requirement": [
+                "endpoints.responses",
+                "POST /payments responses"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "sample-php-app/app/Services/PaymentClient.php",
+                  "line_end": 11,
+                  "line_start": 10,
+                  "repo_source_id": "payments:repository",
+                  "symbol_name": "App\\Services\\PaymentClient::create"
+                }
+              ],
+              "requirement": [
+                "endpoints.auth",
+                "POST /payments auth"
+              ]
+            }
+          ],
+          "requirement_coverage": {
+            "denominator": 14,
+            "fraction": 1.0,
+            "numerator": 14
+          },
+          "unexpected_requirements": []
+        },
+        "historical_execution": null,
+        "mock_plan": {
+          "all_draft_steps_with_resolvable_scope": {
+            "denominator": 10,
+            "fraction": 0.3,
+            "numerator": 3
+          },
+          "dependencies": [
+            {
+              "prerequisite": "GET /payments",
+              "requirement": [
+                "endpoints.responses",
+                "GET /payments responses"
+              ],
+              "satisfied": false
+            },
+            {
+              "prerequisite": "GET /payments/{payment_id}",
+              "requirement": [
+                "endpoints.responses",
+                "GET /payments/{payment_id} responses"
+              ],
+              "satisfied": false
+            }
+          ],
+          "implementation_steps": [
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": [],
+              "step_id": "STEP-01"
+            },
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": [],
+              "step_id": "STEP-02"
+            },
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": [],
+              "step_id": "STEP-06"
+            },
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": [],
+              "step_id": "STEP-07"
+            },
+            {
+              "eligible_php_files": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "scope_outside_reference": [],
+              "step_id": "STEP-09"
+            },
+            {
+              "eligible_php_files": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "scope_outside_reference": [],
+              "step_id": "STEP-10"
+            }
+          ],
+          "other_steps": [
+            "STEP-03",
+            "STEP-04",
+            "STEP-05",
+            "STEP-08"
+          ],
+          "requirements": [
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Configure external API base URL 'https://api.acme.test/v1'."
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "expected_paths": [],
+              "explicit_disposition": true,
+              "path_scope_match": null,
+              "required_validation": "Inspect effective services.acme.url without collecting secrets.",
+              "requirement": [
+                "base_urls",
+                "https://api.acme.test/v1"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-08"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint POST /payments (Create a payment)",
+                "Required header Idempotency-Key on POST /payments"
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "expected_paths": [],
+              "explicit_disposition": false,
+              "path_scope_match": null,
+              "required_validation": "Confirm environment target and an exact POST request.",
+              "requirement": [
+                "endpoints",
+                "POST /payments"
+              ],
+              "specific_validation_candidate": true,
+              "step_ids": [
+                "STEP-09"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint POST /payments (Create a payment)",
+                "Required header Idempotency-Key on POST /payments"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "expected_paths": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": true,
+              "required_validation": "Assert key transmission and reuse across retries.",
+              "requirement": [
+                "required_headers",
+                "POST /payments Idempotency-Key"
+              ],
+              "specific_validation_candidate": true,
+              "step_ids": [
+                "STEP-09"
+              ]
+            },
+            {
+              "acceptance_criteria": [],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "sample-php-app/app/Http/Controllers/PaymentController.php",
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "explicit_disposition": false,
+              "path_scope_match": false,
+              "required_validation": "Assert amount and currency validation and JSON values.",
+              "requirement": [
+                "endpoints.request",
+                "POST /payments request"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": []
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (201) for POST /payments"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "expected_paths": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": true,
+              "required_validation": "Assert status behavior separately from body decoding.",
+              "requirement": [
+                "endpoints.responses",
+                "POST /payments responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-10"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint GET /payments (List payments)"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Assert exact outbound method and URL.",
+              "requirement": [
+                "endpoints",
+                "GET /payments"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-02"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (200) for GET /payments"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Fake documented HTTP statuses and assert operation-specific handling.",
+              "requirement": [
+                "endpoints.responses",
+                "GET /payments responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-07"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint GET /payments/{payment_id} (Get a payment)"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Assert exact outbound method and URL.",
+              "requirement": [
+                "endpoints",
+                "GET /payments/{payment_id}"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-01"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (200) for GET /payments/{payment_id}"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "sample-php-app/app/Services/PaymentClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Fake documented HTTP statuses and assert operation-specific handling.",
+              "requirement": [
+                "endpoints.responses",
+                "GET /payments/{payment_id} responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-06"
+              ]
+            }
+          ],
+          "semantic_validation_criteria": "unmeasured: requires behavior-specific review",
+          "steps_for_covered_requirements_only": [],
+          "structured_symbol_scope": "unmeasured: draft schema has no explicit symbol scope",
+          "unsupported_file_references": []
+        }
+      },
+      {
+        "case": "northstar_blocked",
+        "gap": {
+          "adjudication_exclusions": 4,
+          "comparisons": [
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "auth_schemes",
+                "bearerAuth"
+              ],
+              "rule": "RULE-AUTH-EXACT-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "partially_implemented",
+              "observed": "partially_implemented",
+              "requirement": [
+                "base_urls",
+                "https://api.northstar-inventory.test/v1"
+              ],
+              "rule": "RULE-CFG-KEY-ONLY"
+            },
+            {
+              "critical": false,
+              "expected": "partially_implemented",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints",
+                "POST /items"
+              ],
+              "rule": "RULE-EP-EXTEND-HEADERS"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints.auth",
+                "POST /items auth"
+              ],
+              "rule": "RULE-EPAUTH-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "partially_implemented",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints.request",
+                "POST /items request"
+              ],
+              "rule": "RULE-REQ-PARTIAL-VALIDATION"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "required_headers",
+                "POST /items X-Warehouse-ID"
+              ],
+              "rule": "RULE-HDR-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "required_headers",
+                "POST /items Idempotency-Key"
+              ],
+              "rule": "RULE-HDR-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "endpoints",
+                "GET /items"
+              ],
+              "rule": "RULE-EP-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "endpoints.responses",
+                "GET /items responses"
+              ],
+              "rule": "RULE-RESP-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "endpoints",
+                "GET /items/{item_id}"
+              ],
+              "rule": "RULE-EP-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "endpoints.responses",
+                "GET /items/{item_id} responses"
+              ],
+              "rule": "RULE-RESP-MISSING"
+            }
+          ],
+          "false_covered": [],
+          "indeterminate": {
+            "denominator": 15,
+            "fraction": 0.0,
+            "numerator": 0
+          },
+          "minimum_code_anchor_checks": [
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/NorthstarInventoryClient.php",
+                  "line_end": 20,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_blocked:repository",
+                  "symbol_name": "App\\Services\\NorthstarInventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "auth_schemes",
+                "bearerAuth"
+              ]
+            },
+            {
+              "expected": 2,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/NorthstarInventoryClient.php",
+                  "line_end": 20,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_blocked:repository",
+                  "symbol_name": "App\\Services\\NorthstarInventoryClient::createItem"
+                },
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "config_file",
+                  "file_path": "config/services.php",
+                  "line_end": 6,
+                  "line_start": 6,
+                  "repo_source_id": "northstar_blocked:repository",
+                  "symbol_name": null
+                }
+              ],
+              "requirement": [
+                "base_urls",
+                "https://api.northstar-inventory.test/v1"
+              ]
+            },
+            {
+              "expected": 2,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/NorthstarInventoryClient.php",
+                  "line_end": 20,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_blocked:repository",
+                  "symbol_name": "App\\Services\\NorthstarInventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "endpoints",
+                "POST /items"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/NorthstarInventoryClient.php",
+                  "line_end": 20,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_blocked:repository",
+                  "symbol_name": "App\\Services\\NorthstarInventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "endpoints.auth",
+                "POST /items auth"
+              ]
+            },
+            {
+              "expected": 2,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/NorthstarInventoryClient.php",
+                  "line_end": 20,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_blocked:repository",
+                  "symbol_name": "App\\Services\\NorthstarInventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "endpoints.request",
+                "POST /items request"
+              ]
+            }
+          ],
+          "requirement_coverage": {
+            "denominator": 15,
+            "fraction": 1.0,
+            "numerator": 15
+          },
+          "unexpected_requirements": []
+        },
+        "historical_execution": {
+          "acceptance": null,
+          "human_corrections": null,
+          "observed_patch_commits": 3,
+          "patch_application_attempts": null,
+          "receipts": 3,
+          "regressions": null,
+          "requirements_resolved": null,
+          "scope_check_failures": 0,
+          "test_checks_ran": 3,
+          "test_checks_unavailable": 0,
+          "validation": {
+            "passed": 3
+          }
+        },
+        "mock_plan": {
+          "all_draft_steps_with_resolvable_scope": {
+            "denominator": 11,
+            "fraction": 0.36363636363636365,
+            "numerator": 4
+          },
+          "dependencies": [
+            {
+              "prerequisite": "GET /items",
+              "requirement": [
+                "endpoints.responses",
+                "GET /items responses"
+              ],
+              "satisfied": false
+            },
+            {
+              "prerequisite": "GET /items/{item_id}",
+              "requirement": [
+                "endpoints.responses",
+                "GET /items/{item_id} responses"
+              ],
+              "satisfied": false
+            }
+          ],
+          "implementation_steps": [
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": [],
+              "step_id": "STEP-01"
+            },
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": [],
+              "step_id": "STEP-02"
+            },
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": [],
+              "step_id": "STEP-06"
+            },
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": [],
+              "step_id": "STEP-07"
+            },
+            {
+              "eligible_php_files": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "scope_outside_reference": [],
+              "step_id": "STEP-09"
+            },
+            {
+              "eligible_php_files": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "scope_outside_reference": [],
+              "step_id": "STEP-10"
+            }
+          ],
+          "other_steps": [
+            "STEP-03",
+            "STEP-04",
+            "STEP-05",
+            "STEP-08",
+            "STEP-11"
+          ],
+          "requirements": [
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Configure external API base URL 'https://api.northstar-inventory.test/v1'."
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [
+                "app/Services/NorthstarInventoryClient.php",
+                "config/services.php"
+              ],
+              "expected_paths": [],
+              "explicit_disposition": true,
+              "path_scope_match": null,
+              "required_validation": "Verify the resolved URL for the target environment.",
+              "requirement": [
+                "base_urls",
+                "https://api.northstar-inventory.test/v1"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-08"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint POST /items (Create an inventory item)",
+                "Required header Idempotency-Key on POST /items",
+                "Required header X-Warehouse-ID on POST /items"
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "expected_paths": [],
+              "explicit_disposition": false,
+              "path_scope_match": null,
+              "required_validation": "Test exact method and resolved URL.",
+              "requirement": [
+                "endpoints",
+                "POST /items"
+              ],
+              "specific_validation_candidate": true,
+              "step_ids": [
+                "STEP-09"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Validate and map request inputs for POST /items: name, quantity, sku, unit_price"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "expected_paths": [
+                "app/Http/Controllers/InventoryImportController.php",
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": true,
+              "required_validation": "Validate and transmit numeric unit_price with existing fields.",
+              "requirement": [
+                "endpoints.request",
+                "POST /items request"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-10"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint POST /items (Create an inventory item)",
+                "Required header Idempotency-Key on POST /items",
+                "Required header X-Warehouse-ID on POST /items"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "expected_paths": [
+                "app/Http/Controllers/InventoryImportController.php",
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": true,
+              "required_validation": "Assert both headers are sent on POST and idempotency key stays stable on retry.",
+              "requirement": [
+                "required_headers",
+                "POST /items X-Warehouse-ID"
+              ],
+              "specific_validation_candidate": true,
+              "step_ids": [
+                "STEP-09"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint POST /items (Create an inventory item)",
+                "Required header Idempotency-Key on POST /items",
+                "Required header X-Warehouse-ID on POST /items"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "expected_paths": [
+                "app/Http/Controllers/InventoryImportController.php",
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": true,
+              "required_validation": "Assert both headers are sent on POST and idempotency key stays stable on retry.",
+              "requirement": [
+                "required_headers",
+                "POST /items Idempotency-Key"
+              ],
+              "specific_validation_candidate": true,
+              "step_ids": [
+                "STEP-09"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint GET /items (List inventory items)"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Assert exact outbound method and URL.",
+              "requirement": [
+                "endpoints",
+                "GET /items"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-02"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (200) for GET /items"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Fake documented HTTP statuses and assert operation-specific handling.",
+              "requirement": [
+                "endpoints.responses",
+                "GET /items responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-06"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint GET /items/{item_id} (Get an inventory item)"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Assert exact outbound method and URL.",
+              "requirement": [
+                "endpoints",
+                "GET /items/{item_id}"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-01"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (200, 404) for GET /items/{item_id}"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "app/Services/NorthstarInventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Fake documented HTTP statuses and assert operation-specific handling.",
+              "requirement": [
+                "endpoints.responses",
+                "GET /items/{item_id} responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-07"
+              ]
+            }
+          ],
+          "semantic_validation_criteria": "unmeasured: requires behavior-specific review",
+          "steps_for_covered_requirements_only": [],
+          "structured_symbol_scope": "unmeasured: draft schema has no explicit symbol scope",
+          "unsupported_file_references": []
+        }
+      },
+      {
+        "case": "northstar_completed",
+        "gap": {
+          "adjudication_exclusions": 0,
+          "comparisons": [
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "auth_schemes",
+                "bearerAuth"
+              ],
+              "rule": "RULE-AUTH-EXACT-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "base_urls",
+                "https://inventory.northstar.test"
+              ],
+              "rule": "RULE-CFG-URL-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints",
+                "POST /items"
+              ],
+              "rule": "RULE-EP-EXACT-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints.auth",
+                "POST /items auth"
+              ],
+              "rule": "RULE-EPAUTH-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "partially_implemented",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints.request",
+                "POST /items request"
+              ],
+              "rule": "RULE-REQ-PARTIAL-VALIDATION"
+            },
+            {
+              "critical": true,
+              "expected": "partially_implemented",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints.responses",
+                "POST /items responses"
+              ],
+              "rule": "RULE-RESP-UNOBSERVED"
+            }
+          ],
+          "false_covered": [],
+          "indeterminate": {
+            "denominator": 6,
+            "fraction": 0.0,
+            "numerator": 0
+          },
+          "minimum_code_anchor_checks": [
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/InventoryClient.php",
+                  "line_end": 14,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_completed:repository",
+                  "symbol_name": "App\\Services\\InventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "auth_schemes",
+                "bearerAuth"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/InventoryClient.php",
+                  "line_end": 14,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_completed:repository",
+                  "symbol_name": "App\\Services\\InventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "base_urls",
+                "https://inventory.northstar.test"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/InventoryClient.php",
+                  "line_end": 14,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_completed:repository",
+                  "symbol_name": "App\\Services\\InventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "endpoints",
+                "POST /items"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/InventoryClient.php",
+                  "line_end": 14,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_completed:repository",
+                  "symbol_name": "App\\Services\\InventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "endpoints.auth",
+                "POST /items auth"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/InventoryClient.php",
+                  "line_end": 14,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_completed:repository",
+                  "symbol_name": "App\\Services\\InventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "endpoints.request",
+                "POST /items request"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "app/Services/InventoryClient.php",
+                  "line_end": 14,
+                  "line_start": 12,
+                  "repo_source_id": "northstar_completed:repository",
+                  "symbol_name": "App\\Services\\InventoryClient::createItem"
+                }
+              ],
+              "requirement": [
+                "endpoints.responses",
+                "POST /items responses"
+              ]
+            }
+          ],
+          "requirement_coverage": {
+            "denominator": 6,
+            "fraction": 1.0,
+            "numerator": 6
+          },
+          "unexpected_requirements": []
+        },
+        "historical_execution": {
+          "acceptance": null,
+          "human_corrections": null,
+          "observed_patch_commits": 2,
+          "patch_application_attempts": null,
+          "receipts": 2,
+          "regressions": null,
+          "requirements_resolved": null,
+          "scope_check_failures": 0,
+          "test_checks_ran": 2,
+          "test_checks_unavailable": 0,
+          "validation": {
+            "passed": 2
+          }
+        },
+        "mock_plan": {
+          "all_draft_steps_with_resolvable_scope": {
+            "denominator": 2,
+            "fraction": 1.0,
+            "numerator": 2
+          },
+          "dependencies": [],
+          "implementation_steps": [
+            {
+              "eligible_php_files": [
+                "app/Services/InventoryClient.php"
+              ],
+              "scope_outside_reference": [],
+              "step_id": "STEP-01"
+            },
+            {
+              "eligible_php_files": [
+                "app/Services/InventoryClient.php"
+              ],
+              "scope_outside_reference": [],
+              "step_id": "STEP-02"
+            }
+          ],
+          "other_steps": [],
+          "requirements": [
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Validate and map request inputs for POST /items: sku, unit_price"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "app/Services/InventoryClient.php"
+              ],
+              "expected_paths": [
+                "app/Services/InventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": true,
+              "required_validation": "Assert numeric unit_price in sent JSON, reject invalid and negative values.",
+              "requirement": [
+                "endpoints.request",
+                "POST /items request"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-01"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (201) for POST /items"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "app/Services/InventoryClient.php"
+              ],
+              "expected_paths": [
+                "app/Services/InventoryClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": true,
+              "required_validation": "Assert 201 accepted and unexpected statuses rejected.",
+              "requirement": [
+                "endpoints.responses",
+                "POST /items responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-02"
+              ]
+            }
+          ],
+          "semantic_validation_criteria": "unmeasured: requires behavior-specific review",
+          "steps_for_covered_requirements_only": [],
+          "structured_symbol_scope": "unmeasured: draft schema has no explicit symbol scope",
+          "unsupported_file_references": []
+        }
+      },
+      {
+        "case": "generic_php",
+        "gap": {
+          "adjudication_exclusions": 0,
+          "comparisons": [
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "missing",
+              "requirement": [
+                "base_urls",
+                "https://status.partner.example"
+              ],
+              "rule": "RULE-CFG-MISSING"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints",
+                "GET /health"
+              ],
+              "rule": "RULE-EP-INCOMING-ROUTE-ONLY"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints.responses",
+                "GET /health responses"
+              ],
+              "rule": "RULE-RESP-INCOMING-ONLY"
+            },
+            {
+              "critical": true,
+              "expected": "requires_investigation",
+              "observed": "missing",
+              "requirement": [
+                "unknown_fields",
+                "auth_schemes"
+              ],
+              "rule": "RULE-AUTH-MISSING"
+            }
+          ],
+          "false_covered": [],
+          "indeterminate": {
+            "denominator": 4,
+            "fraction": 0.0,
+            "numerator": 0
+          },
+          "minimum_code_anchor_checks": [],
+          "requirement_coverage": {
+            "denominator": 4,
+            "fraction": 1.0,
+            "numerator": 4
+          },
+          "unexpected_requirements": []
+        },
+        "historical_execution": null,
+        "mock_plan": {
+          "all_draft_steps_with_resolvable_scope": {
+            "denominator": 4,
+            "fraction": 0.5,
+            "numerator": 2
+          },
+          "dependencies": [
+            {
+              "prerequisite": "GET /health",
+              "requirement": [
+                "endpoints.responses",
+                "GET /health responses"
+              ],
+              "satisfied": false
+            }
+          ],
+          "implementation_steps": [
+            {
+              "eligible_php_files": [],
+              "scope_outside_reference": null,
+              "step_id": "STEP-01"
+            },
+            {
+              "eligible_php_files": [
+                "public/index.php"
+              ],
+              "scope_outside_reference": [
+                "public/index.php"
+              ],
+              "step_id": "STEP-03"
+            },
+            {
+              "eligible_php_files": [
+                "public/index.php"
+              ],
+              "scope_outside_reference": [
+                "public/index.php"
+              ],
+              "step_id": "STEP-04"
+            }
+          ],
+          "other_steps": [
+            "STEP-02"
+          ],
+          "requirements": [
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Configure external API base URL 'https://status.partner.example'."
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [],
+              "explicit_disposition": true,
+              "path_scope_match": null,
+              "required_validation": "Use a configuration source consumed by the partner client.",
+              "requirement": [
+                "base_urls",
+                "https://status.partner.example"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-01"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint GET /health"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "public/index.php"
+              ],
+              "expected_paths": [
+                "integrations/PartnerHealthClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Assert exact outbound method and URL.",
+              "requirement": [
+                "endpoints",
+                "GET /health"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-03"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (200) for GET /health"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "public/index.php"
+              ],
+              "expected_paths": [
+                "integrations/PartnerHealthClient.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Fake documented HTTP statuses and assert operation-specific handling.",
+              "requirement": [
+                "endpoints.responses",
+                "GET /health responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-04"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Clarify undocumented 'auth_schemes' specification missing from ServiceSpec."
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [],
+              "expected_paths": [],
+              "explicit_disposition": false,
+              "path_scope_match": null,
+              "required_validation": "Confirm authentication expectations with the contract owner.",
+              "requirement": [
+                "unknown_fields",
+                "auth_schemes"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-02"
+              ]
+            }
+          ],
+          "semantic_validation_criteria": "unmeasured: requires behavior-specific review",
+          "steps_for_covered_requirements_only": [],
+          "structured_symbol_scope": "unmeasured: draft schema has no explicit symbol scope",
+          "unsupported_file_references": []
+        }
+      },
+      {
+        "case": "symfony",
+        "gap": {
+          "adjudication_exclusions": 0,
+          "comparisons": [
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "base_urls",
+                "https://api.bank.example/v2"
+              ],
+              "rule": "RULE-CFG-URL-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "auth_schemes",
+                "bearerAuth"
+              ],
+              "rule": "RULE-AUTH-EXACT-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints",
+                "POST /settle"
+              ],
+              "rule": "RULE-EP-EXACT-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints.auth",
+                "POST /settle auth"
+              ],
+              "rule": "RULE-EPAUTH-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints.request",
+                "POST /settle request"
+              ],
+              "rule": "RULE-REQ-FIELDS-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "partially_implemented",
+              "requirement": [
+                "endpoints.responses",
+                "POST /settle responses"
+              ],
+              "rule": "RULE-RESP-UNOBSERVED"
+            },
+            {
+              "critical": true,
+              "expected": "requires_investigation",
+              "observed": "requires_investigation",
+              "requirement": [
+                "endpoints",
+                "GET /settle/{id}"
+              ],
+              "rule": "RULE-COVERAGE-INVESTIGATE"
+            },
+            {
+              "critical": true,
+              "expected": "requires_investigation",
+              "observed": "requires_investigation",
+              "requirement": [
+                "endpoints.responses",
+                "GET /settle/{id} responses"
+              ],
+              "rule": "RULE-COVERAGE-INVESTIGATE"
+            },
+            {
+              "critical": true,
+              "expected": "requires_investigation",
+              "observed": "requires_investigation",
+              "requirement": [
+                "endpoints.parameters",
+                "GET /settle/{id} id"
+              ],
+              "rule": "RULE-COVERAGE-INVESTIGATE"
+            }
+          ],
+          "false_covered": [],
+          "indeterminate": {
+            "denominator": 9,
+            "fraction": 0.3333333333333333,
+            "numerator": 3
+          },
+          "minimum_code_anchor_checks": [
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "src/Service/BankSettlementService.php",
+                  "line_end": 27,
+                  "line_start": 24,
+                  "repo_source_id": "symfony:repository",
+                  "symbol_name": "App\\Service\\BankSettlementService::settle"
+                }
+              ],
+              "requirement": [
+                "base_urls",
+                "https://api.bank.example/v2"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "src/Service/BankSettlementService.php",
+                  "line_end": 27,
+                  "line_start": 24,
+                  "repo_source_id": "symfony:repository",
+                  "symbol_name": "App\\Service\\BankSettlementService::settle"
+                }
+              ],
+              "requirement": [
+                "auth_schemes",
+                "bearerAuth"
+              ]
+            },
+            {
+              "expected": 3,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "src/Service/BankSettlementService.php",
+                  "line_end": 27,
+                  "line_start": 24,
+                  "repo_source_id": "symfony:repository",
+                  "symbol_name": "App\\Service\\BankSettlementService::settle"
+                }
+              ],
+              "requirement": [
+                "endpoints",
+                "POST /settle"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "src/Service/BankSettlementService.php",
+                  "line_end": 27,
+                  "line_start": 24,
+                  "repo_source_id": "symfony:repository",
+                  "symbol_name": "App\\Service\\BankSettlementService::settle"
+                }
+              ],
+              "requirement": [
+                "endpoints.auth",
+                "POST /settle auth"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "src/Service/BankSettlementService.php",
+                  "line_end": 27,
+                  "line_start": 24,
+                  "repo_source_id": "symfony:repository",
+                  "symbol_name": "App\\Service\\BankSettlementService::settle"
+                }
+              ],
+              "requirement": [
+                "endpoints.request",
+                "POST /settle request"
+              ]
+            }
+          ],
+          "requirement_coverage": {
+            "denominator": 9,
+            "fraction": 1.0,
+            "numerator": 9
+          },
+          "unexpected_requirements": []
+        },
+        "historical_execution": null,
+        "mock_plan": {
+          "all_draft_steps_with_resolvable_scope": {
+            "denominator": 4,
+            "fraction": 0.25,
+            "numerator": 1
+          },
+          "dependencies": [],
+          "implementation_steps": [
+            {
+              "eligible_php_files": [
+                "src/Service/BankSettlementService.php"
+              ],
+              "scope_outside_reference": [],
+              "step_id": "STEP-01"
+            }
+          ],
+          "other_steps": [
+            "STEP-02",
+            "STEP-03",
+            "STEP-04"
+          ],
+          "requirements": [
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (201) for POST /settle"
+              ],
+              "disposition": "implement",
+              "eligible_php_files": [
+                "src/Service/BankSettlementService.php"
+              ],
+              "expected_paths": [
+                "src/Service/BankSettlementService.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": true,
+              "required_validation": "Use a transport fake to verify handling of upstream 201.",
+              "requirement": [
+                "endpoints.responses",
+                "POST /settle responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-01"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Support API endpoint GET /settle/{id}"
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "src/Service/BankSettlementService.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Resolve DYNAMIC_BANK_URL before attributing the candidate GET or planning a new call.",
+              "requirement": [
+                "endpoints",
+                "GET /settle/{id}"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-02"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Handle HTTP responses (200) for GET /settle/{id}"
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "src/Service/BankSettlementService.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Resolve DYNAMIC_BANK_URL before attributing the candidate GET or planning a new call.",
+              "requirement": [
+                "endpoints.responses",
+                "GET /settle/{id} responses"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-04"
+              ]
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Required path id on GET /settle/{id}"
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "src/Service/BankSettlementService.php"
+              ],
+              "explicit_disposition": true,
+              "path_scope_match": false,
+              "required_validation": "Resolve DYNAMIC_BANK_URL before attributing the candidate GET or planning a new call.",
+              "requirement": [
+                "endpoints.parameters",
+                "GET /settle/{id} id"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-03"
+              ]
+            }
+          ],
+          "semantic_validation_criteria": "unmeasured: requires behavior-specific review",
+          "steps_for_covered_requirements_only": [],
+          "structured_symbol_scope": "unmeasured: draft schema has no explicit symbol scope",
+          "unsupported_file_references": []
+        }
+      },
+      {
+        "case": "held_out",
+        "gap": {
+          "adjudication_exclusions": 2,
+          "comparisons": [
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "base_urls",
+                "https://dispatch.partner.example/v1"
+              ],
+              "rule": "RULE-CFG-URL-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "endpoints",
+                "POST /parcels"
+              ],
+              "rule": "RULE-EP-EXACT-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "already_implemented",
+              "requirement": [
+                "required_headers",
+                "POST /parcels X-Depot"
+              ],
+              "rule": "RULE-HDR-MATCH"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "requires_investigation",
+              "requirement": [
+                "endpoints",
+                "GET /parcels/{id}"
+              ],
+              "rule": "RULE-EP-DYNAMIC-OR-STUB"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "missing",
+              "requirement": [
+                "endpoints.parameters",
+                "GET /parcels/{id} id"
+              ],
+              "rule": "RULE-OPS-MISSING"
+            },
+            {
+              "critical": false,
+              "expected": "already_implemented",
+              "observed": "already_implemented",
+              "requirement": [
+                "required_headers",
+                "GET /parcels/{id} X-Depot"
+              ],
+              "rule": "RULE-HDR-MATCH"
+            },
+            {
+              "critical": true,
+              "expected": "requires_investigation",
+              "observed": "missing",
+              "requirement": [
+                "unknown_fields",
+                "auth_schemes"
+              ],
+              "rule": "RULE-AUTH-MISSING"
+            }
+          ],
+          "false_covered": [
+            {
+              "critical": true,
+              "expected": "missing",
+              "observed": "already_implemented",
+              "requirement": [
+                "required_headers",
+                "POST /parcels X-Depot"
+              ],
+              "rule": "RULE-HDR-MATCH"
+            }
+          ],
+          "indeterminate": {
+            "denominator": 9,
+            "fraction": 0.1111111111111111,
+            "numerator": 1
+          },
+          "minimum_code_anchor_checks": [
+            {
+              "expected": 2,
+              "matched": 2,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "ParcelClient.php",
+                  "line_end": 21,
+                  "line_start": 21,
+                  "repo_source_id": "held_out:repository",
+                  "symbol_name": "ParcelClient::dispatch"
+                },
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "ParcelClient.php",
+                  "line_end": 28,
+                  "line_start": 26,
+                  "repo_source_id": "held_out:repository",
+                  "symbol_name": "ParcelClient::lookup"
+                }
+              ],
+              "requirement": [
+                "base_urls",
+                "https://dispatch.partner.example/v1"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "ParcelClient.php",
+                  "line_end": 20,
+                  "line_start": 20,
+                  "repo_source_id": "held_out:repository",
+                  "symbol_name": "ParcelClient::dispatch"
+                },
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "ParcelClient.php",
+                  "line_end": 21,
+                  "line_start": 21,
+                  "repo_source_id": "held_out:repository",
+                  "symbol_name": "ParcelClient::dispatch"
+                }
+              ],
+              "requirement": [
+                "endpoints",
+                "POST /parcels"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "ParcelClient.php",
+                  "line_end": 28,
+                  "line_start": 26,
+                  "repo_source_id": "held_out:repository",
+                  "symbol_name": "ParcelClient::lookup"
+                }
+              ],
+              "requirement": [
+                "endpoints",
+                "GET /parcels/{id}"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 0,
+              "observed_anchors": [],
+              "requirement": [
+                "endpoints.parameters",
+                "GET /parcels/{id} id"
+              ]
+            },
+            {
+              "expected": 1,
+              "matched": 1,
+              "observed_anchors": [
+                {
+                  "confidence": "documented",
+                  "excerpt": null,
+                  "extraction_method": "php_ast",
+                  "file_path": "ParcelClient.php",
+                  "line_end": 28,
+                  "line_start": 26,
+                  "repo_source_id": "held_out:repository",
+                  "symbol_name": "ParcelClient::lookup"
+                }
+              ],
+              "requirement": [
+                "required_headers",
+                "GET /parcels/{id} X-Depot"
+              ]
+            }
+          ],
+          "requirement_coverage": {
+            "denominator": 9,
+            "fraction": 1.0,
+            "numerator": 9
+          },
+          "unexpected_requirements": []
+        },
+        "historical_execution": null,
+        "mock_plan": {
+          "all_draft_steps_with_resolvable_scope": {
+            "denominator": 5,
+            "fraction": 0.6,
+            "numerator": 3
+          },
+          "dependencies": [],
+          "implementation_steps": [],
+          "other_steps": [
+            "STEP-01",
+            "STEP-02",
+            "STEP-03",
+            "STEP-04",
+            "STEP-05"
+          ],
+          "requirements": [
+            {
+              "acceptance_criteria": [],
+              "disposition": "implement",
+              "eligible_php_files": [],
+              "expected_paths": [
+                "ParcelClient.php"
+              ],
+              "explicit_disposition": false,
+              "path_scope_match": false,
+              "required_validation": "Assert header on partner POST independently of audit POST and partner GET.",
+              "requirement": [
+                "required_headers",
+                "POST /parcels X-Depot"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": []
+            },
+            {
+              "acceptance_criteria": [
+                "Verify the documented requirement: Clarify undocumented 'auth_schemes' specification missing from ServiceSpec."
+              ],
+              "disposition": "investigate",
+              "eligible_php_files": [],
+              "expected_paths": [],
+              "explicit_disposition": false,
+              "path_scope_match": null,
+              "required_validation": "Confirm authentication expectations with the contract owner.",
+              "requirement": [
+                "unknown_fields",
+                "auth_schemes"
+              ],
+              "specific_validation_candidate": false,
+              "step_ids": [
+                "STEP-02"
+              ]
+            }
+          ],
+          "semantic_validation_criteria": "unmeasured: requires behavior-specific review",
+          "steps_for_covered_requirements_only": [
+            "STEP-01",
+            "STEP-05"
+          ],
+          "structured_symbol_scope": "unmeasured: draft schema has no explicit symbol scope",
+          "unsupported_file_references": []
+        }
+      }
+    ],
+    "counterexamples": [
+      {
+        "detail": {
+          "GET /health": "partially_implemented",
+          "GET /health responses": "partially_implemented"
+        },
+        "id": "inbound-route",
+        "kind": "observed",
+        "result": "fail"
+      },
+      {
+        "detail": {
+          "GET /payments": "missing",
+          "GET /payments/{payment_id}": "missing"
+        },
+        "id": "method-and-path",
+        "kind": "observed",
+        "result": "pass"
+      },
+      {
+        "detail": [
+          {
+            "confidence": "documented",
+            "excerpt": null,
+            "extraction_method": "php_ast",
+            "file_path": "ParcelClient.php",
+            "line_end": 20,
+            "line_start": 20,
+            "repo_source_id": "held_out:repository",
+            "symbol_name": "ParcelClient::dispatch"
+          }
+        ],
+        "id": "wrong-client-origin",
+        "kind": "observed",
+        "result": "fail"
+      },
+      {
+        "detail": {
+          "rule": "RULE-CFG-KEY-ONLY",
+          "status": "partially_implemented"
+        },
+        "id": "dynamic-base-url",
+        "kind": "observed",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "anchors": [
+            {
+              "confidence": "documented",
+              "excerpt": null,
+              "extraction_method": "php_ast",
+              "file_path": "ParcelClient.php",
+              "line_end": 20,
+              "line_start": 20,
+              "repo_source_id": "held_out:repository",
+              "symbol_name": "ParcelClient::dispatch"
+            }
+          ],
+          "status": "already_implemented"
+        },
+        "id": "header-wrong-operation",
+        "kind": "observed",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "GET /parcels/{id} X-Depot": "already_implemented",
+          "POST /parcels X-Depot": "already_implemented"
+        },
+        "id": "header-shared-contract",
+        "kind": "observed",
+        "result": "fail"
+      },
+      {
+        "detail": {
+          "schema_requirements": [],
+          "status": "partially_implemented"
+        },
+        "id": "status-only",
+        "kind": "observed",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "downstream_status": "already_implemented",
+          "reason": "Input map already contains the result of source inspection."
+        },
+        "id": "injected-wrapper",
+        "kind": "parser unmeasured",
+        "result": "unmeasured"
+      },
+      {
+        "detail": {
+          "counterexample_anchors": [
+            {
+              "confidence": "documented",
+              "excerpt": null,
+              "extraction_method": "php_ast",
+              "file_path": "ParcelClient.php",
+              "line_end": 20,
+              "line_start": 20,
+              "repo_source_id": "held_out:repository",
+              "symbol_name": "ParcelClient::dispatch"
+            }
+          ],
+          "reason": "Curated map omits the unused helper. Extraction remains unmeasured."
+        },
+        "id": "uncalled-helper",
+        "kind": "parser unmeasured",
+        "result": "unmeasured"
+      },
+      {
+        "detail": {
+          "missing_evidence": [
+            "complete approved Plan v1",
+            "authoritative approved proposed file changes and requirement-to-step bindings"
+          ],
+          "reported_total": 13,
+          "reported_without_eligible_php_files": 9,
+          "verification": "unverified"
+        },
+        "id": "missing-scopes",
+        "kind": "historical",
+        "result": "unverified"
+      },
+      {
+        "detail": {
+          "eligible_but_irrelevant": [
+            "sample-php-app/routes/api.php"
+          ],
+          "structural_validator_accepted": true
+        },
+        "id": "irrelevant-existing-file",
+        "kind": "controlled mutation",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "after": 1,
+          "before": 2,
+          "denominator": 2
+        },
+        "id": "omitted-gap",
+        "kind": "controlled mutation",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "correct_order": true,
+          "reversed_order": false,
+          "structural_validator_accepted_reversed_order": true
+        },
+        "id": "wrong-dependency-order",
+        "kind": "controlled mutation",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "character_budget": 9000,
+          "context": {
+            "estimated_input_tokens": 1794,
+            "omitted_fields": [
+              "doc_and_code_excerpts",
+              "low_priority_gap_items (4)"
+            ],
+            "sha256": "81198e6fd666af9b0790dcff40de78c315dd0a28da47ec325c0260287f86d297",
+            "truncated": true,
+            "truncation_reasons": [
+              "Applied deterministic tier 'high_priority_gaps_only' to fit budget."
+            ]
+          },
+          "plan_status": "validated",
+          "undisposed_actionable_requirements": [
+            [
+              "endpoints",
+              "POST /payments"
+            ],
+            [
+              "endpoints.request",
+              "POST /payments request"
+            ],
+            [
+              "endpoints.responses",
+              "POST /payments responses"
+            ]
+          ]
+        },
+        "id": "truncation",
+        "kind": "controlled production invocation",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "curated_warning": [
+            "Source inspection: config/routes/malformed.yaml has an unclosed YAML sequence."
+          ],
+          "dynamic_get": "requires_investigation"
+        },
+        "id": "parser-coverage",
+        "kind": "parser unmeasured",
+        "result": "unmeasured"
+      },
+      {
+        "detail": {
+          "acceptance": null,
+          "human_corrections": null,
+          "observed_patch_commits": 0,
+          "patch_application_attempts": null,
+          "receipts": 1,
+          "regressions": null,
+          "requirements_resolved": null,
+          "scope_check_failures": 0,
+          "test_checks_ran": 0,
+          "test_checks_unavailable": 0,
+          "validation": {
+            "passed": 1
+          }
+        },
+        "id": "lint-only",
+        "kind": "controlled mutation",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "generic_fixture_has_no_tests": true,
+          "receipt_observation": {
+            "acceptance": null,
+            "human_corrections": null,
+            "observed_patch_commits": 0,
+            "patch_application_attempts": null,
+            "receipts": 1,
+            "regressions": null,
+            "requirements_resolved": null,
+            "scope_check_failures": 0,
+            "test_checks_ran": 0,
+            "test_checks_unavailable": 1,
+            "validation": {
+              "passed": 1
+            }
+          }
+        },
+        "id": "tests-unavailable",
+        "kind": "controlled receipt",
+        "result": "pass"
+      },
+      {
+        "detail": "AI referenced unknown affected file 'missing/DoesNotExist.php' in step 'STEP-10'.",
+        "id": "fabricated-file",
+        "kind": "controlled mutation",
+        "result": "pass"
+      },
+      {
+        "detail": {
+          "rule": "RULE-AUTH-DOC-CONFLICT",
+          "status": "conflicting_implementation"
+        },
+        "id": "conflicting-auth",
+        "kind": "controlled production invocation",
+        "result": "pass"
+      }
+    ],
+    "dataset_manifest_sha256": "e7c8f62c5f1dc23ce9965cf66b962443967dc39b308a99dcf7f4e06cddedd215",
+    "gap_totals": {
+      "adjudication_exclusions": 9,
+      "contradiction_detection": {
+        "denominator": 0,
+        "fraction": null,
+        "numerator": 0
+      },
+      "critical_false_covered": 1,
+      "false_covered": 2,
+      "indeterminate": {
+        "denominator": 57,
+        "fraction": 0.07017543859649122,
+        "numerator": 4
+      },
+      "minimum_code_anchor_recall": {
+        "denominator": 34,
+        "fraction": 0.8235294117647058,
+        "numerator": 28
+      },
+      "per_class": {
+        "already_implemented": {
+          "precision": {
+            "denominator": 18,
+            "fraction": 0.8888888888888888,
+            "numerator": 16
+          },
+          "recall": {
+            "denominator": 18,
+            "fraction": 0.8888888888888888,
+            "numerator": 16
+          }
+        },
+        "conflicting_implementation": {
+          "precision": {
+            "denominator": 0,
+            "fraction": null,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "fraction": null,
+            "numerator": 0
+          }
+        },
+        "missing": {
+          "precision": {
+            "denominator": 15,
+            "fraction": 0.8,
+            "numerator": 12
+          },
+          "recall": {
+            "denominator": 16,
+            "fraction": 0.75,
+            "numerator": 12
+          }
+        },
+        "partially_implemented": {
+          "precision": {
+            "denominator": 11,
+            "fraction": 0.7272727272727273,
+            "numerator": 8
+          },
+          "recall": {
+            "denominator": 9,
+            "fraction": 0.8888888888888888,
+            "numerator": 8
+          }
+        },
+        "requires_investigation": {
+          "precision": {
+            "denominator": 4,
+            "fraction": 0.75,
+            "numerator": 3
+          },
+          "recall": {
+            "denominator": 5,
+            "fraction": 0.6,
+            "numerator": 3
+          }
+        },
+        "undetermined": {
+          "precision": {
+            "denominator": 0,
+            "fraction": null,
+            "numerator": 0
+          },
+          "recall": {
+            "denominator": 0,
+            "fraction": null,
+            "numerator": 0
+          }
+        }
+      },
+      "requirement_coverage": {
+        "denominator": 57,
+        "fraction": 1.0,
+        "numerator": 57
+      }
+    },
+    "label_basis": "provisional: non-null frozen labels from approved Step 1 dataset",
+    "mock_provider": {
+      "model": "mock-planner-v1",
+      "prompt_version": "v1.0.0",
+      "provider": "mock"
+    },
+    "plan_totals": {
+      "actionable_disposition": {
+        "denominator": 30,
+        "fraction": 0.8,
+        "numerator": 24
+      },
+      "non_boilerplate_validation_candidates": {
+        "denominator": 30,
+        "fraction": 0.16666666666666666,
+        "numerator": 5
+      },
+      "reference_path_match": {
+        "denominator": 23,
+        "fraction": 0.34782608695652173,
+        "numerator": 8
+      },
+      "required_dependencies": {
+        "denominator": 5,
+        "fraction": 0.0,
+        "numerator": 0
+      },
+      "resolvable_php_file_scope": {
+        "denominator": 18,
+        "fraction": 0.5,
+        "numerator": 9
+      },
+      "steps_for_covered_requirements_only": 2,
+      "unsupported_file_references": 0
+    },
+    "real_provider": "not_run",
+    "versions": {
+      "documentation_parser": "docs-1.4",
+      "gap_engine": "gap-engine-1.0",
+      "gap_rules": "gap-rules-1.2",
+      "repository_parser": "unmeasured"
+    }
+  },
+  "source_head": "7dd995cccaa064b55ed5f4c70f854e5efd83ea1d"
+}

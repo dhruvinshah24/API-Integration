@@ -1,0 +1,89 @@
+{
+  "repo_source_id": "payments:repository",
+  "snapshot_hash": "e8ba9cfedcd8a05bd1383751fb324557b44c57f26aababb852650957782bd423",
+  "framework_detection": {
+    "primary_framework": "generic_php"
+  },
+  "coverage": {
+    "total_files_in_archive": 4,
+    "analyzed_php_files": 3,
+    "excluded_files_count": 0,
+    "limitations": [
+      "Curated offline CapabilityMap; PHP parser and adapter execution were not measured."
+    ]
+  },
+  "external_http_clients": [
+    {
+      "client_library": "laravel_http",
+      "http_method": "POST",
+      "target_url_or_expr": "{dyn}/payments",
+      "evidence": [
+        {
+          "file_path": "sample-php-app/app/Services/PaymentClient.php",
+          "line_start": 10,
+          "line_end": 11,
+          "symbol_name": "App\\Services\\PaymentClient::create",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "payments:repository"
+        }
+      ],
+      "caller_symbol": "App\\Services\\PaymentClient::create",
+      "auth_header_hints": [
+        "Authorization"
+      ],
+      "bearer_token": true,
+      "payload_fields": [
+        "amount",
+        "currency"
+      ],
+      "payload_evidence": [
+        {
+          "file_path": "sample-php-app/app/Http/Controllers/PaymentController.php",
+          "line_start": 12,
+          "line_end": 12,
+          "symbol_name": "App\\Http\\Controllers\\PaymentController::create",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "payments:repository"
+        }
+      ],
+      "json_response_evidence": [
+        {
+          "file_path": "sample-php-app/app/Services/PaymentClient.php",
+          "line_start": 13,
+          "line_end": 13,
+          "symbol_name": "App\\Services\\PaymentClient::create",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "payments:repository"
+        }
+      ],
+      "is_dynamic_target": true,
+      "target_config_key": "services.acme.url",
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/checkout",
+      "handler_symbol": "App\\Http\\Controllers\\PaymentController::create",
+      "evidence": [
+        {
+          "file_path": "sample-php-app/routes/api.php",
+          "line_start": 5,
+          "line_end": 5,
+          "symbol_name": "App\\Http\\Controllers\\PaymentController::create",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "payments:repository"
+        }
+      ],
+      "response_statuses": [],
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ]
+}

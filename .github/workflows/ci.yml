@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "fix/**", "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend Quality, Security & Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: iap_migrator
+          POSTGRES_PASSWORD: ci_migrator_password
+          POSTGRES_DB: iap_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U iap_migrator -d iap_db"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql+psycopg://iap_app:ci_app_password@127.0.0.1:5432/iap_db
+      MIGRATION_DATABASE_URL: postgresql+psycopg://iap_migrator:ci_migrator_password@127.0.0.1:5432/iap_db
+      TEST_DATABASE_URL: postgresql+psycopg://iap_app:ci_app_password@127.0.0.1:5432/iap_test_db
+      TEST_MIGRATION_DATABASE_URL: postgresql+psycopg://iap_migrator:ci_migrator_password@127.0.0.1:5432/iap_test_db
+      JWT_SECRET_KEY: ci-ephemeral-jwt-secret-key-at-least-32-chars
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+
+      - name: Initialize PostgreSQL roles and test database
+        run: |
+          PGPASSWORD=ci_migrator_password psql -h 127.0.0.1 -U iap_migrator -d iap_db -v ON_ERROR_STOP=1 <<'EOSQL'
+          CREATE ROLE iap_app WITH LOGIN PASSWORD 'ci_app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT;
+          CREATE DATABASE iap_test_db OWNER iap_migrator;
+          GRANT CONNECT ON DATABASE iap_db TO iap_app;
+          GRANT CONNECT ON DATABASE iap_test_db TO iap_app;
+          EOSQL
+          for db in iap_db iap_test_db; do
+            PGPASSWORD=ci_migrator_password psql -h 127.0.0.1 -U iap_migrator -d "$db" -v ON_ERROR_STOP=1 -c "REVOKE CREATE ON SCHEMA public FROM PUBLIC; GRANT USAGE ON SCHEMA public TO iap_app;"
+          done
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+
+      - name: Lint and static security checks
+        working-directory: backend
+        run: |
+          ruff check app tests alembic
+          mypy app tests
+          bandit -r app -c pyproject.toml
+          pip-audit --local
+
+      - name: Verify Alembic migrations and run pytest
+        working-directory: backend
+        run: |
+          ALEMBIC_DATABASE_URL="$MIGRATION_DATABASE_URL" alembic upgrade head
+          ALEMBIC_DATABASE_URL="$MIGRATION_DATABASE_URL" alembic check
+          pytest -v
+
+  frontend:
+    name: Frontend Typecheck, Lint, Tests, Audit & E2E
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: iap_migrator
+          POSTGRES_PASSWORD: ci_migrator_password
+          POSTGRES_DB: iap_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U iap_migrator -d iap_db"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql+psycopg://iap_app:ci_app_password@127.0.0.1:5432/iap_db
+      MIGRATION_DATABASE_URL: postgresql+psycopg://iap_migrator:ci_migrator_password@127.0.0.1:5432/iap_db
+      TEST_DATABASE_URL: postgresql+psycopg://iap_app:ci_app_password@127.0.0.1:5432/iap_test_db
+      TEST_MIGRATION_DATABASE_URL: postgresql+psycopg://iap_migrator:ci_migrator_password@127.0.0.1:5432/iap_test_db
+      JWT_SECRET_KEY: ci-ephemeral-jwt-secret-key-at-least-32-chars
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install frontend and audit dependencies
+        working-directory: frontend
+        run: |
+          npm ci
+          npm audit --omit=dev
+          npm audit
+
+      - name: Frontend typecheck, lint, Vitest, and build
+        working-directory: frontend
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
+
+      - name: Initialize test DB and install backend for Playwright E2E
+        run: |
+          PGPASSWORD=ci_migrator_password psql -h 127.0.0.1 -U iap_migrator -d iap_db -v ON_ERROR_STOP=1 <<'EOSQL'
+          CREATE ROLE iap_app WITH LOGIN PASSWORD 'ci_app_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT;
+          CREATE DATABASE iap_test_db OWNER iap_migrator;
+          GRANT CONNECT ON DATABASE iap_test_db TO iap_app;
+          EOSQL
+          PGPASSWORD=ci_migrator_password psql -h 127.0.0.1 -U iap_migrator -d iap_test_db -v ON_ERROR_STOP=1 -c "REVOKE CREATE ON SCHEMA public FROM PUBLIC; GRANT USAGE ON SCHEMA public TO iap_app;"
+          python -m venv backend/.venv
+          backend/.venv/bin/pip install --upgrade pip
+          backend/.venv/bin/pip install -e "backend[dev]"
+
+      - name: Run Playwright E2E suite
+        working-directory: frontend
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test

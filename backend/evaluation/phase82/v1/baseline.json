@@ -1,0 +1,3032 @@
+{
+  "version": "phase82-operation-replay-v1",
+  "checkout": "19b3ddfedd262b5f9ab2fbf3cc4a9072d60d5ba4",
+  "parser_image": "iap-php-ast-parser:1.2.7",
+  "matcher_rules": "gap-rules-1.8",
+  "expected_sha256": "98b4c2242a11ad9be085fb9f11cc71c327eb3151c2826048fc472e36fedc5392",
+  "fixture_count": 44,
+  "metrics": {
+    "accurate_source_locations": 42,
+    "ambiguous_or_unsupported_cases": 14,
+    "ambiguous_or_unsupported_endpoint_promoted": 3,
+    "ambiguous_origin_sites": 2,
+    "budget_cases": 1,
+    "budget_cases_flagged": 1,
+    "cases_with_nonqualifying_associations": 6,
+    "endpoint_correctly_covered": 14,
+    "endpoint_evaluated": 44,
+    "endpoint_exact": 36,
+    "endpoint_expected_covered": 15,
+    "endpoint_false_covered": 3,
+    "endpoint_missed_coverage": 1,
+    "expected_call_sites": 44,
+    "extra_outbound_claims": 3,
+    "guard_correct": 3,
+    "guard_expected": 3,
+    "guard_extra": 0,
+    "guard_missing": 0,
+    "header_correct": 37,
+    "header_correctly_covered": 14,
+    "header_evaluated": 44,
+    "header_exact": 32,
+    "header_expected": 40,
+    "header_expected_covered": 15,
+    "header_extra": 0,
+    "header_false_covered": 3,
+    "header_links_without_that_header": 0,
+    "header_missed_coverage": 1,
+    "header_missing": 3,
+    "helper_edge_correct": 9,
+    "helper_edge_expected": 9,
+    "helper_edge_extra": 1,
+    "helper_edge_missing": 0,
+    "inbound_correct": 1,
+    "inbound_expected": 1,
+    "inbound_extra": 0,
+    "inbound_missing": 0,
+    "missed_call_sites": 2,
+    "nonqualifying_associations": 15,
+    "payload_correct": 98,
+    "payload_correctly_covered": 0,
+    "payload_evaluated": 44,
+    "payload_exact": 32,
+    "payload_expected": 109,
+    "payload_expected_covered": 0,
+    "payload_extra": 0,
+    "payload_missed_coverage": 0,
+    "payload_missing": 11,
+    "provenance_passed": 44,
+    "recovered_call_sites": 42,
+    "wrong_host": 1,
+    "wrong_method": 0,
+    "wrong_origin_alternatives": 0,
+    "wrong_path": 1,
+    "wrong_receiver": 1
+  },
+  "cases": [
+    {
+      "case": "01-laravel-injected",
+      "group": "receivers",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "factory_property",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "01-laravel-injected",
+            "file_path": "Case.php",
+            "line_start": 9,
+            "line_end": 9,
+            "symbol_name": "OperationEvidence\\Case01\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return $this->client->withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "02-local-post",
+      "group": "receivers",
+      "calls": [],
+      "helper_edges": [
+        [
+          "OperationEvidence\\Case02\\Entry::run",
+          "OperationEvidence\\Case02\\Local::post",
+          15
+        ]
+      ],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "03-local-other-verbs",
+      "group": "receivers",
+      "calls": [],
+      "helper_edges": [
+        [
+          "OperationEvidence\\Case03\\Entry::run",
+          "OperationEvidence\\Case03\\Local::get",
+          15
+        ]
+      ],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "04-local-wrapper",
+      "group": "receivers",
+      "calls": [],
+      "helper_edges": [
+        [
+          "OperationEvidence\\Case04\\Entry::run",
+          "OperationEvidence\\Case04\\Wrapper::post",
+          11
+        ]
+      ],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "05-guzzle-transport",
+      "group": "receivers",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-guzzle-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "guzzle",
+          "receiver": null,
+          "origin": null,
+          "reachability": null,
+          "headers": [],
+          "payload": [],
+          "guards": [],
+          "alternatives": [],
+          "evidence": {
+            "repo_source_id": "05-guzzle-transport",
+            "file_path": "Case.php",
+            "line_start": 9,
+            "line_end": 9,
+            "symbol_name": "OperationEvidence\\Case05\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return $client->request('POST', 'https://orders.example.test/v2/orders', ['headers' => ['X-Store-ID' => 'store'], 'json' => ['item' => ['sku' => 'sku-1', 'quantity' => 2]]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "partially_implemented",
+        "header": "missing",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "06-unknown-receiver",
+      "group": "receivers",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-unknown-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "unknown",
+          "receiver": null,
+          "origin": null,
+          "reachability": null,
+          "headers": [],
+          "payload": [],
+          "guards": [],
+          "alternatives": [],
+          "evidence": {
+            "repo_source_id": "06-unknown-receiver",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case06\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return $client->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "partially_implemented",
+        "header": "missing",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [
+        [
+          "endpoint",
+          "CAP-HTTP-0-unknown-POST"
+        ],
+        [
+          "payload",
+          "CAP-HTTP-0-unknown-POST"
+        ]
+      ],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "07-unused-private",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": "unverified_private",
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "07-unused-private",
+            "file_path": "Case.php",
+            "line_start": 10,
+            "line_end": 10,
+            "symbol_name": "OperationEvidence\\Case07\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "requires_investigation",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "08-direct-private",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "08-direct-private",
+            "file_path": "Case.php",
+            "line_start": 10,
+            "line_end": 10,
+            "symbol_name": "OperationEvidence\\Case08\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [
+        [
+          "OperationEvidence\\Case08\\Entry::run",
+          "OperationEvidence\\Case08\\Entry::send",
+          7
+        ]
+      ],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "09-unrelated-branch",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": "unverified_private",
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "09-unrelated-branch",
+            "file_path": "Case.php",
+            "line_start": 15,
+            "line_end": 15,
+            "symbol_name": "OperationEvidence\\Case09\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [
+        [
+          "OperationEvidence\\Case09\\Entry::run",
+          "OperationEvidence\\Case09\\Entry::other",
+          10
+        ]
+      ],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "requires_investigation",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "10-separate-helpers",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "10-separate-helpers",
+            "file_path": "Case.php",
+            "line_start": 14,
+            "line_end": 14,
+            "symbol_name": "OperationEvidence\\Case10\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        },
+        {
+          "id": "CAP-HTTP-1-laravel_http-POST",
+          "target": "https://orders.example.test/v2/returns",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/returns"
+          ],
+          "evidence": {
+            "repo_source_id": "10-separate-helpers",
+            "file_path": "Case.php",
+            "line_start": 11,
+            "line_end": 11,
+            "symbol_name": "OperationEvidence\\Case10\\Entry::sendReturn",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/returns', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s2"
+          }
+        }
+      ],
+      "helper_edges": [
+        [
+          "OperationEvidence\\Case10\\Entry::run",
+          "OperationEvidence\\Case10\\Entry::send",
+          8
+        ],
+        [
+          "OperationEvidence\\Case10\\Entry::run",
+          "OperationEvidence\\Case10\\Entry::sendReturn",
+          7
+        ]
+      ],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "partially_implemented",
+        "header": "missing",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "partially_implemented",
+        "header": "missing",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "11-helper-chain",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "11-helper-chain",
+            "file_path": "Case.php",
+            "line_start": 10,
+            "line_end": 10,
+            "symbol_name": "OperationEvidence\\Case11\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [
+        [
+          "OperationEvidence\\Case11\\Entry::forward",
+          "OperationEvidence\\Case11\\Entry::send",
+          13
+        ],
+        [
+          "OperationEvidence\\Case11\\Entry::run",
+          "OperationEvidence\\Case11\\Entry::forward",
+          7
+        ]
+      ],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "12-public-no-verified-caller",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "12-public-no-verified-caller",
+            "file_path": "Case.php",
+            "line_start": 10,
+            "line_end": 10,
+            "symbol_name": "OperationEvidence\\Case12\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [
+        "endpoint",
+        "header"
+      ],
+      "nonqualifying_associations": [
+        [
+          "endpoint",
+          "CAP-HTTP-0-laravel_http-POST"
+        ],
+        [
+          "header",
+          "CAP-HTTP-0-laravel_http-POST"
+        ],
+        [
+          "payload",
+          "CAP-HTTP-0-laravel_http-POST"
+        ]
+      ],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "13-recursive-only",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": "unverified_private",
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "13-recursive-only",
+            "file_path": "Case.php",
+            "line_start": 9,
+            "line_end": 9,
+            "symbol_name": "OperationEvidence\\Case13\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [
+        [
+          "OperationEvidence\\Case13\\Entry::send",
+          "OperationEvidence\\Case13\\Entry::send",
+          8
+        ]
+      ],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "requires_investigation",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "14-dynamic-helper-method",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": "unverified_private",
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "14-dynamic-helper-method",
+            "file_path": "Case.php",
+            "line_start": 11,
+            "line_end": 11,
+            "symbol_name": "OperationEvidence\\Case14\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [
+          {
+            "file_path": "Case.php",
+            "line": 8,
+            "kind": "dynamic_call",
+            "reason": "Dynamic method dispatch on $this->{dynamic}()."
+          }
+        ],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "15-helper-unknown-receiver",
+      "group": "reachability",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": "unverified_private",
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "15-helper-unknown-receiver",
+            "file_path": "Case.php",
+            "line_start": 10,
+            "line_end": 10,
+            "symbol_name": "OperationEvidence\\Case15\\Entry::send",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "requires_investigation",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "16-two-possible-receivers",
+      "group": "dispatch",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-unknown-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "unknown",
+          "receiver": null,
+          "origin": null,
+          "reachability": null,
+          "headers": [],
+          "payload": [],
+          "guards": [],
+          "alternatives": [],
+          "evidence": {
+            "repo_source_id": "16-two-possible-receivers",
+            "file_path": "Case.php",
+            "line_start": 15,
+            "line_end": 15,
+            "symbol_name": "OperationEvidence\\Case16\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return $active->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "partially_implemented",
+        "header": "missing",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [
+        [
+          "endpoint",
+          "CAP-HTTP-0-unknown-POST"
+        ],
+        [
+          "payload",
+          "CAP-HTTP-0-unknown-POST"
+        ]
+      ],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "17-two-local-helpers",
+      "group": "dispatch",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "17-two-local-helpers",
+            "file_path": "Case.php",
+            "line_start": 13,
+            "line_end": 13,
+            "symbol_name": "OperationEvidence\\Case17\\Real::submit",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [
+        "endpoint",
+        "header"
+      ],
+      "nonqualifying_associations": [
+        [
+          "endpoint",
+          "CAP-HTTP-0-laravel_http-POST"
+        ],
+        [
+          "header",
+          "CAP-HTTP-0-laravel_http-POST"
+        ],
+        [
+          "payload",
+          "CAP-HTTP-0-laravel_http-POST"
+        ]
+      ],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "18-conditional-client",
+      "group": "dispatch",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-unknown-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "unknown",
+          "receiver": null,
+          "origin": null,
+          "reachability": null,
+          "headers": [],
+          "payload": [],
+          "guards": [],
+          "alternatives": [],
+          "evidence": {
+            "repo_source_id": "18-conditional-client",
+            "file_path": "Case.php",
+            "line_start": 15,
+            "line_end": 15,
+            "symbol_name": "OperationEvidence\\Case18\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return $active->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "partially_implemented",
+        "header": "missing",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [
+        [
+          "endpoint",
+          "CAP-HTTP-0-unknown-POST"
+        ],
+        [
+          "payload",
+          "CAP-HTTP-0-unknown-POST"
+        ]
+      ],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "19-conditional-method",
+      "group": "dispatch",
+      "calls": [],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [
+          {
+            "file_path": "Case.php",
+            "line": 8,
+            "kind": "dynamic_call",
+            "reason": "Dynamic method dispatch on {expr:Expr_StaticCall}->{dynamic}()."
+          }
+        ],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "20-conditional-host",
+      "group": "dispatch",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "<dynamic>",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "ambiguous",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://backup.example.test/v2/orders",
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "20-conditional-host",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case20\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post($url, ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [
+          {
+            "file_path": "Case.php",
+            "line": 8,
+            "kind": "dynamic_http_target",
+            "reason": "Outbound data-flow uncertainty: multiple_reachable_targets"
+          }
+        ],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "21-dynamic-method",
+      "group": "dispatch",
+      "calls": [],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "22-operation-in-one-branch",
+      "group": "dispatch",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "22-operation-in-one-branch",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case22\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [
+        "endpoint",
+        "header"
+      ],
+      "nonqualifying_associations": [
+        [
+          "endpoint",
+          "CAP-HTTP-0-laravel_http-POST"
+        ],
+        [
+          "header",
+          "CAP-HTTP-0-laravel_http-POST"
+        ],
+        [
+          "payload",
+          "CAP-HTTP-0-laravel_http-POST"
+        ]
+      ],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "23-exact-operation",
+      "group": "identity",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "23-exact-operation",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case23\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "24-wrong-method",
+      "group": "identity",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-PUT",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "PUT",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "24-wrong-method",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case24\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->put('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "conflicting_implementation",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "conflicting_implementation",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "25-wrong-host",
+      "group": "identity",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://backup.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://backup.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "25-wrong-host",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case25\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://backup.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "26-same-path-different-origin",
+      "group": "identity",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "http://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "http://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "26-same-path-different-origin",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case26\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('http://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "27-correct-host-wrong-path",
+      "group": "identity",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/returns",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/returns"
+          ],
+          "evidence": {
+            "repo_source_id": "27-correct-host-wrong-path",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case27\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/returns', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "28-inbound-only",
+      "group": "identity",
+      "calls": [],
+      "helper_edges": [],
+      "inbound": [
+        "POST /v2/orders"
+      ],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "29-unrelated-provider",
+      "group": "identity",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://accounting.example.test/v1/invoices",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://accounting.example.test/v1/invoices"
+          ],
+          "evidence": {
+            "repo_source_id": "29-unrelated-provider",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case29\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://accounting.example.test/v1/invoices', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "30-url-alias-host-join",
+      "group": "identity",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "<dynamic>",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "ambiguous",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://backup.example.test/v2/orders",
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "30-url-alias-host-join",
+            "file_path": "Case.php",
+            "line_start": 9,
+            "line_end": 9,
+            "symbol_name": "OperationEvidence\\Case30\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post($alias . '/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "expected_statuses": {
+        "endpoint": "requires_investigation",
+        "header": "requires_investigation",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [
+          {
+            "file_path": "Case.php",
+            "line": 9,
+            "kind": "dynamic_http_target",
+            "reason": "Outbound data-flow uncertainty: multiple_reachable_targets"
+          }
+        ],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "31-header-on-other-endpoint",
+      "group": "isolation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "31-header-on-other-endpoint",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case31\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        },
+        {
+          "id": "CAP-HTTP-1-laravel_http-POST",
+          "target": "https://orders.example.test/v2/returns",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/returns"
+          ],
+          "evidence": {
+            "repo_source_id": "31-header-on-other-endpoint",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case31\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/returns', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s2"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "partially_implemented",
+        "header": "missing",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "partially_implemented",
+        "header": "missing",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "32-header-only-one-matching-call",
+      "group": "isolation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "32-header-only-one-matching-call",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case32\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        },
+        {
+          "id": "CAP-HTTP-1-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "32-header-only-one-matching-call",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case32\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s2"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "partially_implemented",
+        "header": "partially_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "partially_implemented",
+        "header": "partially_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "33-payload-on-wrong-method",
+      "group": "isolation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-PUT",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "PUT",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "33-payload-on-wrong-method",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case33\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "Http::withHeader('X-Store-ID', 'store')->put('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s2"
+          }
+        },
+        {
+          "id": "CAP-HTTP-1-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "33-payload-on-wrong-method",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case33\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', []); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "requires_investigation"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "34-host-path-split",
+      "group": "isolation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/returns",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/returns"
+          ],
+          "evidence": {
+            "repo_source_id": "34-host-path-split",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case34\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/returns', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s2"
+          }
+        },
+        {
+          "id": "CAP-HTTP-1-laravel_http-POST",
+          "target": "https://backup.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://backup.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "34-host-path-split",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case34\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://backup.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "expected_statuses": {
+        "endpoint": "missing",
+        "header": "missing",
+        "payload": "missing"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "35-guard-on-other-request",
+      "group": "isolation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/returns",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [
+            [
+              "item",
+              "nonempty",
+              7
+            ]
+          ],
+          "alternatives": [
+            "https://orders.example.test/v2/returns"
+          ],
+          "evidence": {
+            "repo_source_id": "35-guard-on-other-request",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case35\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/returns', ['item' => $items]); // @s2"
+          }
+        },
+        {
+          "id": "CAP-HTTP-1-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "35-guard-on-other-request",
+            "file_path": "Case.php",
+            "line_start": 9,
+            "line_end": 9,
+            "symbol_name": "OperationEvidence\\Case35\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $other]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "36-nested-in-correct-body",
+      "group": "validation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item",
+            "item.quantity",
+            "item.sku"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "36-nested-in-correct-body",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case36\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', $body); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "37-nested-in-unrelated-data",
+      "group": "validation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "37-nested-in-unrelated-data",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case37\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $items]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "38-guard-only-first-call",
+      "group": "validation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [
+            [
+              "item",
+              "nonempty",
+              7
+            ]
+          ],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "38-guard-only-first-call",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case38\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $items]); // @s2"
+          }
+        },
+        {
+          "id": "CAP-HTTP-1-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "38-guard-only-first-call",
+            "file_path": "Case.php",
+            "line_start": 9,
+            "line_end": 9,
+            "symbol_name": "OperationEvidence\\Case38\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $other]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "39-guard-after-request",
+      "group": "validation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "39-guard-after-request",
+            "file_path": "Case.php",
+            "line_start": 7,
+            "line_end": 7,
+            "symbol_name": "OperationEvidence\\Case39\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "$result = Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $items]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "40-guard-in-other-branch",
+      "group": "validation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "40-guard-in-other-branch",
+            "file_path": "Case.php",
+            "line_start": 11,
+            "line_end": 11,
+            "symbol_name": "OperationEvidence\\Case40\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $items]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "41-guard-different-field",
+      "group": "validation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [
+            [
+              "item.price",
+              "integer",
+              7
+            ]
+          ],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "41-guard-different-field",
+            "file_path": "Case.php",
+            "line_start": 8,
+            "line_end": 8,
+            "symbol_name": "OperationEvidence\\Case41\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $items]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "42-conditional-guard",
+      "group": "validation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "42-conditional-guard",
+            "file_path": "Case.php",
+            "line_start": 10,
+            "line_end": 10,
+            "symbol_name": "OperationEvidence\\Case42\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $items]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "43-guard-reassigned-value",
+      "group": "validation",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "https://orders.example.test/v2/orders",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "definite",
+          "reachability": null,
+          "headers": [
+            "x-store-id"
+          ],
+          "payload": [
+            "item"
+          ],
+          "guards": [],
+          "alternatives": [
+            "https://orders.example.test/v2/orders"
+          ],
+          "evidence": {
+            "repo_source_id": "43-guard-reassigned-value",
+            "file_path": "Case.php",
+            "line_start": 9,
+            "line_end": 9,
+            "symbol_name": "OperationEvidence\\Case43\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => $items]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "expected_statuses": {
+        "endpoint": "already_implemented",
+        "header": "already_implemented",
+        "payload": "partially_implemented"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": false,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target."
+        ]
+      }
+    },
+    {
+      "case": "44-callable-budget",
+      "group": "coverage",
+      "calls": [
+        {
+          "id": "CAP-HTTP-0-laravel_http-POST",
+          "target": "<dynamic>",
+          "method": "POST",
+          "library": "laravel_http",
+          "receiver": "facade",
+          "origin": "unknown",
+          "reachability": null,
+          "headers": [],
+          "payload": [
+            "item"
+          ],
+          "guards": [],
+          "alternatives": [],
+          "evidence": {
+            "repo_source_id": "44-callable-budget",
+            "file_path": "Case.php",
+            "line_start": 707,
+            "line_end": 707,
+            "symbol_name": "OperationEvidence\\Case44\\Entry::run",
+            "extraction_method": "php_ast",
+            "confidence": "documented",
+            "excerpt": "return Http::withHeader('X-Store-ID', 'store')->post('https://orders.example.test/v2/orders', ['item' => ['sku' => 'sku-1', 'quantity' => 2]]); // @s1"
+          }
+        }
+      ],
+      "helper_edges": [],
+      "inbound": [],
+      "statuses": {
+        "endpoint": "undetermined",
+        "header": "undetermined",
+        "payload": "undetermined"
+      },
+      "expected_statuses": {
+        "endpoint": "undetermined",
+        "header": "undetermined",
+        "payload": "undetermined"
+      },
+      "false_covered": [],
+      "nonqualifying_associations": [],
+      "header_links_without_that_header": [],
+      "coverage": {
+        "total_files_in_archive": 1,
+        "analyzed_php_files": 1,
+        "excluded_files_count": 0,
+        "truncated": true,
+        "syntax_error_files": [],
+        "version_mismatch_files": [],
+        "unresolved_dynamic_constructs": [
+          {
+            "file_path": "Case.php",
+            "line": 707,
+            "kind": "dynamic_http_target",
+            "reason": "Outbound data-flow uncertainty: flow_budget_exhausted"
+          }
+        ],
+        "limitations": [
+          "No PHP version constraint declared in composer.json; parsed with newest supported PHP target.",
+          "Outbound data-flow budget exhausted in one or more callables."
+        ]
+      }
+    }
+  ]
+}

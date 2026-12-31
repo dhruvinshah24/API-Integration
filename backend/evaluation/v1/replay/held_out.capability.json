@@ -1,0 +1,99 @@
+{
+  "repo_source_id": "held_out:repository",
+  "snapshot_hash": "f3116a6c5d87cc593996633efaa99ef8dc2ecdf0d7fb48af2bbb066f7bb904ee",
+  "framework_detection": {
+    "primary_framework": "generic_php"
+  },
+  "coverage": {
+    "total_files_in_archive": 1,
+    "analyzed_php_files": 1,
+    "excluded_files_count": 0,
+    "limitations": [
+      "Curated offline CapabilityMap; PHP parser and adapter execution were not measured."
+    ]
+  },
+  "external_http_clients": [
+    {
+      "client_library": "unknown",
+      "http_method": "POST",
+      "target_url_or_expr": "https://audit.example/v1/parcels",
+      "evidence": [
+        {
+          "file_path": "ParcelClient.php",
+          "line_start": 20,
+          "line_end": 20,
+          "symbol_name": "ParcelClient::dispatch",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "held_out:repository"
+        }
+      ],
+      "caller_symbol": "ParcelClient::dispatch",
+      "auth_header_hints": [
+        "X-Depot"
+      ],
+      "bearer_token": false,
+      "payload_fields": [],
+      "payload_evidence": [],
+      "json_response_evidence": [],
+      "is_dynamic_target": false,
+      "target_config_key": null,
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    },
+    {
+      "client_library": "unknown",
+      "http_method": "POST",
+      "target_url_or_expr": "https://dispatch.partner.example/v1/parcels",
+      "evidence": [
+        {
+          "file_path": "ParcelClient.php",
+          "line_start": 21,
+          "line_end": 21,
+          "symbol_name": "ParcelClient::dispatch",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "held_out:repository"
+        }
+      ],
+      "caller_symbol": "ParcelClient::dispatch",
+      "auth_header_hints": [],
+      "bearer_token": false,
+      "payload_fields": [],
+      "payload_evidence": [],
+      "json_response_evidence": [],
+      "is_dynamic_target": false,
+      "target_config_key": null,
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    },
+    {
+      "client_library": "unknown",
+      "http_method": "GET",
+      "target_url_or_expr": "https://dispatch.partner.example/v1/parcels/{id}",
+      "evidence": [
+        {
+          "file_path": "ParcelClient.php",
+          "line_start": 26,
+          "line_end": 28,
+          "symbol_name": "ParcelClient::lookup",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "held_out:repository"
+        }
+      ],
+      "caller_symbol": "ParcelClient::lookup",
+      "auth_header_hints": [
+        "X-Depot"
+      ],
+      "bearer_token": false,
+      "payload_fields": [],
+      "payload_evidence": [],
+      "json_response_evidence": [],
+      "is_dynamic_target": true,
+      "target_config_key": null,
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ]
+}

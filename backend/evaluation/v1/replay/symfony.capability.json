@@ -1,0 +1,108 @@
+{
+  "repo_source_id": "symfony:repository",
+  "snapshot_hash": "39e6eaa6a84929974bca5d9f73c0cbce40079278723d2e2d316596c1593a15b8",
+  "framework_detection": {
+    "primary_framework": "symfony"
+  },
+  "coverage": {
+    "total_files_in_archive": 12,
+    "analyzed_php_files": 7,
+    "excluded_files_count": 0,
+    "limitations": [
+      "Curated offline CapabilityMap; PHP parser and adapter execution were not measured."
+    ],
+    "unresolved_dynamic_constructs": [
+      {
+        "file_path": "src/Service/BankSettlementService.php",
+        "line": 29,
+        "kind": "http_target",
+        "reason": "DYNAMIC_BANK_URL is unresolved."
+      }
+    ]
+  },
+  "external_http_clients": [
+    {
+      "client_library": "symfony_http_client",
+      "http_method": "POST",
+      "target_url_or_expr": "https://api.bank.example/v2/settle",
+      "evidence": [
+        {
+          "file_path": "src/Service/BankSettlementService.php",
+          "line_start": 24,
+          "line_end": 27,
+          "symbol_name": "App\\Service\\BankSettlementService::settle",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "symfony:repository"
+        }
+      ],
+      "caller_symbol": "App\\Service\\BankSettlementService::settle",
+      "auth_header_hints": [
+        "Authorization"
+      ],
+      "bearer_token": true,
+      "payload_fields": [
+        "amount"
+      ],
+      "payload_evidence": [],
+      "json_response_evidence": [],
+      "is_dynamic_target": false,
+      "target_config_key": null,
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    },
+    {
+      "client_library": "symfony_http_client",
+      "http_method": "GET",
+      "target_url_or_expr": null,
+      "evidence": [
+        {
+          "file_path": "src/Service/BankSettlementService.php",
+          "line_start": 28,
+          "line_end": 29,
+          "symbol_name": "App\\Service\\BankSettlementService::settle",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "symfony:repository"
+        }
+      ],
+      "caller_symbol": "App\\Service\\BankSettlementService::settle",
+      "auth_header_hints": [],
+      "bearer_token": false,
+      "payload_fields": [],
+      "payload_evidence": [],
+      "json_response_evidence": [],
+      "is_dynamic_target": true,
+      "target_config_key": null,
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ],
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/invoices",
+      "handler_symbol": "App\\Controller\\InvoiceController::create",
+      "evidence": [
+        {
+          "file_path": "src/Controller/InvoiceController.php",
+          "line_start": 26,
+          "line_end": 37,
+          "symbol_name": "App\\Controller\\InvoiceController::create",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "symfony:repository"
+        }
+      ],
+      "response_statuses": [
+        "201",
+        "422"
+      ],
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ],
+  "analysis_warnings": [
+    "Source inspection: config/routes/malformed.yaml has an unclosed YAML sequence."
+  ]
+}

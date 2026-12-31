@@ -1,0 +1,112 @@
+openapi: 3.0.3
+info:
+  title: Northstar Inventory API
+  version: 1.0.0
+  description: Local demo contract used to test Laravel repository analysis and integration planning.
+servers:
+  - url: https://api.northstar-inventory.test/v1
+    description: Example third-party API base URL. For the local demo, the app points to the mock API at http://127.0.0.1:8010/v1.
+security:
+  - bearerAuth: []
+paths:
+  /items:
+    post:
+      operationId: createInventoryItem
+      summary: Create an inventory item
+      parameters:
+        - in: header
+          name: X-Warehouse-ID
+          required: true
+          schema:
+            type: string
+          description: Warehouse receiving the inventory item.
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema:
+            type: string
+          description: Unique key preventing duplicate item creation.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, name, quantity, unit_price]
+              properties:
+                sku:
+                  type: string
+                name:
+                  type: string
+                quantity:
+                  type: integer
+                  minimum: 0
+                unit_price:
+                  type: number
+                  format: double
+                  minimum: 0
+      responses:
+        '201':
+          description: Inventory item created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemResponse'
+        '401':
+          description: Missing or invalid bearer token.
+        '409':
+          description: Idempotency key conflict.
+        '422':
+          description: Validation failed.
+    get:
+      operationId: listInventoryItems
+      summary: List inventory items
+      responses:
+        '200':
+          description: Inventory items returned.
+  /items/{item_id}:
+    get:
+      operationId: getInventoryItem
+      summary: Get an inventory item
+      parameters:
+        - in: path
+          name: item_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Inventory item returned.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemResponse'
+        '404':
+          description: Item not found.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    ItemResponse:
+      type: object
+      properties:
+        message:
+          type: string
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+            sku:
+              type: string
+            name:
+              type: string
+            quantity:
+              type: integer
+            unit_price:
+              type: number
+              format: double
+            warehouse_id:
+              type: string

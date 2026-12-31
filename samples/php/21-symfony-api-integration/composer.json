@@ -1,0 +1,8 @@
+{
+  "name": "fixture/symfony-api-integration",
+  "require": {
+    "php": "^8.2",
+    "symfony/framework-bundle": "^7.1",
+    "doctrine/orm": "^3.0"
+  }
+}

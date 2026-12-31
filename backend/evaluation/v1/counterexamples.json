@@ -1,0 +1,121 @@
+[
+  {
+    "id": "inbound-route",
+    "case": "generic_php",
+    "stage": "gap",
+    "assertion": "GET /health must not inherit the local health route or its 200 response.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "method-and-path",
+    "case": "payments",
+    "stage": "gap",
+    "assertion": "POST /payments cannot cover either GET.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "wrong-client-origin",
+    "case": "held_out",
+    "stage": "gap",
+    "assertion": "Audit POST is a different origin and transport.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "dynamic-base-url",
+    "case": "northstar_blocked",
+    "stage": "gap",
+    "assertion": "The mock default is environment-overridable and cannot prove effective origin.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "header-wrong-operation",
+    "case": "held_out",
+    "stage": "gap",
+    "assertion": "Partner GET provides no header evidence for partner POST.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "header-shared-contract",
+    "case": "held_out",
+    "stage": "gap",
+    "assertion": "Both operations require X-Depot independently. One matching request cannot cover both.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "status-only",
+    "case": "payments",
+    "stage": "gap",
+    "assertion": "201 without a schema must not produce a JSON schema requirement. Decode alone does not prove handling 201.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "injected-wrapper",
+    "case": "symfony",
+    "stage": "capability",
+    "assertion": "DI alias and call chain lead to existing settlement client.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "uncalled-helper",
+    "case": "held_out",
+    "stage": "gap",
+    "assertion": "Unused helper cannot demonstrate header transmission.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "missing-scopes",
+    "case": "northstar_blocked",
+    "stage": "plan",
+    "assertion": "Recompute 9/13 only from the original approved plan and file scopes.",
+    "availability": "historical_unverified"
+  },
+  {
+    "id": "irrelevant-existing-file",
+    "case": "payments",
+    "stage": "plan",
+    "assertion": "Future mutation cites routes/api.php for outbound response handling. Reject semantically irrelevant scope.",
+    "availability": "future_mutation"
+  },
+  {
+    "id": "omitted-gap",
+    "case": "northstar_completed",
+    "stage": "plan",
+    "assertion": "Future mutation removes all dispositions for unit_price. Coverage must fall.",
+    "availability": "future_mutation"
+  },
+  {
+    "id": "wrong-dependency-order",
+    "case": "payments",
+    "stage": "plan",
+    "assertion": "Future mutation schedules GET response handling before its required GET client step.",
+    "availability": "future_mutation"
+  },
+  {
+    "id": "truncation",
+    "case": "payments",
+    "stage": "plan",
+    "assertion": "Force context trimming and account for all omitted actionable gaps.",
+    "availability": "future_mutation"
+  },
+  {
+    "id": "parser-coverage",
+    "case": "symfony",
+    "stage": "capability",
+    "assertion": "Preserve malformed route YAML warning and separate it from unresolved dynamic GET origin.",
+    "availability": "frozen_input"
+  },
+  {
+    "id": "lint-only",
+    "case": "northstar_completed",
+    "stage": "execution",
+    "assertion": "Future validation observation passes lint but leaves unit_price behavior unchanged. No resolution credit.",
+    "availability": "future_mutation"
+  },
+  {
+    "id": "tests-unavailable",
+    "case": "generic_php",
+    "stage": "execution",
+    "assertion": "No PHPUnit test in fixture. Record unavailable behavior checks separately.",
+    "availability": "frozen_input"
+  }
+]

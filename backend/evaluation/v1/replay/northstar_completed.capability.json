@@ -1,0 +1,47 @@
+{
+  "repo_source_id": "northstar_completed:repository",
+  "snapshot_hash": "66ca99a97f16a15db626c4a779668539eb6052c97dfbc6905c9ee9c6e97868db",
+  "framework_detection": {
+    "primary_framework": "laravel"
+  },
+  "coverage": {
+    "total_files_in_archive": 4,
+    "analyzed_php_files": 3,
+    "excluded_files_count": 0,
+    "limitations": [
+      "Curated offline CapabilityMap; PHP parser and adapter execution were not measured."
+    ]
+  },
+  "external_http_clients": [
+    {
+      "client_library": "laravel_http",
+      "http_method": "POST",
+      "target_url_or_expr": "https://inventory.northstar.test/items",
+      "evidence": [
+        {
+          "file_path": "app/Services/InventoryClient.php",
+          "line_start": 12,
+          "line_end": 14,
+          "symbol_name": "App\\Services\\InventoryClient::createItem",
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "northstar_completed:repository"
+        }
+      ],
+      "caller_symbol": "App\\Services\\InventoryClient::createItem",
+      "auth_header_hints": [
+        "Authorization"
+      ],
+      "bearer_token": true,
+      "payload_fields": [
+        "sku"
+      ],
+      "payload_evidence": [],
+      "json_response_evidence": [],
+      "is_dynamic_target": false,
+      "target_config_key": null,
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ]
+}

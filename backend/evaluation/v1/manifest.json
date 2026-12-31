@@ -1,0 +1,301 @@
+{
+  "dataset_version": "v1",
+  "review_status": "proposed_for_review",
+  "source_commit": "7dd995cccaa064b55ed5f4c70f854e5efd83ea1d",
+  "version_reference": {
+    "document_parser": "docs-1.4",
+    "repository_parser": "php-repo-1.1",
+    "matcher_engine": "gap-engine-1.0",
+    "matcher_rules": "gap-rules-1.2",
+    "note": "Source defaults for future replay. Historical provider and prompt metadata appears in the corresponding observation, where recovered."
+  },
+  "cases": [
+    {
+      "case": "payments",
+      "split": "development",
+      "documentation": {
+        "path": "backend/tests/fixtures/payments/payments-api.yaml",
+        "sha256": "acaff41fe82ca6a5013d4334d9786b1934ae0b3664759752fa7d1074d6a3b530",
+        "bytes": 1215,
+        "lf_sha256": "acaff41fe82ca6a5013d4334d9786b1934ae0b3664759752fa7d1074d6a3b530"
+      },
+      "repository": {
+        "root": "backend/tests/fixtures/payments/sample-php-app.zip",
+        "files": [
+          {
+            "path": "backend/tests/fixtures/payments/sample-php-app.zip",
+            "sha256": "e8ba9cfedcd8a05bd1383751fb324557b44c57f26aababb852650957782bd423",
+            "bytes": 1373
+          }
+        ]
+      },
+      "gold": {
+        "path": "backend/evaluation/v1/gold/payments.json",
+        "sha256": "14182a3a0077ed24995990330f88822dc5e1ef2f025dcc46be86b02cf3a94c55",
+        "bytes": 11427,
+        "lf_sha256": "14182a3a0077ed24995990330f88822dc5e1ef2f025dcc46be86b02cf3a94c55"
+      },
+      "observations": [],
+      "pending_adjudication": 3,
+      "requirement_count": 14
+    },
+    {
+      "case": "northstar_blocked",
+      "split": "development",
+      "documentation": {
+        "path": "backend/evaluation/v1/inputs/northstar_blocked.openapi.yaml",
+        "sha256": "9d827eb9e278309b398481f599240c629f2457d093ce63ee57839c02722d8411",
+        "bytes": 3043,
+        "lf_sha256": "9d827eb9e278309b398481f599240c629f2457d093ce63ee57839c02722d8411"
+      },
+      "repository": {
+        "root": "backend/evaluation/v1/inputs/northstar_blocked.baseline.zip",
+        "files": [
+          {
+            "path": "backend/evaluation/v1/inputs/northstar_blocked.baseline.zip",
+            "sha256": "5be522f340cb023a67cf90969a550474ede82a8bf3d7b30d5796384d57c03a85",
+            "bytes": 16468
+          }
+        ]
+      },
+      "gold": {
+        "path": "backend/evaluation/v1/gold/northstar_blocked.json",
+        "sha256": "939e7a640e63572a245353af388bfeba6270066fb0fb30c0028e950d50abdfbb",
+        "bytes": 13412,
+        "lf_sha256": "939e7a640e63572a245353af388bfeba6270066fb0fb30c0028e950d50abdfbb"
+      },
+      "observations": [
+        {
+          "path": "backend/evaluation/v1/inputs/northstar_blocked.execution-observation.json",
+          "sha256": "3881fcae63994d0be0e9b60e1ddad032cf6caa451017fdf98bfc181d09db2086",
+          "bytes": 4331,
+          "lf_sha256": "3881fcae63994d0be0e9b60e1ddad032cf6caa451017fdf98bfc181d09db2086"
+        }
+      ],
+      "pending_adjudication": 4,
+      "requirement_count": 15
+    },
+    {
+      "case": "northstar_completed",
+      "split": "development",
+      "documentation": {
+        "path": "backend/evaluation/v1/inputs/northstar_completed.openapi.yaml",
+        "sha256": "8727d2ceeb6f38190f7e42b0ec9bdc92c4259cd5bdfdb2613d0331e4b54fd37f",
+        "bytes": 719,
+        "lf_sha256": "4402a61cac35df65424aee40fd3546fc055b523c26789b685037033f37ec6b6c"
+      },
+      "repository": {
+        "root": "backend/evaluation/v1/inputs/northstar_completed.baseline.zip",
+        "files": [
+          {
+            "path": "backend/evaluation/v1/inputs/northstar_completed.baseline.zip",
+            "sha256": "66ca99a97f16a15db626c4a779668539eb6052c97dfbc6905c9ee9c6e97868db",
+            "bytes": 1446
+          }
+        ]
+      },
+      "gold": {
+        "path": "backend/evaluation/v1/gold/northstar_completed.json",
+        "sha256": "2317118c6e9bf83bee7f57f3790d1d68117fffece03bf6ff1c523b9c5ca05bda",
+        "bytes": 4856,
+        "lf_sha256": "2317118c6e9bf83bee7f57f3790d1d68117fffece03bf6ff1c523b9c5ca05bda"
+      },
+      "observations": [
+        {
+          "path": "backend/evaluation/v1/inputs/northstar_completed.change-matrix.json",
+          "sha256": "ada0f5dfe465ab4c2686b7f81a95158a4221742b9b30a7728a9952b1841ea672",
+          "bytes": 705,
+          "lf_sha256": "ada0f5dfe465ab4c2686b7f81a95158a4221742b9b30a7728a9952b1841ea672"
+        },
+        {
+          "path": "backend/evaluation/v1/inputs/northstar_completed.final.diff",
+          "sha256": "86c3a80f36176a83d29a7cd8ce6de0b36ae6fc61755160442947964c37141b72",
+          "bytes": 1124,
+          "lf_sha256": "86c3a80f36176a83d29a7cd8ce6de0b36ae6fc61755160442947964c37141b72"
+        },
+        {
+          "path": "backend/evaluation/v1/inputs/northstar_completed.plan-observation.json",
+          "sha256": "d11c0d67dd403ef7f45dbe0accc572887b71069ec41094c7f41315a1d3d2f761",
+          "bytes": 917,
+          "lf_sha256": "d11c0d67dd403ef7f45dbe0accc572887b71069ec41094c7f41315a1d3d2f761"
+        },
+        {
+          "path": "backend/evaluation/v1/inputs/northstar_completed.validation-summary.json",
+          "sha256": "fdef45565a30ed1d4d30210b5ca6fe4b1a5d4cf85951cbfcf3d9bc7776f14563",
+          "bytes": 2312,
+          "lf_sha256": "fdef45565a30ed1d4d30210b5ca6fe4b1a5d4cf85951cbfcf3d9bc7776f14563"
+        }
+      ],
+      "pending_adjudication": 0,
+      "requirement_count": 6
+    },
+    {
+      "case": "generic_php",
+      "split": "development",
+      "documentation": {
+        "path": "backend/evaluation/v1/inputs/generic_php.openapi.yaml",
+        "sha256": "eb56a239acf71a8384bcb77ace84d4af659c3d38ee24ff2f77c93b0d49013a9b",
+        "bytes": 260,
+        "lf_sha256": "eb56a239acf71a8384bcb77ace84d4af659c3d38ee24ff2f77c93b0d49013a9b"
+      },
+      "repository": {
+        "root": "samples/php/01-plain-php",
+        "files": [
+          {
+            "path": "samples/php/01-plain-php/composer.json",
+            "sha256": "6261446777c9a720160402d2782a718935bf56399a73c9ef64a854531b806313",
+            "bytes": 161,
+            "lf_sha256": "6261446777c9a720160402d2782a718935bf56399a73c9ef64a854531b806313"
+          },
+          {
+            "path": "samples/php/01-plain-php/public/index.php",
+            "sha256": "cbbbb84d671c976ce5a5b3f79d969b9bbf85a36ec09a85d62c1c0a971f22979e",
+            "bytes": 471,
+            "lf_sha256": "cbbbb84d671c976ce5a5b3f79d969b9bbf85a36ec09a85d62c1c0a971f22979e"
+          }
+        ]
+      },
+      "gold": {
+        "path": "backend/evaluation/v1/gold/generic_php.json",
+        "sha256": "17636d0b8fac97503135ebfa053dec1fc8eedd597aab7d2ac0e01f094934ec18",
+        "bytes": 3343,
+        "lf_sha256": "17636d0b8fac97503135ebfa053dec1fc8eedd597aab7d2ac0e01f094934ec18"
+      },
+      "observations": [],
+      "pending_adjudication": 0,
+      "requirement_count": 4
+    },
+    {
+      "case": "symfony",
+      "split": "development",
+      "documentation": {
+        "path": "backend/evaluation/v1/inputs/symfony.openapi.yaml",
+        "sha256": "e9457c73fa7a282c3e35b115f7cb6500ddec4b75f031d23fca2048a37c066aa3",
+        "bytes": 791,
+        "lf_sha256": "e9457c73fa7a282c3e35b115f7cb6500ddec4b75f031d23fca2048a37c066aa3"
+      },
+      "repository": {
+        "root": "samples/php/21-symfony-api-integration",
+        "files": [
+          {
+            "path": "samples/php/21-symfony-api-integration/composer.json",
+            "sha256": "20bb39ac739dc0bbf0731b134a03bfb45b28807d4e2733e8d05f01b147c22faf",
+            "bytes": 154,
+            "lf_sha256": "20bb39ac739dc0bbf0731b134a03bfb45b28807d4e2733e8d05f01b147c22faf"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/config/packages/security.yaml",
+            "sha256": "7798198e4f009115fab28cc05eaad5757848caeacb844ce09a5e468d47aa5f5c",
+            "bytes": 224,
+            "lf_sha256": "7798198e4f009115fab28cc05eaad5757848caeacb844ce09a5e468d47aa5f5c"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/config/routes/malformed.yaml",
+            "sha256": "bbaa3b6c3e5afa5570c9fe3281e0a999c0eca64f429909cf2c7d16810f86bc1d",
+            "bytes": 30,
+            "lf_sha256": "bbaa3b6c3e5afa5570c9fe3281e0a999c0eca64f429909cf2c7d16810f86bc1d"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/config/routes.yaml",
+            "sha256": "f6e1ec4fcc1284cb23a726cb113b57c917737ced1df331b304c31326bc264b9f",
+            "bytes": 229,
+            "lf_sha256": "f6e1ec4fcc1284cb23a726cb113b57c917737ced1df331b304c31326bc264b9f"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/config/services.yaml",
+            "sha256": "720cdc20edd58beb7f1c176c782db8d4536b33956f3bb20c9800fa412624a301",
+            "bytes": 83,
+            "lf_sha256": "720cdc20edd58beb7f1c176c782db8d4536b33956f3bb20c9800fa412624a301"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/src/Controller/InvoiceController.php",
+            "sha256": "5535b6f2529494b9bd51d98ccb9acef65c6db5b400435a30c5cd3dc1a02ab313",
+            "bytes": 1666,
+            "lf_sha256": "5535b6f2529494b9bd51d98ccb9acef65c6db5b400435a30c5cd3dc1a02ab313"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/src/Controller/WebhookInvokeController.php",
+            "sha256": "9caff31bb9d12fd30fd56072b3f56358d23d524e8e4565ebcfbbe910ee9cfe76",
+            "bytes": 497,
+            "lf_sha256": "9caff31bb9d12fd30fd56072b3f56358d23d524e8e4565ebcfbbe910ee9cfe76"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/src/Dto/CreateInvoiceDto.php",
+            "sha256": "73a7e0c1fadfbedd0d7057cdd03d8c130c5ea7404b508e8a063437dbf184dc4c",
+            "bytes": 281,
+            "lf_sha256": "73a7e0c1fadfbedd0d7057cdd03d8c130c5ea7404b508e8a063437dbf184dc4c"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/src/Entity/Invoice.php",
+            "sha256": "71fbf17cd0a327cd08b4b5f81ffd85d578b72067cca6c96eb7c9358c2796ecd0",
+            "bytes": 561,
+            "lf_sha256": "71fbf17cd0a327cd08b4b5f81ffd85d578b72067cca6c96eb7c9358c2796ecd0"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/src/Repository/InvoiceRepository.php",
+            "sha256": "417b7ac1a0151c2cc888b78f02c3d3b94e269db47adb72bcbdf38d7d4501634c",
+            "bytes": 547,
+            "lf_sha256": "417b7ac1a0151c2cc888b78f02c3d3b94e269db47adb72bcbdf38d7d4501634c"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/src/Security/ApiKeyAuthenticator.php",
+            "sha256": "bb6bafac26736b7b4cfbd1caebae2ea5b0ffc78609492e307d6a8df1961f4ed6",
+            "bytes": 550,
+            "lf_sha256": "bb6bafac26736b7b4cfbd1caebae2ea5b0ffc78609492e307d6a8df1961f4ed6"
+          },
+          {
+            "path": "samples/php/21-symfony-api-integration/src/Service/BankSettlementService.php",
+            "sha256": "b2296f57551a7cf166cd71f6847ca1f1a79d957aafcf4d75d58e271148008158",
+            "bytes": 859,
+            "lf_sha256": "b2296f57551a7cf166cd71f6847ca1f1a79d957aafcf4d75d58e271148008158"
+          }
+        ]
+      },
+      "gold": {
+        "path": "backend/evaluation/v1/gold/symfony.json",
+        "sha256": "665c377855d95c45a6f82feb9f42cfbe6660c0eb5508d5ea78befe8401a802ea",
+        "bytes": 8014,
+        "lf_sha256": "665c377855d95c45a6f82feb9f42cfbe6660c0eb5508d5ea78befe8401a802ea"
+      },
+      "observations": [],
+      "pending_adjudication": 0,
+      "requirement_count": 9
+    },
+    {
+      "case": "held_out",
+      "split": "held_out",
+      "documentation": {
+        "path": "backend/evaluation/v1/inputs/held_out.openapi.yaml",
+        "sha256": "d4a26ce3338e6945d8b51c9b9dc3e74ab91c0f8815b1d2db622a723d5d040c1f",
+        "bytes": 626,
+        "lf_sha256": "d4a26ce3338e6945d8b51c9b9dc3e74ab91c0f8815b1d2db622a723d5d040c1f"
+      },
+      "repository": {
+        "root": "backend/evaluation/v1/inputs/held_out",
+        "files": [
+          {
+            "path": "backend/evaluation/v1/inputs/held_out/ParcelClient.php",
+            "sha256": "b5215709a2b796c9697921378f161c606a4578d049b9c79ed1af3b255be18b60",
+            "bytes": 893,
+            "lf_sha256": "b5215709a2b796c9697921378f161c606a4578d049b9c79ed1af3b255be18b60"
+          }
+        ]
+      },
+      "gold": {
+        "path": "backend/evaluation/v1/gold/held_out.json",
+        "sha256": "cf96b7bad6978a4c163fec7e43d9975a830cebb2769f3b4bea8ed442f7d5fbe7",
+        "bytes": 6529,
+        "lf_sha256": "cf96b7bad6978a4c163fec7e43d9975a830cebb2769f3b4bea8ed442f7d5fbe7"
+      },
+      "observations": [],
+      "pending_adjudication": 2,
+      "requirement_count": 9
+    }
+  ],
+  "counterexamples": {
+    "path": "backend/evaluation/v1/counterexamples.json",
+    "sha256": "422c7417b6a98250d05e859417813cbb5c9e91159f02610684872c6e9ffbafff",
+    "bytes": 3730,
+    "lf_sha256": "422c7417b6a98250d05e859417813cbb5c9e91159f02610684872c6e9ffbafff"
+  }
+}

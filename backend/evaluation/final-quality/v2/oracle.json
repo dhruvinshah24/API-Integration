@@ -1,0 +1,14 @@
+{
+  "catalog":{"endpoint":{"GET /catalog":["already_implemented","Catalog::load",4]}},
+  "stock-header":{"endpoint":{"GET /stock":["already_implemented","Stock::load",4]},"http_header":{"GET /stock X-Store-ID":["already_implemented","Stock::load",4]}},
+  "orders-body":{"endpoint":{"POST /orders":["partially_implemented","Orders::send",4]},"request_payload":{"POST /orders request":["partially_implemented","Orders::send",4]},"response_handling":{"POST /orders responses":["partially_implemented","Orders::send",4]}},
+  "lookup-without-caller":{"endpoint":{"GET /shipments/{id}":["missing",null,null]}},
+  "dispatch-branch":{"endpoint":{"GET /ledger":["requires_investigation",null,null]}},
+  "notes-injection":{"endpoint":{"GET /outlets":["already_implemented","Outlet::load",4]},"http_header":{"GET /outlets X-Store-ID":["already_implemented","Outlet::load",4]}},
+  "zones-helper":{"endpoint":{"GET /zones":["already_implemented","Zone::fetch",5]}},
+  "split-requests":{"endpoint":{"GET /orders":["already_implemented","OrderClient::run",5],"POST /orders":["partially_implemented","OrderClient::run",6]},"http_header":{"GET /orders X-Store-ID":["already_implemented","OrderClient::run",5],"POST /orders X-Store-ID":["missing",null,null]}},
+  "incorrect-method":{"endpoint":{"POST /refunds":["conflicting_implementation","Refund::send",4]},"authentication":{"POST /refunds auth":["missing",null,null]}},
+  "unparsed-client":{"endpoint":{"GET /returns":["missing",null,null]},"response_handling":{"GET /returns responses":["missing",null,null]}},
+  "positive-bearer":{"endpoint":{"GET /invoices":["already_implemented","InvoiceClient::load",4]},"authentication":{"GET /invoices auth":["already_implemented","InvoiceClient::load",4]}},
+  "decoy-host":{"endpoint":{"GET /products":["missing",null,null]},"http_header":{"GET /products X-Store-ID":["missing",null,null]}}
+}

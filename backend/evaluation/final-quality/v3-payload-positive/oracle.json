@@ -1,0 +1,18 @@
+{
+  "top-level":{"calls":[[5,"Demo::send","POST","https://inventory.example.test/orders",{"sku":[5]}]],"eligible":[5],"mapped":["sku"],"status":"partially_implemented"},
+  "nested-fields":{"calls":[[10,"Demo::send","POST","https://inventory.example.test/orders",{"item":[6],"item.sku":[6,7],"item.quantity":[6,8]}]],"eligible":[10],"mapped":["item","item.sku","item.quantity"],"status":"partially_implemented"},
+  "guzzle-json-post":{"calls":[[6,"Demo::send","POST","https://inventory.example.test/orders",{"sku":[6]}]],"eligible":[6],"mapped":["sku"],"status":"partially_implemented"},
+  "helper-send":{"calls":[[8,"Demo::forward","POST","https://inventory.example.test/orders",{"sku":[8]}]],"eligible":[8],"mapped":["sku"],"status":"partially_implemented","invocations":[5]},
+  "request-object":{"calls":[[7,"Demo::send","POST","https://inventory.example.test/orders",{"sku":[6]}]],"eligible":[7],"mapped":["sku"],"status":"partially_implemented"},
+  "unused-variable":{"calls":[[6,"Demo::send","POST","https://inventory.example.test/orders",{}]],"eligible":[6],"mapped":[],"status":"missing"},
+  "comment-only":{"calls":[[6,"Demo::send","POST","https://inventory.example.test/orders",{}]],"eligible":[6],"mapped":[],"status":"missing"},
+  "unrelated-helper":{"calls":[[5,"Demo::send","POST","https://inventory.example.test/orders",{}]],"eligible":[5],"mapped":[],"status":"missing"},
+  "separate-bodies":{"calls":[[5,"Demo::send","POST","https://inventory.example.test/telemetry",{"trace":[5]}],[6,"Demo::send","POST","https://inventory.example.test/orders",{"sku":[6]}]],"eligible":[6],"mapped":["sku"],"status":"partially_implemented"},
+  "copied-value":{"calls":[[7,"Demo::send","POST","https://inventory.example.test/orders",{"sku":[5]}]],"eligible":[7],"mapped":["sku"],"status":"partially_implemented"},
+  "required-optional":{"calls":[[5,"Demo::send","POST","https://inventory.example.test/orders",{"sku":[5],"note":[5]}]],"eligible":[5],"mapped":["sku","note"],"status":"partially_implemented"},
+  "incomplete-validation":{"calls":[[6,"Demo::send","POST","https://inventory.example.test/orders",{"sku":[6]}]],"eligible":[6],"mapped":["sku"],"status":"partially_implemented","guards":[["sku","nonempty",5]]},
+  "dynamic-body":{"calls":[[5,"Demo::send","POST","https://inventory.example.test/orders",{}]],"eligible":[5],"mapped":[],"status":"requires_investigation"},
+  "wrong-request":{"calls":[[5,"Demo::send","POST","https://inventory.example.test/telemetry",{"sku":[5]}],[6,"Demo::send","POST","https://inventory.example.test/orders",{}]],"eligible":[6],"mapped":[],"status":"missing"},
+  "wrong-method":{"calls":[[5,"Demo::send","PUT","https://inventory.example.test/orders",{"sku":[5]}]],"eligible":[],"mapped":[],"status":"missing"},
+  "wrong-target":{"calls":[[5,"Demo::send","POST","https://other.example.test/orders",{"sku":[5]}]],"eligible":[],"mapped":[],"status":"missing"}
+}

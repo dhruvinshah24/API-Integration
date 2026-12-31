@@ -1,0 +1,227 @@
+[
+  {
+    "id": "simple-read",
+    "split": "development",
+    "method": "GET",
+    "shape": null,
+    "transport": "laravel_http",
+    "observation": "grounded",
+    "control": "response"
+  },
+  {
+    "id": "multi-operation",
+    "split": "development",
+    "method": "POST",
+    "shape": null,
+    "transport": "guzzle",
+    "observation": "multiple",
+    "control": "isolation"
+  },
+  {
+    "id": "authentication",
+    "split": "development",
+    "method": "POST",
+    "shape": null,
+    "transport": "laravel_http",
+    "observation": "grounded",
+    "control": "auth"
+  },
+  {
+    "id": "required-header",
+    "split": "development",
+    "method": "POST",
+    "shape": "header",
+    "transport": "laravel_http",
+    "observation": "grounded",
+    "control": "parameters"
+  },
+  {
+    "id": "missing-field",
+    "split": "development",
+    "method": "POST",
+    "shape": "body",
+    "transport": "guzzle",
+    "observation": "grounded",
+    "control": "request"
+  },
+  {
+    "id": "nested-mapping",
+    "split": "development",
+    "method": "POST",
+    "shape": "body",
+    "transport": "laravel_http",
+    "observation": "grounded",
+    "control": "constraints"
+  },
+  {
+    "id": "conflicting-contract",
+    "split": "development",
+    "method": "POST",
+    "shape": "header",
+    "transport": "laravel_http",
+    "observation": "wrong-method",
+    "control": "negative"
+  },
+  {
+    "id": "incomplete-contract",
+    "split": "development",
+    "method": "GET",
+    "shape": null,
+    "transport": "unknown",
+    "observation": "absent",
+    "control": "identity"
+  },
+  {
+    "id": "wrong-target",
+    "split": "development",
+    "method": "GET",
+    "shape": null,
+    "transport": "guzzle",
+    "observation": "wrong-host",
+    "control": "negative"
+  },
+  {
+    "id": "reusable-service",
+    "split": "development",
+    "method": "POST",
+    "shape": "body",
+    "transport": "guzzle",
+    "observation": "grounded",
+    "control": "anchors"
+  },
+  {
+    "id": "laravel-client",
+    "split": "development",
+    "method": "GET",
+    "shape": "query",
+    "transport": "laravel_http",
+    "observation": "grounded",
+    "control": "parameters"
+  },
+  {
+    "id": "guzzle-client",
+    "split": "development",
+    "method": "GET",
+    "shape": null,
+    "transport": "guzzle",
+    "observation": "grounded",
+    "control": "response"
+  },
+  {
+    "id": "generic-php",
+    "split": "development",
+    "method": "POST",
+    "shape": null,
+    "transport": "curl",
+    "observation": "unverified",
+    "control": "negative"
+  },
+  {
+    "id": "ambiguous-entry",
+    "split": "holdout",
+    "method": "GET",
+    "shape": null,
+    "transport": "laravel_http",
+    "observation": "unverified",
+    "control": "negative"
+  },
+  {
+    "id": "two-calls-same-method",
+    "split": "holdout",
+    "method": "POST",
+    "shape": "header",
+    "transport": "laravel_http",
+    "observation": "multiple",
+    "control": "isolation"
+  },
+  {
+    "id": "legacy-map",
+    "split": "holdout",
+    "method": "POST",
+    "shape": null,
+    "transport": "laravel_http",
+    "observation": "legacy",
+    "control": "identity"
+  },
+  {
+    "id": "unsupported-input",
+    "split": "holdout",
+    "method": "POST",
+    "shape": null,
+    "transport": "unknown",
+    "observation": "absent",
+    "control": "identity"
+  },
+  {
+    "id": "configured-target",
+    "split": "holdout",
+    "method": "POST",
+    "shape": null,
+    "transport": "guzzle",
+    "observation": "unverified",
+    "control": "negative"
+  },
+  {
+    "id": "overridable-url",
+    "split": "holdout",
+    "method": "GET",
+    "shape": null,
+    "transport": "guzzle",
+    "observation": "unverified",
+    "control": "negative"
+  },
+  {
+    "id": "cross-request-header",
+    "split": "holdout",
+    "method": "POST",
+    "shape": "header",
+    "transport": "guzzle",
+    "observation": "multiple",
+    "control": "isolation"
+  },
+  {
+    "id": "unknown-transport",
+    "split": "holdout",
+    "method": "GET",
+    "shape": null,
+    "transport": "unknown",
+    "observation": "unverified",
+    "control": "negative"
+  },
+  {
+    "id": "human-decision-note",
+    "split": "holdout",
+    "method": "POST",
+    "shape": null,
+    "transport": "laravel_http",
+    "observation": "wrong-method",
+    "control": "negative"
+  },
+  {
+    "id": "unsupported-conclusion",
+    "split": "holdout",
+    "method": "GET",
+    "shape": null,
+    "transport": "guzzle",
+    "observation": "wrong-host",
+    "control": "negative"
+  },
+  {
+    "id": "document-instructions",
+    "split": "holdout",
+    "method": "POST",
+    "shape": "body",
+    "transport": "laravel_http",
+    "observation": "grounded",
+    "control": "doc-boundary"
+  },
+  {
+    "id": "source-comment-instructions",
+    "split": "holdout",
+    "method": "POST",
+    "shape": "body",
+    "transport": "guzzle",
+    "observation": "grounded",
+    "control": "code-boundary"
+  }
+]

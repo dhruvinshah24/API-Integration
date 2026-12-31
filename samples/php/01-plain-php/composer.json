@@ -1,0 +1,7 @@
+{
+  "name": "samples/plain-php-app",
+  "description": "Synthetic plain PHP application with entry script and env config",
+  "require": {
+    "php": "^8.2"
+  }
+}

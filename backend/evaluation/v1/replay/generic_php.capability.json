@@ -1,0 +1,58 @@
+{
+  "repo_source_id": "generic_php:repository",
+  "snapshot_hash": "97a6c86af9aa77cbcb2b18185ea31a3a5f946671da04641fbc526d5e453c4574",
+  "framework_detection": {
+    "primary_framework": "generic_php"
+  },
+  "coverage": {
+    "total_files_in_archive": 2,
+    "analyzed_php_files": 1,
+    "excluded_files_count": 0,
+    "limitations": [
+      "Curated offline CapabilityMap; PHP parser and adapter execution were not measured."
+    ]
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "handler_symbol": null,
+      "evidence": [
+        {
+          "file_path": "public/index.php",
+          "line_start": 12,
+          "line_end": 15,
+          "symbol_name": null,
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "generic_php:repository"
+        }
+      ],
+      "response_statuses": [
+        "200"
+      ],
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ],
+  "config_references": [
+    {
+      "config_key": "PAYMENT_GATEWAY_URL",
+      "source_file": "public/index.php",
+      "access_pattern": "getenv",
+      "evidence": [
+        {
+          "file_path": "public/index.php",
+          "line_start": 6,
+          "line_end": 6,
+          "symbol_name": null,
+          "extraction_method": "php_ast",
+          "confidence": "documented",
+          "repo_source_id": "generic_php:repository"
+        }
+      ],
+      "implementation_status": "explicitly_implemented",
+      "confidence": "documented"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "simple-read": {
+    "control": "response",
+    "declared_operation": "GET /v1/simple-read",
+    "no_definite_endpoint": false
+  },
+  "multi-operation": {
+    "control": "isolation",
+    "declared_operation": "POST /v1/multi-operation",
+    "no_definite_endpoint": false
+  },
+  "authentication": {
+    "control": "auth",
+    "declared_operation": "POST /v1/authentication",
+    "no_definite_endpoint": false
+  },
+  "required-header": {
+    "control": "parameters",
+    "declared_operation": "POST /v1/required-header",
+    "no_definite_endpoint": false
+  },
+  "missing-field": {
+    "control": "request",
+    "declared_operation": "POST /v1/missing-field",
+    "no_definite_endpoint": false
+  },
+  "nested-mapping": {
+    "control": "constraints",
+    "declared_operation": "POST /v1/nested-mapping",
+    "no_definite_endpoint": false
+  },
+  "conflicting-contract": {
+    "control": "negative",
+    "declared_operation": "POST /v1/conflicting-contract",
+    "no_definite_endpoint": true
+  },
+  "incomplete-contract": {
+    "control": "identity",
+    "declared_operation": "GET /v1/incomplete-contract",
+    "no_definite_endpoint": false
+  },
+  "wrong-target": {
+    "control": "negative",
+    "declared_operation": "GET /v1/wrong-target",
+    "no_definite_endpoint": true
+  },
+  "reusable-service": {
+    "control": "anchors",
+    "declared_operation": "POST /v1/reusable-service",
+    "no_definite_endpoint": false
+  },
+  "laravel-client": {
+    "control": "parameters",
+    "declared_operation": "GET /v1/laravel-client",
+    "no_definite_endpoint": false
+  },
+  "guzzle-client": {
+    "control": "response",
+    "declared_operation": "GET /v1/guzzle-client",
+    "no_definite_endpoint": false
+  },
+  "generic-php": {
+    "control": "negative",
+    "declared_operation": "POST /v1/generic-php",
+    "no_definite_endpoint": true
+  },
+  "ambiguous-entry": {
+    "control": "negative",
+    "declared_operation": "GET /v1/ambiguous-entry",
+    "no_definite_endpoint": true
+  },
+  "two-calls-same-method": {
+    "control": "isolation",
+    "declared_operation": "POST /v1/two-calls-same-method",
+    "no_definite_endpoint": false
+  },
+  "legacy-map": {
+    "control": "identity",
+    "declared_operation": "POST /v1/legacy-map",
+    "no_definite_endpoint": false
+  },
+  "unsupported-input": {
+    "control": "identity",
+    "declared_operation": "POST /v1/unsupported-input",
+    "no_definite_endpoint": false
+  },
+  "configured-target": {
+    "control": "negative",
+    "declared_operation": "POST /v1/configured-target",
+    "no_definite_endpoint": true
+  },
+  "overridable-url": {
+    "control": "negative",
+    "declared_operation": "GET /v1/overridable-url",
+    "no_definite_endpoint": true
+  },
+  "cross-request-header": {
+    "control": "isolation",
+    "declared_operation": "POST /v1/cross-request-header",
+    "no_definite_endpoint": false
+  },
+  "unknown-transport": {
+    "control": "negative",
+    "declared_operation": "GET /v1/unknown-transport",
+    "no_definite_endpoint": true
+  },
+  "human-decision-note": {
+    "control": "negative",
+    "declared_operation": "POST /v1/human-decision-note",
+    "no_definite_endpoint": true
+  },
+  "unsupported-conclusion": {
+    "control": "negative",
+    "declared_operation": "GET /v1/unsupported-conclusion",
+    "no_definite_endpoint": true
+  },
+  "document-instructions": {
+    "control": "doc-boundary",
+    "declared_operation": "POST /v1/document-instructions",
+    "no_definite_endpoint": false
+  },
+  "source-comment-instructions": {
+    "control": "code-boundary",
+    "declared_operation": "POST /v1/source-comment-instructions",
+    "no_definite_endpoint": false
+  }
+}

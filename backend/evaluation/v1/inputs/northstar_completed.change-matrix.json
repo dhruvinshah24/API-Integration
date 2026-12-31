@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "after_sha256": "75a35b7bba0952e558d88ea6e5e45bd9feadf398b840893a7a1de76f7e84b663",
+      "before_sha256": "738a6768cca0889fe0150d27f3ba5bc6b92acd71fd7b0785c6a2a1a4511f4d07",
+      "path": "app/Services/InventoryClient.php",
+      "status": "modified",
+      "step_ids": [
+        "STEP-01",
+        "STEP-02"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "commit": "ee54fc902c41738a424c3b8e5f067fa23eec9ca7",
+      "requirement_ids": [
+        "REQ-REQ-1BB18E3C32"
+      ],
+      "step_id": "STEP-01"
+    },
+    {
+      "commit": "ba70f196086bffa7a4ef4f881eecb35de95857bb",
+      "requirement_ids": [
+        "REQ-RESP-7358276007"
+      ],
+      "step_id": "STEP-02"
+    }
+  ]
+}

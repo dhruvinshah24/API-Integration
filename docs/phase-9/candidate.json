@@ -1,0 +1,576 @@
+{
+  "matrix_rows": {
+    "REQ-AUTH-479DCDE05F": [
+      "DepotOAuth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-CFG-BASEURL-D27D871E8A": [
+      "https://depot.test",
+      "already_implemented",
+      "RULE-CFG-URL-MATCH"
+    ],
+    "REQ-EP-418FFF5DC0": [
+      "POST /orders",
+      "already_implemented",
+      "RULE-EP-TRANSPORT"
+    ],
+    "REQ-PARAM-9FF37936DC": [
+      "POST /orders X-Warehouse",
+      "already_implemented",
+      "RULE-HDR-MATCH"
+    ],
+    "REQ-PARAM-022A8C801F": [
+      "POST /orders Idempotency-Key",
+      "missing",
+      "RULE-HDR-MISSING"
+    ],
+    "REQ-REQ-307330F721": [
+      "POST /orders request",
+      "partially_implemented",
+      "RULE-REQ-MAPPED-ONLY"
+    ],
+    "REQ-ERRBODY-49D5B9F094": [
+      "POST /orders 409 application/json",
+      "requires_investigation",
+      "RULE-ERRBODY-VERIFY"
+    ],
+    "REQ-ERRBODY-0A0BAB9065": [
+      "POST /orders 422 application/json",
+      "requires_investigation",
+      "RULE-ERRBODY-VERIFY"
+    ],
+    "REQ-RESP-2C4C4C1BCC": [
+      "POST /orders responses",
+      "requires_investigation",
+      "RULE-RESP-CALLER-UNVERIFIED"
+    ],
+    "REQ-EPAUTH-F7AE39AFFA": [
+      "POST /orders auth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-EP-3AFE61BCDD": [
+      "GET /orders/{id}",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-PARAM-A59FE42B75": [
+      "GET /orders/{id} id",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-RESP-49CBC6CDDA": [
+      "GET /orders/{id} responses",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-EPAUTH-4500C9153B": [
+      "GET /orders/{id} auth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-EP-882C8702CE": [
+      "POST /shipments",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-REQ-C687B665D6": [
+      "POST /shipments request",
+      "requires_investigation",
+      "RULE-REQ-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-RESP-C567CD3376": [
+      "POST /shipments responses",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-EPAUTH-0B6B0FB6CB": [
+      "POST /shipments auth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-EP-50147DBC52": [
+      "GET /stock",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-PARAM-5F04394754": [
+      "GET /stock X-Warehouse",
+      "requires_investigation",
+      "RULE-HDR-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-PARAM-355E0C3A74": [
+      "GET /stock cursor",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-ERRBODY-0BC8C3F3AE": [
+      "GET /stock 429 application/json",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-RESP-AA047C8B57": [
+      "GET /stock responses",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-EPAUTH-90C46FF199": [
+      "GET /stock auth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-EP-6B41028ABD": [
+      "GET /suppliers/{id}",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-PARAM-093C2DC127": [
+      "GET /suppliers/{id} id",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-RESP-D2527C0FAB": [
+      "GET /suppliers/{id} responses",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-EPAUTH-B8F6366176": [
+      "GET /suppliers/{id} auth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-EP-F59FEAE7DE": [
+      "POST /suppliers",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-REQ-B1EDE9B664": [
+      "POST /suppliers request",
+      "requires_investigation",
+      "RULE-REQ-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-RESP-7B1A8BE4FB": [
+      "POST /suppliers responses",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-EPAUTH-5804B027B8": [
+      "POST /suppliers auth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-EP-A9BCE26694": [
+      "POST /orders/{id}/cancel",
+      "missing",
+      "RULE-EP-MISSING"
+    ],
+    "REQ-PARAM-7C4CCCFC9B": [
+      "POST /orders/{id}/cancel id",
+      "missing",
+      "RULE-OPS-MISSING"
+    ],
+    "REQ-RESP-7E0A0920D0": [
+      "POST /orders/{id}/cancel responses",
+      "missing",
+      "RULE-RESP-MISSING"
+    ],
+    "REQ-EPAUTH-F9F22D3ADC": [
+      "POST /orders/{id}/cancel auth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-EP-07C3E67DB1": [
+      "POST /returns",
+      "requires_investigation",
+      "RULE-EP-NAME-ONLY-GUARD"
+    ],
+    "REQ-REQ-58EEACAA63": [
+      "POST /returns request",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-RESP-CEE85B1CCE": [
+      "POST /returns responses",
+      "requires_investigation",
+      "RULE-CONSUMER-VERIFY"
+    ],
+    "REQ-EPAUTH-80E2D1C972": [
+      "POST /returns auth",
+      "requires_investigation",
+      "RULE-OAUTH-LIFECYCLE-VERIFY"
+    ],
+    "REQ-CON-16F0C50FDF": [
+      "callback",
+      "requires_investigation",
+      "RULE-CALLBACK-VERIFY"
+    ]
+  },
+  "metrics": {
+    "accounting": [
+      41,
+      41
+    ],
+    "classification": [
+      30,
+      41
+    ],
+    "common_labels": [
+      30,
+      40
+    ],
+    "label_recall": [
+      40,
+      40
+    ],
+    "false_covered": [
+      0,
+      3
+    ],
+    "missing_recall": [
+      2,
+      2
+    ],
+    "source_anchors": [
+      13,
+      13
+    ],
+    "edges": [
+      7,
+      7
+    ],
+    "edge_recall": [
+      7,
+      7
+    ],
+    "scope": [
+      2,
+      2
+    ],
+    "scope_recall": [
+      2,
+      2
+    ],
+    "existing_test": [
+      1,
+      1
+    ],
+    "checks": [
+      9,
+      9
+    ],
+    "step_dependencies": [
+      0,
+      0
+    ],
+    "human_acceptance": [
+      0,
+      0
+    ]
+  },
+  "checks": {
+    "gap.docx IDs": true,
+    "gap.docx operations": true,
+    "plan.docx IDs": true,
+    "plan.docx operations": true,
+    "plan.docx steps": true,
+    "plan.md IDs": true,
+    "plan.md operations": true,
+    "plan.md steps": true,
+    "publication gate": true
+  },
+  "counts": {
+    "total_requirements": 41,
+    "already_implemented": 3,
+    "partially_implemented": 1,
+    "missing": 4,
+    "conflicting_implementation": 0,
+    "requires_investigation": 33,
+    "undetermined": 0
+  },
+  "review": {
+    "status": "passed",
+    "calls": 2,
+    "refinements": 0,
+    "reserved_tokens": 74117,
+    "suggestions": 36,
+    "blocking_findings": 0,
+    "critic_prompt_version": "v1.4.0"
+  },
+  "unmatched": [
+    "callback"
+  ],
+  "differences": {
+    "GET /orders/{id}": [
+      "covered",
+      "review"
+    ],
+    "POST /shipments": [
+      "covered",
+      "review"
+    ],
+    "POST /shipments request": [
+      "covered",
+      "review"
+    ],
+    "GET /stock": [
+      "covered",
+      "review"
+    ],
+    "GET /stock X-Warehouse": [
+      "covered",
+      "review"
+    ],
+    "GET /suppliers/{id}": [
+      "covered",
+      "review"
+    ],
+    "POST /suppliers": [
+      "covered",
+      "review"
+    ],
+    "POST /suppliers request": [
+      "partial",
+      "review"
+    ],
+    "POST /orders/{id}/cancel responses": [
+      "review",
+      "missing"
+    ],
+    "POST /orders/{id}/cancel id": [
+      "review",
+      "missing"
+    ]
+  },
+  "unverified_anchors": [],
+  "dispositions": [
+    {
+      "requirement_id": "REQ-AUTH-479DCDE05F",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-PARAM-022A8C801F",
+      "kind": "implementation",
+      "step_id": "STEP-01",
+      "reason": "The pinned repository has an evidence-backed PHP scope for this change."
+    },
+    {
+      "requirement_id": "REQ-REQ-307330F721",
+      "kind": "implementation",
+      "step_id": "STEP-02",
+      "reason": "The pinned repository has an evidence-backed PHP scope for this change."
+    },
+    {
+      "requirement_id": "REQ-ERRBODY-49D5B9F094",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /orders: fake 409 with and without code. Verify parsing and the failure path without advancing local state."
+    },
+    {
+      "requirement_id": "REQ-ERRBODY-0A0BAB9065",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /orders: fake 422 with and without code. Verify parsing and the failure path without advancing local state."
+    },
+    {
+      "requirement_id": "REQ-RESP-2C4C4C1BCC",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /orders: Verify distinct handling for HTTP 201 Created; HTTP 409 Duplicate reference; HTTP 422 Invalid order."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-F7AE39AFFA",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-EP-3AFE61BCDD",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-PARAM-A59FE42B75",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Establish the operation and caller before proposing dependent changes."
+    },
+    {
+      "requirement_id": "REQ-RESP-49CBC6CDDA",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "GET /orders/{id}: Verify distinct handling for HTTP 200 Located."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-4500C9153B",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-EP-882C8702CE",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-REQ-C687B665D6",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Verify the call path before assessing request mapping."
+    },
+    {
+      "requirement_id": "REQ-RESP-C567CD3376",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /shipments: Verify distinct handling for HTTP 202 Accepted."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-0B6B0FB6CB",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-EP-50147DBC52",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-PARAM-5F04394754",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "GET /stock: Confirm the entry point, consuming request and destination, then verify the source and outbound propagation of X-Warehouse."
+    },
+    {
+      "requirement_id": "REQ-PARAM-355E0C3A74",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Establish the operation and caller before proposing dependent changes."
+    },
+    {
+      "requirement_id": "REQ-ERRBODY-0BC8C3F3AE",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Establish the operation and caller before proposing dependent changes."
+    },
+    {
+      "requirement_id": "REQ-RESP-AA047C8B57",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "GET /stock: Verify distinct handling for HTTP 200 Inventory page; HTTP 429 Respect Retry-After."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-90C46FF199",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-EP-6B41028ABD",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-PARAM-093C2DC127",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Establish the operation and caller before proposing dependent changes."
+    },
+    {
+      "requirement_id": "REQ-RESP-D2527C0FAB",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "GET /suppliers/{id}: Verify distinct handling for HTTP 200 Supplier."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-B8F6366176",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-EP-F59FEAE7DE",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-REQ-B1EDE9B664",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Verify the call path before assessing request mapping."
+    },
+    {
+      "requirement_id": "REQ-RESP-7B1A8BE4FB",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /suppliers: Verify distinct handling for HTTP 201 Created."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-5804B027B8",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-EP-A9BCE26694",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace POST /orders/{id}/cancel to its outbound call. Verify the receiver, effective HTTP method, target, and source file, location and PHP method or helper."
+    },
+    {
+      "requirement_id": "REQ-PARAM-7C4CCCFC9B",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace POST /orders/{id}/cancel to its outbound call. Verify the receiver, effective HTTP method, target, and source file, location and PHP method or helper."
+    },
+    {
+      "requirement_id": "REQ-RESP-7E0A0920D0",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /orders/{id}/cancel: Verify distinct handling for HTTP 200 Cancelled."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-F9F22D3ADC",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-EP-07C3E67DB1",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect candidate classes and wire explicit POST /returns endpoint logic."
+    },
+    {
+      "requirement_id": "REQ-REQ-58EEACAA63",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Establish the operation and caller before proposing dependent changes."
+    },
+    {
+      "requirement_id": "REQ-RESP-CEE85B1CCE",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /returns: Verify distinct handling for HTTP 200 Received."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-80E2D1C972",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace the configured grant and scopes. Fake an expired token and verify refresh and replay safety without exposing credentials."
+    },
+    {
+      "requirement_id": "REQ-CON-16F0C50FDF",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Locate the inbound route and verify authentication and event identity. Replay duplicate deliveries and assert one committed side effect. Test rollback and redelivery after failure before proposing edits."
+    }
+  ]
+}

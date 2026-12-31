@@ -1,0 +1,582 @@
+{
+  "matrix_rows": {
+    "REQ-AUTH-479DCDE05F": [
+      "DepotOAuth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-CFG-BASEURL-D27D871E8A": [
+      "https://depot.test",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EP-418FFF5DC0": [
+      "POST /orders",
+      "requires_investigation",
+      "RULE-EP-NAME-ONLY-GUARD"
+    ],
+    "REQ-PARAM-9FF37936DC": [
+      "POST /orders X-Warehouse",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-PARAM-022A8C801F": [
+      "POST /orders Idempotency-Key",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-REQ-307330F721": [
+      "POST /orders request",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-ERRBODY-49D5B9F094": [
+      "POST /orders 409 application/json",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-ERRBODY-0A0BAB9065": [
+      "POST /orders 422 application/json",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-RESP-2C4C4C1BCC": [
+      "POST /orders responses",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EPAUTH-F7AE39AFFA": [
+      "POST /orders auth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EP-3AFE61BCDD": [
+      "GET /orders/{id}",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-PARAM-A59FE42B75": [
+      "GET /orders/{id} id",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-RESP-49CBC6CDDA": [
+      "GET /orders/{id} responses",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EPAUTH-4500C9153B": [
+      "GET /orders/{id} auth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EP-882C8702CE": [
+      "POST /shipments",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-REQ-C687B665D6": [
+      "POST /shipments request",
+      "requires_investigation",
+      "RULE-REQ-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-RESP-C567CD3376": [
+      "POST /shipments responses",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EPAUTH-0B6B0FB6CB": [
+      "POST /shipments auth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EP-50147DBC52": [
+      "GET /stock",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-PARAM-5F04394754": [
+      "GET /stock X-Warehouse",
+      "requires_investigation",
+      "RULE-HDR-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-PARAM-355E0C3A74": [
+      "GET /stock cursor",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-ERRBODY-0BC8C3F3AE": [
+      "GET /stock 429 application/json",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-RESP-AA047C8B57": [
+      "GET /stock responses",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EPAUTH-90C46FF199": [
+      "GET /stock auth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EP-6B41028ABD": [
+      "GET /suppliers/{id}",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-PARAM-093C2DC127": [
+      "GET /suppliers/{id} id",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-RESP-D2527C0FAB": [
+      "GET /suppliers/{id} responses",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EPAUTH-B8F6366176": [
+      "GET /suppliers/{id} auth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EP-F59FEAE7DE": [
+      "POST /suppliers",
+      "requires_investigation",
+      "RULE-EP-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-REQ-B1EDE9B664": [
+      "POST /suppliers request",
+      "requires_investigation",
+      "RULE-REQ-CALL-PATH-UNVERIFIED"
+    ],
+    "REQ-RESP-7B1A8BE4FB": [
+      "POST /suppliers responses",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EPAUTH-5804B027B8": [
+      "POST /suppliers auth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EP-A9BCE26694": [
+      "POST /orders/{id}/cancel",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-PARAM-7C4CCCFC9B": [
+      "POST /orders/{id}/cancel id",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-RESP-7E0A0920D0": [
+      "POST /orders/{id}/cancel responses",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EPAUTH-F9F22D3ADC": [
+      "POST /orders/{id}/cancel auth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EP-07C3E67DB1": [
+      "POST /returns",
+      "requires_investigation",
+      "RULE-EP-NAME-ONLY-GUARD"
+    ],
+    "REQ-REQ-58EEACAA63": [
+      "POST /returns request",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-RESP-CEE85B1CCE": [
+      "POST /returns responses",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ],
+    "REQ-EPAUTH-80E2D1C972": [
+      "POST /returns auth",
+      "requires_investigation",
+      "RULE-COVERAGE-INVESTIGATE"
+    ]
+  },
+  "metrics": {
+    "accounting": [
+      40,
+      40
+    ],
+    "classification": [
+      26,
+      40
+    ],
+    "common_labels": [
+      26,
+      40
+    ],
+    "label_recall": [
+      40,
+      40
+    ],
+    "false_covered": [
+      0,
+      0
+    ],
+    "missing_recall": [
+      0,
+      2
+    ],
+    "source_anchors": [
+      7,
+      7
+    ],
+    "edges": [
+      7,
+      7
+    ],
+    "edge_recall": [
+      7,
+      7
+    ],
+    "scope": [
+      0,
+      0
+    ],
+    "scope_recall": [
+      0,
+      2
+    ],
+    "existing_test": [
+      0,
+      1
+    ],
+    "checks": [
+      2,
+      2
+    ],
+    "step_dependencies": [
+      0,
+      0
+    ],
+    "human_acceptance": [
+      0,
+      0
+    ]
+  },
+  "checks": {
+    "gap.docx IDs": true,
+    "gap.docx operations": true
+  },
+  "counts": {
+    "total_requirements": 40,
+    "already_implemented": 0,
+    "partially_implemented": 0,
+    "missing": 0,
+    "conflicting_implementation": 0,
+    "requires_investigation": 40,
+    "undetermined": 0
+  },
+  "review": "blocked",
+  "unmatched": [],
+  "differences": {
+    "https://depot.test": [
+      "covered",
+      "review"
+    ],
+    "POST /orders": [
+      "covered",
+      "review"
+    ],
+    "POST /orders X-Warehouse": [
+      "covered",
+      "review"
+    ],
+    "POST /orders Idempotency-Key": [
+      "missing",
+      "review"
+    ],
+    "POST /orders request": [
+      "partial",
+      "review"
+    ],
+    "GET /orders/{id}": [
+      "covered",
+      "review"
+    ],
+    "POST /shipments": [
+      "covered",
+      "review"
+    ],
+    "POST /shipments request": [
+      "covered",
+      "review"
+    ],
+    "GET /stock": [
+      "covered",
+      "review"
+    ],
+    "GET /stock X-Warehouse": [
+      "covered",
+      "review"
+    ],
+    "GET /suppliers/{id}": [
+      "covered",
+      "review"
+    ],
+    "POST /suppliers": [
+      "covered",
+      "review"
+    ],
+    "POST /suppliers request": [
+      "partial",
+      "review"
+    ],
+    "POST /orders/{id}/cancel": [
+      "missing",
+      "review"
+    ]
+  },
+  "unverified_anchors": [],
+  "dispositions": [
+    {
+      "requirement_id": "REQ-AUTH-479DCDE05F",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing authentication scheme 'DepotOAuth'."
+    },
+    {
+      "requirement_id": "REQ-CFG-BASEURL-D27D871E8A",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing base URL 'https://depot.test'."
+    },
+    {
+      "requirement_id": "REQ-EP-418FFF5DC0",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect candidate classes and wire explicit POST /orders endpoint logic."
+    },
+    {
+      "requirement_id": "REQ-PARAM-9FF37936DC",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /orders: Confirm the entry point, consuming request and destination, then verify the source and outbound propagation of X-Warehouse."
+    },
+    {
+      "requirement_id": "REQ-PARAM-022A8C801F",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /orders: Confirm the entry point, consuming request and destination, then verify the source and outbound propagation of Idempotency-Key."
+    },
+    {
+      "requirement_id": "REQ-REQ-307330F721",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing request payload for POST /orders."
+    },
+    {
+      "requirement_id": "REQ-ERRBODY-49D5B9F094",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing error body handling for POST /orders (HTTP 409)."
+    },
+    {
+      "requirement_id": "REQ-ERRBODY-0A0BAB9065",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing error body handling for POST /orders (HTTP 422)."
+    },
+    {
+      "requirement_id": "REQ-RESP-2C4C4C1BCC",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /orders: Verify distinct handling for HTTP 201 Created; HTTP 409 Duplicate reference; HTTP 422 Invalid order."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-F7AE39AFFA",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing auth on POST /orders."
+    },
+    {
+      "requirement_id": "REQ-EP-3AFE61BCDD",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-PARAM-A59FE42B75",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing request_parameter requirement 'GET /orders/{id} id'."
+    },
+    {
+      "requirement_id": "REQ-RESP-49CBC6CDDA",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "GET /orders/{id}: Verify distinct handling for HTTP 200 Located."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-4500C9153B",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing auth on GET /orders/{*}."
+    },
+    {
+      "requirement_id": "REQ-EP-882C8702CE",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-REQ-C687B665D6",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Verify the call path before assessing request mapping."
+    },
+    {
+      "requirement_id": "REQ-RESP-C567CD3376",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /shipments: Verify distinct handling for HTTP 202 Accepted."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-0B6B0FB6CB",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing auth on POST /shipments."
+    },
+    {
+      "requirement_id": "REQ-EP-50147DBC52",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-PARAM-5F04394754",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "GET /stock: Confirm the entry point, consuming request and destination, then verify the source and outbound propagation of X-Warehouse."
+    },
+    {
+      "requirement_id": "REQ-PARAM-355E0C3A74",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing request_parameter requirement 'GET /stock cursor'."
+    },
+    {
+      "requirement_id": "REQ-ERRBODY-0BC8C3F3AE",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing error body handling for GET /stock (HTTP 429)."
+    },
+    {
+      "requirement_id": "REQ-RESP-AA047C8B57",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "GET /stock: Verify distinct handling for HTTP 200 Inventory page; HTTP 429 Respect Retry-After."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-90C46FF199",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing auth on GET /stock."
+    },
+    {
+      "requirement_id": "REQ-EP-6B41028ABD",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-PARAM-093C2DC127",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing request_parameter requirement 'GET /suppliers/{id} id'."
+    },
+    {
+      "requirement_id": "REQ-RESP-D2527C0FAB",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "GET /suppliers/{id}: Verify distinct handling for HTTP 200 Supplier."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-B8F6366176",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing auth on GET /suppliers/{*}."
+    },
+    {
+      "requirement_id": "REQ-EP-F59FEAE7DE",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Trace this call from an entry point and verify any branch conditions."
+    },
+    {
+      "requirement_id": "REQ-REQ-B1EDE9B664",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Verify the call path before assessing request mapping."
+    },
+    {
+      "requirement_id": "REQ-RESP-7B1A8BE4FB",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /suppliers: Verify distinct handling for HTTP 201 Created."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-5804B027B8",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing auth on POST /suppliers."
+    },
+    {
+      "requirement_id": "REQ-EP-A9BCE26694",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing endpoint POST /orders/{*}/cancel."
+    },
+    {
+      "requirement_id": "REQ-PARAM-7C4CCCFC9B",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing request_parameter requirement 'POST /orders/{id}/cancel id'."
+    },
+    {
+      "requirement_id": "REQ-RESP-7E0A0920D0",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /orders/{id}/cancel: Verify distinct handling for HTTP 200 Cancelled."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-F9F22D3ADC",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing auth on POST /orders/{*}/cancel."
+    },
+    {
+      "requirement_id": "REQ-EP-07C3E67DB1",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect candidate classes and wire explicit POST /returns endpoint logic."
+    },
+    {
+      "requirement_id": "REQ-REQ-58EEACAA63",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing request payload for POST /returns."
+    },
+    {
+      "requirement_id": "REQ-RESP-CEE85B1CCE",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "POST /returns: Verify distinct handling for HTTP 200 Received."
+    },
+    {
+      "requirement_id": "REQ-EPAUTH-80E2D1C972",
+      "kind": "investigation",
+      "step_id": null,
+      "reason": "Inspect flagged PHP files manually or resolve parser warnings before implementing auth on POST /returns."
+    }
+  ]
+}

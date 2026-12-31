@@ -1,0 +1,26 @@
+diff --git a/app/Services/InventoryClient.php b/app/Services/InventoryClient.php
+index a5377105d06d71b316dc631bbd56f68c227d24c7..4f2fb72dffe0497000171b2bb8bdf852b2104e58 100644
+--- a/app/Services/InventoryClient.php
++++ b/app/Services/InventoryClient.php
+@@ -9,10 +9,21 @@ final class InventoryClient
+ {
+     public function createItem(array $item): Response
+     {
++        $price = $item['unit_price'] ?? null;
++        if (!is_numeric($price) || !is_finite((float) $price) || (float) $price < 0) {
++            throw new \InvalidArgumentException('The unit price must be a nonnegative finite number.');
++        }
++
+         $response = Http::withHeaders(['Authorization' => 'Bearer '.(string) config('services.northstar.token')])->acceptJson()->post('https://inventory.northstar.test/items', [
+             'sku' => $item['sku'],
++            'unit_price' => (float) $price,
+         ]);
+ 
++        if ($response->status() !== 201) {
++            $response->throw();
++            throw new \UnexpectedValueException('Northstar returned an unexpected creation status.');
++        }
++
+         return $response;
+     }
+ }

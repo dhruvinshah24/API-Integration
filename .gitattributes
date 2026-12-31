@@ -1,0 +1,14 @@
+*.sh text eol=lf
+
+# Frozen evaluation text and the external Phase 6.1 replay fixtures.
+backend/evaluation/** text eol=lf
+backend/tests/fixtures/payments/payments-api.yaml text eol=lf
+samples/php/01-plain-php/** text eol=lf
+samples/php/21-symfony-api-integration/** text eol=lf
+
+# Preserve binary archives and historical bytes pinned in other line-ending forms.
+# Phase 8.1 also retains its existing nested -text exceptions.
+backend/evaluation/**/*.zip -text !eol
+backend/tests/fixtures/payments/sample-php-app.zip -text !eol
+backend/evaluation/v1/inputs/northstar_completed.openapi.yaml text eol=crlf
+backend/evaluation/final-quality/v1/manifest.json -text !eol

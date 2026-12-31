@@ -1,0 +1,146 @@
+{
+  "case": "northstar_completed",
+  "requirements": [
+    {
+      "spec_section": "auth_schemes",
+      "fact_key": "bearerAuth",
+      "documentation_pointer": "#/components/securitySchemes/bearerAuth",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/InventoryClient.php",
+          "symbol": "InventoryClient::createItem"
+        }
+      ],
+      "rationale": "Literal Bearer header on outbound request.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "base_urls",
+      "fact_key": "https://inventory.northstar.test",
+      "documentation_pointer": "#/servers/0/url",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/InventoryClient.php",
+          "symbol": "InventoryClient::createItem"
+        }
+      ],
+      "rationale": "Origin is literal at the outbound call.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "POST /items",
+      "documentation_pointer": "#/paths/~1items/post",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/InventoryClient.php",
+          "symbol": "InventoryClient::createItem"
+        }
+      ],
+      "rationale": "Exact outbound method, origin and path present.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.auth",
+      "fact_key": "POST /items auth",
+      "documentation_pointer": "#/paths/~1items/post",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/InventoryClient.php",
+          "symbol": "InventoryClient::createItem"
+        }
+      ],
+      "rationale": "Bearer is attached to this exact call.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.request",
+      "fact_key": "POST /items request",
+      "documentation_pointer": "#/paths/~1items/post/requestBody",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/InventoryClient.php",
+          "symbol": "InventoryClient::createItem"
+        }
+      ],
+      "rationale": "sku is forwarded but unit_price is omitted at baseline.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/InventoryClient.php",
+            "symbol": "InventoryClient::createItem"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert numeric unit_price in sent JSON, reject invalid and negative values."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "POST /items responses",
+      "documentation_pointer": "#/paths/~1items/post/responses/201",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/InventoryClient.php",
+          "symbol": "InventoryClient::createItem"
+        }
+      ],
+      "rationale": "Return of an unchecked response does not establish handling for expected 201.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/InventoryClient.php",
+            "symbol": "InventoryClient::createItem"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert 201 accepted and unexpected statuses rejected."
+      },
+      "critical_false_covered": true
+    }
+  ],
+  "adjudication": [
+    "Independent behavior verification remains partial. Saved PHPUnit asserts a 201 example and transmitted sku, but does not assert transmitted unit_price or rejection of unexpected statuses.",
+    "Plan export is ready_for_review. Acceptance is unverified within this offline evidence package.",
+    "No semantic prerequisite between unit_price mapping and status handling. Execution's current-head receipt rule still applies."
+  ]
+}

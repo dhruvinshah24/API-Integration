@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: Northstar Inventory API
+  version: 1.2.0
+  description: Demo API for managing warehouse inventory.
+servers:
+  - url: https://api.northstar-inventory.test/v1
+security:
+  - BearerAuth: []
+paths:
+  /items:
+    post:
+      operationId: createInventoryItem
+      summary: Create an inventory item
+      parameters:
+        - in: header
+          name: X-Warehouse-ID
+          required: true
+          schema: { type: string }
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, name, quantity, unit_price]
+              properties:
+                sku: { type: string }
+                name: { type: string }
+                quantity: { type: integer }
+                unit_price: { type: number }
+      responses:
+        '201': { description: Item created }
+        '400': { description: Invalid item details }
+        '401': { description: Authentication failed }
+    get:
+      operationId: listInventoryItems
+      summary: List inventory items
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: per_page
+          schema: { type: integer }
+      responses:
+        '200': { description: Inventory items returned }
+  /items/{item_id}:
+    get:
+      operationId: getInventoryItem
+      summary: Get an inventory item
+      parameters:
+        - in: path
+          name: item_id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Inventory item returned }
+        '404': { description: Item not found }
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer

@@ -1,0 +1,10 @@
+security:
+  firewalls:
+    dev:
+      security: false
+    api:
+      stateless: true
+      custom_authenticators:
+        - App\Security\ApiKeyAuthenticator
+  access_control:
+    - { path: ^/api/admin, roles: [ROLE_ADMIN] }

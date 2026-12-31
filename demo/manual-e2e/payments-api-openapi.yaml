@@ -1,0 +1,204 @@
+openapi: "3.0.3"
+info:
+  title: Acme Payments Gateway API
+  version: "2026-01"
+  description: Synthetic REST API specification for Phase 4 end-to-end verification and acceptance testing.
+servers:
+  - url: https://api.payments.example.test/v1
+    description: Sandbox Payment Gateway
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Bearer API token supplied in the Authorization header.
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error_code, message]
+      properties:
+        error_code:
+          type: string
+        message:
+          type: string
+paths:
+  /v1/payments:
+    post:
+      operationId: createPayment
+      summary: Authorize and capture a customer payment
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: X-Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+          description: Unique request key preventing duplicate charges.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customer_id, amount_cents, currency]
+              properties:
+                customer_id:
+                  type: string
+                amount_cents:
+                  type: integer
+                currency:
+                  type: string
+      responses:
+        "201":
+          description: Payment created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  payment_id:
+                    type: string
+                  status:
+                    type: string
+        "422":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Rate limit exceeded
+          headers:
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: listPayments
+      summary: List paginated payment records
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Paginated payment records
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+  /v1/payments/{id}:
+    get:
+      operationId: getPayment
+      summary: Fetch single payment status by ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Payment record found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        "404":
+          description: Payment not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/refunds:
+    post:
+      operationId: createRefund
+      summary: Issue full or partial refund for a settled payment
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payment_id, amount_cents, reason]
+              properties:
+                payment_id:
+                  type: string
+                amount_cents:
+                  type: integer
+                reason:
+                  type: string
+      responses:
+        "201":
+          description: Refund initiated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  refund_id:
+                    type: string
+                  status:
+                    type: string
+        "409":
+          description: Refund conflict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/webhooks/payments:
+    post:
+      operationId: receivePaymentWebhook
+      summary: Handle signed asynchronous payment lifecycle webhooks
+      parameters:
+        - name: X-Webhook-Signature
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [event_id, event_type]
+              properties:
+                event_id:
+                  type: string
+                event_type:
+                  type: string
+      responses:
+        "200":
+          description: Webhook acknowledged

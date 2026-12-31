@@ -1,0 +1,387 @@
+{
+  "case": "northstar_blocked",
+  "requirements": [
+    {
+      "spec_section": "auth_schemes",
+      "fact_key": "bearerAuth",
+      "documentation_pointer": "#/components/securitySchemes/bearerAuth",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/NorthstarInventoryClient.php",
+          "symbol": "NorthstarInventoryClient::createItem"
+        }
+      ],
+      "rationale": "Outbound client calls withToken.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "base_urls",
+      "fact_key": "https://api.northstar-inventory.test/v1",
+      "documentation_pointer": "#/servers/0/url",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/NorthstarInventoryClient.php",
+          "symbol": "NorthstarInventoryClient::createItem"
+        },
+        {
+          "path": "config/services.php",
+          "symbol": "northstar.url"
+        }
+      ],
+      "rationale": "Config defaults to the documented local mock alias. An environment variable can override it.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Verify the resolved URL for the target environment."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "POST /items",
+      "documentation_pointer": "#/paths/~1items/post",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/NorthstarInventoryClient.php",
+          "symbol": "NorthstarInventoryClient::createItem"
+        },
+        {
+          "path": "config/services.php",
+          "symbol": "northstar.url"
+        }
+      ],
+      "rationale": "Method and path present. Runtime origin cannot be established from config alone.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Test exact method and resolved URL."
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.auth",
+      "fact_key": "POST /items auth",
+      "documentation_pointer": "#/paths/~1items/post",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/NorthstarInventoryClient.php",
+          "symbol": "NorthstarInventoryClient::createItem"
+        }
+      ],
+      "rationale": "Bearer on the outbound call.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.request",
+      "fact_key": "POST /items request",
+      "documentation_pointer": "#/paths/~1items/post/requestBody",
+      "expected_gap_status": "partially_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/NorthstarInventoryClient.php",
+          "symbol": "NorthstarInventoryClient::createItem"
+        },
+        {
+          "path": "app/Http/Controllers/InventoryImportController.php",
+          "symbol": "InventoryImportController::__invoke"
+        }
+      ],
+      "rationale": "sku, name and quantity present. Required unit_price is absent.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient::createItem"
+          },
+          {
+            "path": "app/Http/Controllers/InventoryImportController.php",
+            "symbol": "InventoryImportController::__invoke"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Validate and transmit numeric unit_price with existing fields."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "POST /items responses",
+      "documentation_pointer": "#/paths/~1items/post/responses",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [
+        {
+          "path": "app/Services/NorthstarInventoryClient.php",
+          "symbol": "NorthstarInventoryClient::createItem"
+        },
+        {
+          "path": "app/Http/Controllers/InventoryImportController.php",
+          "symbol": "InventoryImportController::__invoke"
+        }
+      ],
+      "rationale": "Controller forwards the upstream status and JSON. Review whether passthrough meets operation-specific response requirements.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient::createItem"
+          },
+          {
+            "path": "app/Http/Controllers/InventoryImportController.php",
+            "symbol": "InventoryImportController::__invoke"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert each documented status using fake upstream responses."
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "required_headers",
+      "fact_key": "POST /items X-Warehouse-ID",
+      "documentation_pointer": "#/paths/~1items/post/parameters/0",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/NorthstarInventoryClient.php",
+          "symbol": "NorthstarInventoryClient::createItem"
+        }
+      ],
+      "rationale": "Outbound POST lacks this header.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient::createItem"
+          },
+          {
+            "path": "app/Http/Controllers/InventoryImportController.php",
+            "symbol": "InventoryImportController::__invoke"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert both headers are sent on POST and idempotency key stays stable on retry."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "required_headers",
+      "fact_key": "POST /items Idempotency-Key",
+      "documentation_pointer": "#/paths/~1items/post/parameters/1",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "app/Services/NorthstarInventoryClient.php",
+          "symbol": "NorthstarInventoryClient::createItem"
+        }
+      ],
+      "rationale": "Outbound POST lacks this header.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient::createItem"
+          },
+          {
+            "path": "app/Http/Controllers/InventoryImportController.php",
+            "symbol": "InventoryImportController::__invoke"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert both headers are sent on POST and idempotency key stays stable on retry."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "GET /items",
+      "documentation_pointer": "#/paths/~1items/get",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "No outbound call to this operation in the inspected fixture.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert exact outbound method and URL."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "GET /items responses",
+      "documentation_pointer": "#/paths/~1items/get/responses",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "No response handling for this outbound operation.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient"
+          }
+        ],
+        "dependencies": [
+          "GET /items"
+        ],
+        "validation": "Fake documented HTTP statuses and assert operation-specific handling."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.auth",
+      "fact_key": "GET /items auth",
+      "documentation_pointer": "#/paths/~1items/get",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [],
+      "rationale": "Inherited auth is part of the missing operation. Review whether its separate row should be missing or indeterminate.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient"
+          }
+        ],
+        "dependencies": [
+          "GET /items"
+        ],
+        "validation": "Assert Bearer on the exact request."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "GET /items/{item_id}",
+      "documentation_pointer": "#/paths/~1items~1{item_id}/get",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "No outbound call to this operation in the inspected fixture.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert exact outbound method and URL."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "GET /items/{item_id} responses",
+      "documentation_pointer": "#/paths/~1items~1{item_id}/get/responses",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "No response handling for this outbound operation.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient"
+          }
+        ],
+        "dependencies": [
+          "GET /items/{item_id}"
+        ],
+        "validation": "Fake documented HTTP statuses and assert operation-specific handling."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.auth",
+      "fact_key": "GET /items/{item_id} auth",
+      "documentation_pointer": "#/paths/~1items~1{item_id}/get",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [],
+      "rationale": "Inherited auth is part of the missing operation. Review whether its separate row should be missing or indeterminate.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient"
+          }
+        ],
+        "dependencies": [
+          "GET /items/{item_id}"
+        ],
+        "validation": "Assert Bearer on the exact request."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.parameters",
+      "fact_key": "GET /items/{item_id} item_id",
+      "documentation_pointer": "#/paths/~1items~1{item_id}/get/parameters/0",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [],
+      "rationale": "No call binds this path parameter. Review whether its separate row should be missing or indeterminate.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "app/Services/NorthstarInventoryClient.php",
+            "symbol": "NorthstarInventoryClient"
+          }
+        ],
+        "dependencies": [
+          "GET /items/{item_id}"
+        ],
+        "validation": "Assert encoded identifier in outgoing URL."
+      },
+      "critical_false_covered": true
+    }
+  ],
+  "adjudication": [
+    "Original 9/13 scope result unverified until the complete approved Plan v1 and authoritative file scopes are recovered.",
+    "Frozen OpenAPI candidate matches kit and stored bytes. Historical case binding needs corroboration.",
+    "These are proposed expectations for the frozen pair, independent of the unavailable original plan."
+  ]
+}

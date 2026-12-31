@@ -1,0 +1,1924 @@
+{
+  "schema": "phase82-operation-oracle-v1",
+  "operation": "POST https://orders.example.test/v2/orders",
+  "basis": "Reviewed PHP source and API contract before running the analyzer. Local marker names encode locations only.",
+  "cases": [
+    {
+      "case": "01-laravel-injected",
+      "group": "receivers",
+      "source": "inputs/01-laravel-injected/Case.php",
+      "anchors": {
+        "s1": 9
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 9,
+            "symbol": "OperationEvidence\\Case01\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "factory_property",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "02-local-post",
+      "group": "receivers",
+      "source": "inputs/02-local-post/Case.php",
+      "anchors": {
+        "s1": 15
+      },
+      "expected": {
+        "calls": [],
+        "edges": [
+          {
+            "source": "OperationEvidence\\Case02\\Entry::run",
+            "target": "OperationEvidence\\Case02\\Local::post",
+            "line": 15
+          }
+        ],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "03-local-other-verbs",
+      "group": "receivers",
+      "source": "inputs/03-local-other-verbs/Case.php",
+      "anchors": {
+        "s1": 15,
+        "s2": 16,
+        "s3": 17,
+        "s4": 18
+      },
+      "expected": {
+        "calls": [],
+        "edges": [
+          {
+            "source": "OperationEvidence\\Case03\\Entry::run",
+            "target": "OperationEvidence\\Case03\\Local::get",
+            "line": 15
+          }
+        ],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "04-local-wrapper",
+      "group": "receivers",
+      "source": "inputs/04-local-wrapper/Case.php",
+      "anchors": {
+        "s1": 11
+      },
+      "expected": {
+        "calls": [],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "05-guzzle-transport",
+      "group": "receivers",
+      "source": "inputs/05-guzzle-transport/Case.php",
+      "anchors": {
+        "s1": 9
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 9,
+            "symbol": "OperationEvidence\\Case05\\Entry::run",
+            "transport": "guzzle",
+            "receiver": "guzzle",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "06-unknown-receiver",
+      "group": "receivers",
+      "source": "inputs/06-unknown-receiver/Case.php",
+      "anchors": {
+        "s1": 7
+      },
+      "expected": {
+        "calls": [],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "07-unused-private",
+      "group": "reachability",
+      "source": "inputs/07-unused-private/Case.php",
+      "anchors": {
+        "s1": 10
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 10,
+            "symbol": "OperationEvidence\\Case07\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "unlinked",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "08-direct-private",
+      "group": "reachability",
+      "source": "inputs/08-direct-private/Case.php",
+      "anchors": {
+        "h1": 7,
+        "s1": 10
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 10,
+            "symbol": "OperationEvidence\\Case08\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [
+          {
+            "source": "OperationEvidence\\Case08\\Entry::run",
+            "target": "OperationEvidence\\Case08\\Entry::send",
+            "line": 7
+          }
+        ],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "09-unrelated-branch",
+      "group": "reachability",
+      "source": "inputs/09-unrelated-branch/Case.php",
+      "anchors": {
+        "h1": 10,
+        "h2": 12,
+        "s1": 15
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 15,
+            "symbol": "OperationEvidence\\Case09\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "unlinked",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [
+          {
+            "source": "OperationEvidence\\Case09\\Entry::run",
+            "target": "OperationEvidence\\Case09\\Entry::other",
+            "line": 10
+          }
+        ],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "10-separate-helpers",
+      "group": "reachability",
+      "source": "inputs/10-separate-helpers/Case.php",
+      "anchors": {
+        "h1": 7,
+        "h2": 8,
+        "s2": 11,
+        "s1": 14
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 14,
+            "symbol": "OperationEvidence\\Case10\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          },
+          {
+            "anchor": "s2",
+            "line": 11,
+            "symbol": "OperationEvidence\\Case10\\Entry::sendReturn",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/returns",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [
+          {
+            "source": "OperationEvidence\\Case10\\Entry::run",
+            "target": "OperationEvidence\\Case10\\Entry::sendReturn",
+            "line": 7
+          },
+          {
+            "source": "OperationEvidence\\Case10\\Entry::run",
+            "target": "OperationEvidence\\Case10\\Entry::send",
+            "line": 8
+          }
+        ],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "partially_implemented",
+          "header": "missing",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "11-helper-chain",
+      "group": "reachability",
+      "source": "inputs/11-helper-chain/Case.php",
+      "anchors": {
+        "h1": 7,
+        "s1": 10,
+        "h2": 13
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 10,
+            "symbol": "OperationEvidence\\Case11\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [
+          {
+            "source": "OperationEvidence\\Case11\\Entry::run",
+            "target": "OperationEvidence\\Case11\\Entry::forward",
+            "line": 7
+          },
+          {
+            "source": "OperationEvidence\\Case11\\Entry::forward",
+            "target": "OperationEvidence\\Case11\\Entry::send",
+            "line": 13
+          }
+        ],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "12-public-no-verified-caller",
+      "group": "reachability",
+      "source": "inputs/12-public-no-verified-caller/Case.php",
+      "anchors": {
+        "s1": 10
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 10,
+            "symbol": "OperationEvidence\\Case12\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "unverified_entry",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "13-recursive-only",
+      "group": "reachability",
+      "source": "inputs/13-recursive-only/Case.php",
+      "anchors": {
+        "h1": 8,
+        "s1": 9
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 9,
+            "symbol": "OperationEvidence\\Case13\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "unlinked",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [
+          {
+            "source": "OperationEvidence\\Case13\\Entry::send",
+            "target": "OperationEvidence\\Case13\\Entry::send",
+            "line": 8
+          }
+        ],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "14-dynamic-helper-method",
+      "group": "reachability",
+      "source": "inputs/14-dynamic-helper-method/Case.php",
+      "anchors": {
+        "h1": 8,
+        "s1": 11
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 11,
+            "symbol": "OperationEvidence\\Case14\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "unverified_entry",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "15-helper-unknown-receiver",
+      "group": "reachability",
+      "source": "inputs/15-helper-unknown-receiver/Case.php",
+      "anchors": {
+        "h1": 7,
+        "s1": 10
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 10,
+            "symbol": "OperationEvidence\\Case15\\Entry::send",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "unlinked",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "16-two-possible-receivers",
+      "group": "dispatch",
+      "source": "inputs/16-two-possible-receivers/Case.php",
+      "anchors": {
+        "s1": 15
+      },
+      "expected": {
+        "calls": [],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "17-two-local-helpers",
+      "group": "dispatch",
+      "source": "inputs/17-two-local-helpers/Case.php",
+      "anchors": {
+        "h1": 8,
+        "s1": 13
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 13,
+            "symbol": "OperationEvidence\\Case17\\Real::submit",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "unverified_entry",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "18-conditional-client",
+      "group": "dispatch",
+      "source": "inputs/18-conditional-client/Case.php",
+      "anchors": {
+        "s1": 15
+      },
+      "expected": {
+        "calls": [],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "19-conditional-method",
+      "group": "dispatch",
+      "source": "inputs/19-conditional-method/Case.php",
+      "anchors": {
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case19\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": null,
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "conditional",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "20-conditional-host",
+      "group": "dispatch",
+      "source": "inputs/20-conditional-host/Case.php",
+      "anchors": {
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case20\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": null,
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "ambiguous",
+            "reach": "verified",
+            "alternatives": [
+              "https://orders.example.test/v2/orders",
+              "https://backup.example.test/v2/orders"
+            ],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "21-dynamic-method",
+      "group": "dispatch",
+      "source": "inputs/21-dynamic-method/Case.php",
+      "anchors": {
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case21\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": null,
+            "headers": [],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "conditional",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "22-operation-in-one-branch",
+      "group": "dispatch",
+      "source": "inputs/22-operation-in-one-branch/Case.php",
+      "anchors": {
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case22\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "conditional",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "23-exact-operation",
+      "group": "identity",
+      "source": "inputs/23-exact-operation/Case.php",
+      "anchors": {
+        "s1": 7
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case23\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "24-wrong-method",
+      "group": "identity",
+      "source": "inputs/24-wrong-method/Case.php",
+      "anchors": {
+        "s1": 7
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case24\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "PUT",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "conflicting_implementation",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "25-wrong-host",
+      "group": "identity",
+      "source": "inputs/25-wrong-host/Case.php",
+      "anchors": {
+        "s1": 7
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case25\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://backup.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "26-same-path-different-origin",
+      "group": "identity",
+      "source": "inputs/26-same-path-different-origin/Case.php",
+      "anchors": {
+        "s1": 7
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case26\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "http://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "27-correct-host-wrong-path",
+      "group": "identity",
+      "source": "inputs/27-correct-host-wrong-path/Case.php",
+      "anchors": {
+        "s1": 7
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case27\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/returns",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "28-inbound-only",
+      "group": "identity",
+      "source": "inputs/28-inbound-only/Case.php",
+      "anchors": {
+        "r1": 6
+      },
+      "expected": {
+        "calls": [],
+        "edges": [],
+        "inbound": [
+          "POST /v2/orders"
+        ],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "29-unrelated-provider",
+      "group": "identity",
+      "source": "inputs/29-unrelated-provider/Case.php",
+      "anchors": {
+        "s1": 7
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case29\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://accounting.example.test/v1/invoices",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "30-url-alias-host-join",
+      "group": "identity",
+      "source": "inputs/30-url-alias-host-join/Case.php",
+      "anchors": {
+        "s1": 9
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 9,
+            "symbol": "OperationEvidence\\Case30\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": null,
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "ambiguous",
+            "reach": "verified",
+            "alternatives": [
+              "https://orders.example.test/v2/orders",
+              "https://backup.example.test/v2/orders"
+            ],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "requires_investigation",
+          "header": "requires_investigation",
+          "payload": "requires_investigation"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "31-header-on-other-endpoint",
+      "group": "isolation",
+      "source": "inputs/31-header-on-other-endpoint/Case.php",
+      "anchors": {
+        "s2": 7,
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s2",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case31\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/returns",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          },
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case31\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "partially_implemented",
+          "header": "missing",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "32-header-only-one-matching-call",
+      "group": "isolation",
+      "source": "inputs/32-header-only-one-matching-call/Case.php",
+      "anchors": {
+        "s2": 7,
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s2",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case32\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          },
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case32\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "partially_implemented",
+          "header": "partially_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "33-payload-on-wrong-method",
+      "group": "isolation",
+      "source": "inputs/33-payload-on-wrong-method/Case.php",
+      "anchors": {
+        "s2": 7,
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s2",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case33\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "PUT",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          },
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case33\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "requires_investigation"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "34-host-path-split",
+      "group": "isolation",
+      "source": "inputs/34-host-path-split/Case.php",
+      "anchors": {
+        "s2": 7,
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s2",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case34\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/returns",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          },
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case34\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://backup.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "missing",
+          "header": "missing",
+          "payload": "missing"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "35-guard-on-other-request",
+      "group": "isolation",
+      "source": "inputs/35-guard-on-other-request/Case.php",
+      "anchors": {
+        "g1": 7,
+        "s2": 8,
+        "s1": 9
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s2",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case35\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/returns",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": [
+              {
+                "line": 7,
+                "path": "item",
+                "rule": "nonempty"
+              }
+            ]
+          },
+          {
+            "anchor": "s1",
+            "line": 9,
+            "symbol": "OperationEvidence\\Case35\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "36-nested-in-correct-body",
+      "group": "validation",
+      "source": "inputs/36-nested-in-correct-body/Case.php",
+      "anchors": {
+        "p1": 7,
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case36\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "37-nested-in-unrelated-data",
+      "group": "validation",
+      "source": "inputs/37-nested-in-unrelated-data/Case.php",
+      "anchors": {
+        "p1": 7,
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case37\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "38-guard-only-first-call",
+      "group": "validation",
+      "source": "inputs/38-guard-only-first-call/Case.php",
+      "anchors": {
+        "g1": 7,
+        "s2": 8,
+        "s1": 9
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s2",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case38\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": [
+              {
+                "line": 7,
+                "path": "item",
+                "rule": "nonempty"
+              }
+            ]
+          },
+          {
+            "anchor": "s1",
+            "line": 9,
+            "symbol": "OperationEvidence\\Case38\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "39-guard-after-request",
+      "group": "validation",
+      "source": "inputs/39-guard-after-request/Case.php",
+      "anchors": {
+        "s1": 7,
+        "g1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 7,
+            "symbol": "OperationEvidence\\Case39\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "40-guard-in-other-branch",
+      "group": "validation",
+      "source": "inputs/40-guard-in-other-branch/Case.php",
+      "anchors": {
+        "g1": 8,
+        "s1": 11
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 11,
+            "symbol": "OperationEvidence\\Case40\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "41-guard-different-field",
+      "group": "validation",
+      "source": "inputs/41-guard-different-field/Case.php",
+      "anchors": {
+        "g1": 7,
+        "s1": 8
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 8,
+            "symbol": "OperationEvidence\\Case41\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": [
+              {
+                "line": 7,
+                "path": "item.price",
+                "rule": "integer"
+              }
+            ]
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "42-conditional-guard",
+      "group": "validation",
+      "source": "inputs/42-conditional-guard/Case.php",
+      "anchors": {
+        "g1": 8,
+        "s1": 10
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 10,
+            "symbol": "OperationEvidence\\Case42\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "unsupported_or_ambiguous",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "43-guard-reassigned-value",
+      "group": "validation",
+      "source": "inputs/43-guard-reassigned-value/Case.php",
+      "anchors": {
+        "g1": 7,
+        "s1": 9
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 9,
+            "symbol": "OperationEvidence\\Case43\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item"
+            ],
+            "origin": "definite",
+            "reach": "verified",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "already_implemented",
+          "header": "already_implemented",
+          "payload": "partially_implemented"
+        },
+        "analysis": "bounded",
+        "behavior": "not_tested"
+      }
+    },
+    {
+      "case": "44-callable-budget",
+      "group": "coverage",
+      "source": "inputs/44-callable-budget/Case.php",
+      "anchors": {
+        "s1": 707
+      },
+      "expected": {
+        "calls": [
+          {
+            "anchor": "s1",
+            "line": 707,
+            "symbol": "OperationEvidence\\Case44\\Entry::run",
+            "transport": "laravel_http",
+            "receiver": "facade",
+            "target": "https://orders.example.test/v2/orders",
+            "method": "POST",
+            "headers": [
+              "x-store-id"
+            ],
+            "payload": [
+              "item",
+              "item.quantity",
+              "item.sku"
+            ],
+            "origin": "definite",
+            "reach": "budget_limited",
+            "alternatives": [],
+            "guards": []
+          }
+        ],
+        "edges": [],
+        "inbound": [],
+        "disposition": {
+          "endpoint": "undetermined",
+          "header": "undetermined",
+          "payload": "undetermined"
+        },
+        "analysis": "budget_limited",
+        "behavior": "not_tested"
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "dataset_manifest_lf_sha256": "e7c8f62c5f1dc23ce9965cf66b962443967dc39b308a99dcf7f4e06cddedd215",
+  "capability_origin": "curated_from_frozen_php_source",
+  "cases": {
+    "payments": {
+      "path": "backend/evaluation/v1/replay/payments.capability.json",
+      "sha256": "06222bb6b3109f3c4687b6d934a51106e038bf10a03bb69234f2a6ef7f13eabb"
+    },
+    "northstar_blocked": {
+      "path": "backend/evaluation/v1/replay/northstar_blocked.capability.json",
+      "sha256": "065e24fb59d055d4f0af598a056859eed0b1a7729a63c14078f86e902553269e"
+    },
+    "northstar_completed": {
+      "path": "backend/evaluation/v1/replay/northstar_completed.capability.json",
+      "sha256": "ddcd355bb751d0328bfe7843b6bff8c86c4d994894f7e9280949dd7ab651c748"
+    },
+    "generic_php": {
+      "path": "backend/evaluation/v1/replay/generic_php.capability.json",
+      "sha256": "b4dace18872757e92008012707c69ca2f7b0dc4edb3c488584f097248727d86b"
+    },
+    "symfony": {
+      "path": "backend/evaluation/v1/replay/symfony.capability.json",
+      "sha256": "f3536eeba3497f98d98bcd8fb7847b1bc4bdc16ff6ec6aec344203e1c6e320f4"
+    },
+    "held_out": {
+      "path": "backend/evaluation/v1/replay/held_out.capability.json",
+      "sha256": "97428d6ee0b5b8c16bca8b2dcf222326e52ec5cec556b2803b5133d199590f7e"
+    }
+  }
+}

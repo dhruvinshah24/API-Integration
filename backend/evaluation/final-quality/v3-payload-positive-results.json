@@ -1,0 +1,1319 @@
+{
+  "cases": [
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "return Http::post('https://inventory.example.test/orders', ['sku' => $sku]);"
+            ]
+          },
+          "fields": {
+            "sku": [
+              5
+            ]
+          },
+          "guards": [],
+          "id": "386e7766b3f0bd3bff5cc63ca20746ec3b65213790308ed642f46eeb88141c7d",
+          "invocations": [],
+          "key": [
+            5,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        5
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "sku"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "top-level",
+      "invocations_exact": true,
+      "mapped": [
+        "sku"
+      ],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MAPPED-ONLY",
+      "split": "development",
+      "status": "partially_implemented",
+      "uncertainty": [
+        "Payload field names alone do not verify requiredness or type checks."
+      ]
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "item": [
+              "'item' => ["
+            ],
+            "item.quantity": [
+              "'item' => [",
+              "'quantity' => $quantity,"
+            ],
+            "item.sku": [
+              "'item' => [",
+              "'sku' => $sku,"
+            ]
+          },
+          "fields": {
+            "item": [
+              6
+            ],
+            "item.quantity": [
+              6,
+              8
+            ],
+            "item.sku": [
+              6,
+              7
+            ]
+          },
+          "guards": [],
+          "id": "daaee96ee04d0e6744dbe7bb1adc45007e5334c9fa7c84231c035977240b3970",
+          "invocations": [],
+          "key": [
+            10,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        10
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "item",
+        "item.sku",
+        "item.quantity"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "nested-fields",
+      "invocations_exact": true,
+      "mapped": [
+        "item",
+        "item.quantity",
+        "item.sku"
+      ],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "operation_id_exact": true,
+      "optional": [],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 5
+      },
+      "required": [
+        "item",
+        "item.quantity",
+        "item.sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MAPPED-ONLY",
+      "split": "development",
+      "status": "partially_implemented",
+      "uncertainty": [
+        "Observed nested request keys [item.quantity, item.sku]. Key evidence does not establish value types or constraints.",
+        "Payload field names alone do not verify requiredness or type checks."
+      ]
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "return $client->request('POST', 'https://inventory.example.test/orders', ['json' => ['sku' => $sku]]);"
+            ]
+          },
+          "fields": {
+            "sku": [
+              6
+            ]
+          },
+          "guards": [],
+          "id": "7a1eecf5c4dcdfadfdf90b502c0d34788257536cf4369cc56fae62f6b925332e",
+          "invocations": [],
+          "key": [
+            6,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "GuzzleHttp\\Client"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        6
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "sku"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "guzzle-json-post",
+      "invocations_exact": true,
+      "mapped": [
+        "sku"
+      ],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MAPPED-ONLY",
+      "split": "development",
+      "status": "partially_implemented",
+      "uncertainty": [
+        "Payload field names alone do not verify requiredness or type checks."
+      ]
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "return Http::post('https://inventory.example.test/orders', ['sku' => $sku]);"
+            ]
+          },
+          "fields": {
+            "sku": [
+              8
+            ]
+          },
+          "guards": [],
+          "id": "082925f52e1cf714445cce8763e7e02f6c4e618db0c9c649d8ee6b9422352d4e",
+          "invocations": [
+            5
+          ],
+          "key": [
+            8,
+            "Demo::forward",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        8
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "sku"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "helper-send",
+      "invocations_exact": true,
+      "mapped": [
+        "sku"
+      ],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MAPPED-ONLY",
+      "split": "development",
+      "status": "partially_implemented",
+      "uncertainty": [
+        "Payload field names alone do not verify requiredness or type checks."
+      ]
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {},
+          "fields": {},
+          "guards": [],
+          "id": "da82309f307ef172b5f10b6aa54da292d25c4e951a76e8e7076caea6c223dbb7",
+          "invocations": [],
+          "key": [
+            7,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        7
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "sku"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "request-object",
+      "invocations_exact": true,
+      "mapped": [],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 0
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 0
+      },
+      "parser_source_anchors": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 0
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-NO-VALIDATION-SEEN",
+      "split": "development",
+      "status": "requires_investigation",
+      "uncertainty": []
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {},
+          "fields": {},
+          "guards": [],
+          "id": "be94b5f32e40ad651c1a0754b963dbd16f464b1c1f6a4c18f41184b184875821",
+          "invocations": [],
+          "key": [
+            6,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        6
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [],
+      "expected_status": "missing",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "unused-variable",
+      "invocations_exact": true,
+      "mapped": [],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-NO-VALIDATION-SEEN",
+      "split": "development",
+      "status": "requires_investigation",
+      "uncertainty": []
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {},
+          "fields": {},
+          "guards": [],
+          "id": "b4e19b963d337c938f22bad8c6f4a42a6559a1d5c07a01babe2d7c614492b0d5",
+          "invocations": [],
+          "key": [
+            6,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        6
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [],
+      "expected_status": "missing",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "comment-only",
+      "invocations_exact": true,
+      "mapped": [],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-NO-VALIDATION-SEEN",
+      "split": "development",
+      "status": "requires_investigation",
+      "uncertainty": []
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {},
+          "fields": {},
+          "guards": [],
+          "id": "4cf51e89719277b9746727ef812226988c498de2345b338e03b6e6ba988e31c6",
+          "invocations": [],
+          "key": [
+            5,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        5
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [],
+      "expected_status": "missing",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "unrelated-helper",
+      "invocations_exact": true,
+      "mapped": [],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-NO-VALIDATION-SEEN",
+      "split": "development",
+      "status": "requires_investigation",
+      "uncertainty": []
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 2
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "trace": [
+              "Http::post('https://inventory.example.test/telemetry', ['trace' => $trace]);"
+            ]
+          },
+          "fields": {
+            "trace": [
+              5
+            ]
+          },
+          "guards": [],
+          "id": "cc5caaab53391e3d8a0f93627840c4f468a974efa8dd0d3bd4486758e4462323",
+          "invocations": [],
+          "key": [
+            5,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/telemetry"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        },
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "return Http::post('https://inventory.example.test/orders', ['sku' => $sku]);"
+            ]
+          },
+          "fields": {
+            "sku": [
+              6
+            ]
+          },
+          "guards": [],
+          "id": "306b2eefd47a122884634f0a1f502cb26709001e88f3633815902a0c8ec061b4",
+          "invocations": [],
+          "key": [
+            6,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        6
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "sku"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "separate-bodies",
+      "invocations_exact": true,
+      "mapped": [
+        "sku"
+      ],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 2
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 2
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MAPPED-ONLY",
+      "split": "holdout",
+      "status": "partially_implemented",
+      "uncertainty": [
+        "Payload field names alone do not verify requiredness or type checks."
+      ]
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "$body = ['sku' => $sku];",
+              "$copy = $body;"
+            ]
+          },
+          "fields": {
+            "sku": [
+              5,
+              6
+            ]
+          },
+          "guards": [],
+          "id": "7c34a9b88dc69172e9ba1e792821bfb5c3cc0e6986d8a9412651b08dc1317e38",
+          "invocations": [],
+          "key": [
+            7,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        7
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "sku"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "copied-value",
+      "invocations_exact": true,
+      "mapped": [
+        "sku"
+      ],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 1,
+        "tp": 1
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MAPPED-ONLY",
+      "split": "holdout",
+      "status": "partially_implemented",
+      "uncertainty": [
+        "Payload field names alone do not verify requiredness or type checks."
+      ]
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "note": [
+              "return Http::post('https://inventory.example.test/orders', ['sku' => $sku, 'note' => $note]);"
+            ],
+            "sku": [
+              "return Http::post('https://inventory.example.test/orders', ['sku' => $sku, 'note' => $note]);"
+            ]
+          },
+          "fields": {
+            "note": [
+              5
+            ],
+            "sku": [
+              5
+            ]
+          },
+          "guards": [],
+          "id": "3162359e82495f82c0459d25fc9de9cdffc1322315b63be3d1d7d1c54fffdc2c",
+          "invocations": [],
+          "key": [
+            5,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        5
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "sku",
+        "note"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "required-optional",
+      "invocations_exact": true,
+      "mapped": [
+        "note",
+        "sku"
+      ],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 2
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 2
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 2
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MAPPED-ONLY",
+      "split": "holdout",
+      "status": "partially_implemented",
+      "uncertainty": [
+        "Payload field names alone do not verify requiredness or type checks."
+      ]
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "return Http::post('https://inventory.example.test/orders', ['sku' => $sku]);"
+            ]
+          },
+          "fields": {
+            "sku": [
+              6
+            ]
+          },
+          "guards": [
+            [
+              "sku",
+              "nonempty",
+              5
+            ]
+          ],
+          "id": "522a6ff22d36f6f0d5f74e59874c309ab4ad485b16d924e9030e8fd21012a583",
+          "invocations": [],
+          "key": [
+            6,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        6
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [
+        "sku"
+      ],
+      "expected_status": "partially_implemented",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "incomplete-validation",
+      "invocations_exact": true,
+      "mapped": [
+        "sku"
+      ],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MAPPED-ONLY",
+      "split": "holdout",
+      "status": "partially_implemented",
+      "uncertainty": [
+        "Observed early checks for sku (nonempty). Full schema validation is unverified.",
+        "Payload field names alone do not verify requiredness or type checks."
+      ]
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {},
+          "fields": {},
+          "guards": [],
+          "id": "d1501ceaf2a85fa3e601caf0578cf728d30b8218aeb398c8e0b15f9e34b375bc",
+          "invocations": [],
+          "key": [
+            5,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        5
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [],
+      "expected_status": "requires_investigation",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "dynamic-body",
+      "invocations_exact": true,
+      "mapped": [],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-NO-VALIDATION-SEEN",
+      "split": "holdout",
+      "status": "requires_investigation",
+      "uncertainty": []
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 2
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "Http::post('https://inventory.example.test/telemetry', ['sku' => $sku]);"
+            ]
+          },
+          "fields": {
+            "sku": [
+              5
+            ]
+          },
+          "guards": [],
+          "id": "83711f20e1841cc8bc7094c6f38c5b63baa6ea7c76a2c10c896647bb1725dff5",
+          "invocations": [],
+          "key": [
+            5,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/telemetry"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        },
+        {
+          "expressions_at_anchors": {},
+          "fields": {},
+          "guards": [],
+          "id": "8a46d8926669a99f5886dc403009ae51e82a723f36655d6c65ab29f945a126b4",
+          "invocations": [],
+          "key": [
+            6,
+            "Demo::send",
+            "POST",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [
+        6
+      ],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [],
+      "expected_status": "missing",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "wrong-request",
+      "invocations_exact": true,
+      "mapped": [],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-NO-VALIDATION-SEEN",
+      "split": "holdout",
+      "status": "requires_investigation",
+      "uncertainty": []
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "return Http::put('https://inventory.example.test/orders', ['sku' => $sku]);"
+            ]
+          },
+          "fields": {
+            "sku": [
+              5
+            ]
+          },
+          "guards": [],
+          "id": "50aef8808397f58ab10cfa2d006bbbe7a4cc0fda6ee6de812c3624c2163e61da",
+          "invocations": [],
+          "key": [
+            5,
+            "Demo::send",
+            "PUT",
+            "https://inventory.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [],
+      "expected_status": "missing",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "wrong-method",
+      "invocations_exact": true,
+      "mapped": [],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MISSING",
+      "split": "holdout",
+      "status": "missing",
+      "uncertainty": []
+    },
+    {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "calls": [
+        {
+          "expressions_at_anchors": {
+            "sku": [
+              "return Http::post('https://other.example.test/orders', ['sku' => $sku]);"
+            ]
+          },
+          "fields": {
+            "sku": [
+              5
+            ]
+          },
+          "guards": [],
+          "id": "997811b8731bfe985f929c75b84c34561199b344ece87e9287b7dd24c2ded575",
+          "invocations": [],
+          "key": [
+            5,
+            "Demo::send",
+            "POST",
+            "https://other.example.test/orders"
+          ],
+          "receiver": "Illuminate\\Support\\Facades\\Http"
+        }
+      ],
+      "doc_pointer": "paths./orders.post",
+      "eligible_call_lines": [],
+      "eligible_call_lines_exact": true,
+      "expected_mapped": [],
+      "expected_status": "missing",
+      "false_full_validation": false,
+      "guards_exact": true,
+      "id": "wrong-target",
+      "invocations_exact": true,
+      "mapped": [],
+      "operation": "POST /orders",
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 0
+      },
+      "operation_id_exact": true,
+      "optional": [
+        "note"
+      ],
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 1
+      },
+      "required": [
+        "sku"
+      ],
+      "requirement_id": "REQ-REQ-307330F721",
+      "rule": "RULE-REQ-MISSING",
+      "split": "holdout",
+      "status": "missing",
+      "uncertainty": []
+    }
+  ],
+  "matcher": "gap-rules-1.9",
+  "metrics": {
+    "call_match": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 18
+    },
+    "cases": 16,
+    "classification_agreement": 11,
+    "eligible_call_lines_exact": 16,
+    "exact_positive_mappings": 8,
+    "false_full_validation": 0,
+    "negative_cases": 7,
+    "negative_cases_with_attribution": 0,
+    "operation_field_attribution": {
+      "fn": 1,
+      "fp": 0,
+      "tp": 11
+    },
+    "operation_ids_exact": 16,
+    "parser_field_attribution": {
+      "fn": 1,
+      "fp": 0,
+      "tp": 15
+    },
+    "parser_source_anchors": {
+      "fn": 1,
+      "fp": 1,
+      "tp": 17
+    },
+    "positive_cases": 9
+  },
+  "parser": "iap-php-ast-parser:1.2.8",
+  "splits": {
+    "development": {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 8
+      },
+      "cases": 8,
+      "classification_agreement": 4,
+      "eligible_call_lines_exact": 8,
+      "exact_positive_mappings": 4,
+      "false_full_validation": 0,
+      "negative_cases": 3,
+      "negative_cases_with_attribution": 0,
+      "operation_field_attribution": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 6
+      },
+      "operation_ids_exact": 8,
+      "parser_field_attribution": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 6
+      },
+      "parser_source_anchors": {
+        "fn": 1,
+        "fp": 0,
+        "tp": 8
+      },
+      "positive_cases": 5
+    },
+    "holdout": {
+      "call_match": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 10
+      },
+      "cases": 8,
+      "classification_agreement": 7,
+      "eligible_call_lines_exact": 8,
+      "exact_positive_mappings": 4,
+      "false_full_validation": 0,
+      "negative_cases": 4,
+      "negative_cases_with_attribution": 0,
+      "operation_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 5
+      },
+      "operation_ids_exact": 8,
+      "parser_field_attribution": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 9
+      },
+      "parser_source_anchors": {
+        "fn": 0,
+        "fp": 1,
+        "tp": 9
+      },
+      "positive_cases": 4
+    }
+  }
+}

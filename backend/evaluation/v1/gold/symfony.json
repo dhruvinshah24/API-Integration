@@ -1,0 +1,241 @@
+{
+  "case": "symfony",
+  "requirements": [
+    {
+      "spec_section": "base_urls",
+      "fact_key": "https://api.bank.example/v2",
+      "documentation_pointer": "#/servers/0/url",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        }
+      ],
+      "rationale": "Explicit origin and API prefix in target POST.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "auth_schemes",
+      "fact_key": "bearerAuth",
+      "documentation_pointer": "#/components/securitySchemes/bearerAuth",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        }
+      ],
+      "rationale": "Explicit outbound auth_bearer option.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "POST /settle",
+      "documentation_pointer": "#/paths/~1settle/post",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Controller/InvoiceController.php",
+          "symbol": "InvoiceController::create"
+        },
+        {
+          "path": "config/services.yaml",
+          "symbol": "App\\Contract\\SettlementInterface"
+        },
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        }
+      ],
+      "rationale": "Injected interface binds to existing service and sends exact request.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.auth",
+      "fact_key": "POST /settle auth",
+      "documentation_pointer": "#/paths/~1settle/post",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        }
+      ],
+      "rationale": "Bearer option scoped to settlement POST.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.request",
+      "fact_key": "POST /settle request",
+      "documentation_pointer": "#/paths/~1settle/post/requestBody",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        }
+      ],
+      "rationale": "Integer argument mapped to outbound JSON amount.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "POST /settle responses",
+      "documentation_pointer": "#/paths/~1settle/post/responses/201",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        },
+        {
+          "path": "src/Controller/InvoiceController.php",
+          "symbol": "InvoiceController::create"
+        }
+      ],
+      "rationale": "The upstream response is ignored. InvoiceController emits a distinct inbound 201.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "src/Service/BankSettlementService.php",
+            "symbol": "BankSettlementService::settle"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Use a transport fake to verify handling of upstream 201."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "GET /settle/{id}",
+      "documentation_pointer": "#/paths/~1settle~1{id}/get",
+      "expected_gap_status": "requires_investigation",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        },
+        {
+          "path": "config/routes/malformed.yaml",
+          "symbol": "broken_routes"
+        }
+      ],
+      "rationale": "Dynamic outbound GET exists, but its origin and path are not resolved. Malformed route YAML is a separate analysis warning.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [
+          {
+            "path": "src/Service/BankSettlementService.php",
+            "symbol": "BankSettlementService"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Resolve DYNAMIC_BANK_URL before attributing the candidate GET or planning a new call."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "GET /settle/{id} responses",
+      "documentation_pointer": "#/paths/~1settle~1{id}/get/responses",
+      "expected_gap_status": "requires_investigation",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        },
+        {
+          "path": "config/routes/malformed.yaml",
+          "symbol": "broken_routes"
+        }
+      ],
+      "rationale": "Dynamic outbound GET exists, but its origin and path are not resolved. Malformed route YAML is a separate analysis warning.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [
+          {
+            "path": "src/Service/BankSettlementService.php",
+            "symbol": "BankSettlementService"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Resolve DYNAMIC_BANK_URL before attributing the candidate GET or planning a new call."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.parameters",
+      "fact_key": "GET /settle/{id} id",
+      "documentation_pointer": "#/paths/~1settle~1{id}/get/parameters/0",
+      "expected_gap_status": "requires_investigation",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "src/Service/BankSettlementService.php",
+          "symbol": "BankSettlementService::settle"
+        },
+        {
+          "path": "config/routes/malformed.yaml",
+          "symbol": "broken_routes"
+        }
+      ],
+      "rationale": "Dynamic outbound GET exists, but its origin and path are not resolved. Malformed route YAML is a separate analysis warning.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [
+          {
+            "path": "src/Service/BankSettlementService.php",
+            "symbol": "BankSettlementService"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Resolve DYNAMIC_BANK_URL before attributing the candidate GET or planning a new call."
+      },
+      "critical_false_covered": true
+    }
+  ],
+  "adjudication": [
+    "Review how the parser reports malformed route YAML separately from uncertainty about the unrelated outbound dynamic URL."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "chars": 17133,
+  "scoped_preview": true,
+  "truncated": true,
+  "omitted": [
+    "section_details_retained_locally",
+    "doc_and_code_excerpts",
+    "covered_gap_items (3)",
+    "supplemental_operation_notes",
+    "implementation_context"
+  ],
+  "calls": [
+    {
+      "provider": "mock",
+      "model": "mock-planner-v1",
+      "version": "v1.2.0",
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "elapsed_ms": 4
+    },
+    {
+      "provider": "mock",
+      "model": "mock-planner-v1",
+      "version": "v1.4.0",
+      "usage": {
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null
+      },
+      "elapsed_ms": 1
+    }
+  ]
+}

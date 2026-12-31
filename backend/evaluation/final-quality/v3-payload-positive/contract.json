@@ -1,0 +1,43 @@
+{
+  "document": {
+    "openapi": "3.0.3",
+    "info": {"title": "Inventory ordering payload", "version": "1"},
+    "servers": [{"url": "https://inventory.example.test"}],
+    "paths": {
+      "/orders": {
+        "post": {
+          "operationId": "createOrder",
+          "requestBody": {
+            "required": true,
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["sku"],
+                  "properties": {
+                    "sku": {"type": "string", "minLength": 1},
+                    "note": {"type": "string"}
+                  }
+                }
+              }
+            }
+          },
+          "responses": {"201": {"description": "Created"}}
+        }
+      }
+    }
+  },
+  "overrides": {
+    "nested-fields": {
+      "type": "object",
+      "required": ["item"],
+      "properties": {
+        "item": {
+          "type": "object",
+          "required": ["sku", "quantity"],
+          "properties": {"sku": {"type": "string"}, "quantity": {"type": "integer", "minimum": 1}}
+        }
+      }
+    }
+  }
+}

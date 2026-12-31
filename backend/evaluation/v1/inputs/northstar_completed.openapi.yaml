@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: Northstar Inventory Demo API
+  version: 1.0.0
+servers:
+  - url: https://inventory.northstar.test
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+security:
+  - bearerAuth: []
+paths:
+  /items:
+    post:
+      operationId: createItem
+      summary: Create an inventory item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, unit_price]
+              properties:
+                sku: {type: string}
+                unit_price: {type: number, minimum: 0}
+      responses:
+        '201':
+          description: Item created

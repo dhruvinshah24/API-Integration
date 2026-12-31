@@ -1,0 +1,6 @@
+{
+  "name": "fixture/auth-inheritance-and-nested-groups",
+  "require": {
+    "php": "^8.2"
+  }
+}

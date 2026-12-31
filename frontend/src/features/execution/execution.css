@@ -1,0 +1,45 @@
+.execution-tab, .execution-review {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0;
+}
+.execution-tab .panel { min-width: 0; padding-bottom: 14px; }
+.execution-tab .panel > :not(.panel-header) { margin-inline: 18px; }
+.execution-review > *, .execution-diff-panel { min-width: 0; }
+.execution-header, .execution-actions, .execution-artifact-list {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+.execution-header { justify-content: space-between; }
+.execution-header > * { min-width: 0; }
+.execution-icon-title { display: flex; align-items: center; gap: 8px; }
+.execution-note, .execution-tab .panel-subtitle { color: var(--text-muted); }
+.execution-note { margin: 10px 0; }
+.execution-note > button { margin-inline-start: 8px; }
+.execution-confirm, .execution-warning {
+  border-inline-start: 3px solid var(--accent, #4169b7);
+  padding: 12px 14px;
+  background: var(--bg-subtle);
+  overflow-wrap: anywhere;
+}
+.execution-warning { border-inline-start-color: #b7832c; }
+.execution-confirm p { margin: 6px 0 12px; }
+.execution-select { display: grid; gap: 4px; min-width: 0; max-width: 100%; }
+.execution-select select, .execution-select input {
+  color: inherit; background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: 6px; padding: 7px; min-width: 0; width: 100%;
+}
+.execution-meter { display: grid; gap: 6px; margin: 12px 0; }
+.execution-meter progress { width: 100%; height: 10px; accent-color: #317c68; }
+.execution-steps { list-style: none; padding: 0; display: grid; gap: 8px; }
+.execution-step { border: 1px solid var(--border-subtle); border-radius: 8px; padding: 12px; }
+.execution-step .panel-subtitle { margin: 3px 0 6px; }
+.execution-tab summary { cursor: pointer; font-weight: 600; }
+.execution-files, .execution-findings { padding-inline-start: 20px; overflow-wrap: anywhere; }
+.execution-findings li + li { margin-top: 6px; }
+.execution-validate, .execution-artifact-list { margin-top: 10px; }
+.execution-diff {
+  overflow: auto; max-height: 460px; padding: 10px 0; border-radius: 6px;
+  background: #15202c; color: #e2ebf4; font-size: .82rem; max-width: 100%;
+}
+.execution-diff span { display: block; min-width: max-content; padding-inline: 10px; }
+.execution-diff .execution-add { color: #bef1d3; background: #1c3b35; }
+.execution-diff .execution-remove { color: #ffc3c3; background: #492f38; }
+.execution-diff .execution-hunk { color: #abcbfb; }

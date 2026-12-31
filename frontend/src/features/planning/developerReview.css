@@ -1,0 +1,26 @@
+.developer-review{border:1px solid var(--border-subtle);border-radius:10px;margin:20px 0;background:var(--surface,#fff);overflow:hidden}
+.developer-review .dr-heading,.developer-review .dr-end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px 18px;background:#f1f8f6}
+.developer-review h3,.developer-review .dr-heading p,.dr-end p{margin:0}
+.dr-heading span{font-weight:600;color:#16594e}
+.dr-nav,.dr-decide{display:flex;flex-wrap:wrap;gap:6px}
+.dr-nav{padding:10px 16px;border-block:1px solid var(--border-subtle)}
+.dr-split{display:grid;grid-template-columns:minmax(200px,28%) minmax(0,1fr)}
+.dr-picks{padding:12px;background:#f8fafb;border-right:1px solid var(--border-subtle)}
+.dr-nav button,.dr-picks button,.dr-decide button{border:1px solid transparent;color:inherit;background:none;cursor:pointer;font:inherit;font-weight:600;padding:8px 11px;border-radius:6px;text-align:left;overflow-wrap:anywhere}
+.dr-decide button{border-color:var(--border-subtle)}
+.dr-picks button{display:block;width:100%;margin:3px 0}
+.dr-picks span{display:block;font-size:12px;font-weight:500;text-transform:capitalize;color:#51637a}
+.dr-picks [data-state=confirmed]{color:#116250}
+.dr-picks [data-state=rejected]{color:#9a3427}
+.developer-review button[aria-pressed=true]{background:#ddf3ec;color:#0e5949;border-color:#7dbfaf}
+.developer-review button:focus-visible,.developer-review summary:focus-visible{outline:3px solid #156c99;outline-offset:2px}
+.dr-body{padding:17px;min-width:0}
+.dr-body p{margin:6px 0 12px}
+.dr-body label{display:block;font-weight:600;margin:10px 0 4px}
+.dr-body fieldset{padding:0;border:0;min-width:0;margin:0}
+.developer-review .dr-body :is(input,select,textarea){display:block;width:100%;padding:8px 10px;border:1px solid #93a9b7;border-radius:5px;color:inherit;font:inherit;font-weight:400;margin-top:4px;resize:vertical;box-sizing:border-box}
+.dr-decide{margin-top:14px}
+.dr-saved h3{margin:18px 0 5px}
+.dr-saved h4{margin:18px 0 8px}
+.developer-review [role=status]:not(:empty){padding:10px 18px;color:#155945}
+@media(max-width:780px){.dr-split{grid-template-columns:1fr}.dr-picks{display:flex;flex-wrap:wrap}.dr-picks button{flex:1 1 155px}.dr-end button{width:100%}}

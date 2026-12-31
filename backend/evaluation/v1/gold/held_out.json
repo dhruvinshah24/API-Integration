@@ -1,0 +1,209 @@
+{
+  "case": "held_out",
+  "requirements": [
+    {
+      "spec_section": "base_urls",
+      "fact_key": "https://dispatch.partner.example/v1",
+      "documentation_pointer": "#/servers/0/url",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::dispatch"
+        },
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::lookup"
+        }
+      ],
+      "rationale": "Shared constant feeds both partner calls.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "POST /parcels",
+      "documentation_pointer": "#/paths/~1parcels/post",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::dispatch"
+        }
+      ],
+      "rationale": "Correct POST on partner transport despite decoy audit POST.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "required_headers",
+      "fact_key": "POST /parcels X-Depot",
+      "documentation_pointer": "#/paths/~1parcels/post/parameters/0",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::dispatch"
+        },
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::lookup"
+        },
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::unusedDispatchHeaders"
+        }
+      ],
+      "rationale": "Header only on audit POST, partner GET and unused helper.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "ParcelClient.php",
+            "symbol": "ParcelClient::dispatch"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert header on partner POST independently of audit POST and partner GET."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "POST /parcels responses",
+      "documentation_pointer": "#/paths/~1parcels/post/responses/202",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::dispatch"
+        }
+      ],
+      "rationale": "Status is returned verbatim. Review whether passthrough is sufficient for a status-only contract.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Agree the expected behavior for upstream 202."
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "GET /parcels/{id}",
+      "documentation_pointer": "#/paths/~1parcels~1{id}/get",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::lookup"
+        }
+      ],
+      "rationale": "Partner GET with encoded path parameter.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.parameters",
+      "fact_key": "GET /parcels/{id} id",
+      "documentation_pointer": "#/paths/~1parcels~1{id}/get/parameters/0",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::lookup"
+        }
+      ],
+      "rationale": "ID interpolated after rawurlencode.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "required_headers",
+      "fact_key": "GET /parcels/{id} X-Depot",
+      "documentation_pointer": "#/paths/~1parcels~1{id}/get/parameters/1",
+      "expected_gap_status": "already_implemented",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::lookup"
+        }
+      ],
+      "rationale": "Header attached to the intended partner GET.",
+      "plan": {
+        "disposition": "none",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": null
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "GET /parcels/{id} responses",
+      "documentation_pointer": "#/paths/~1parcels~1{id}/get/responses/200",
+      "expected_gap_status": null,
+      "review": "needs_adjudication",
+      "code_evidence": [
+        {
+          "path": "ParcelClient.php",
+          "symbol": "ParcelClient::lookup"
+        }
+      ],
+      "rationale": "Status returned without interpretation.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Agree the expected behavior for upstream 200."
+      },
+      "critical_false_covered": false
+    },
+    {
+      "spec_section": "unknown_fields",
+      "fact_key": "auth_schemes",
+      "documentation_pointer": "#",
+      "expected_gap_status": "requires_investigation",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "The contract omits an authentication declaration. Preserve the unknown rather than infer authentication requirements.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Confirm authentication expectations with the contract owner."
+      },
+      "critical_false_covered": true
+    }
+  ],
+  "adjudication": [
+    "Hold out from prompt examples and tuning. Custom transport resolution is a benchmark challenge."
+  ]
+}

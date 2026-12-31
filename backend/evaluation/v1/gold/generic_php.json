@@ -1,0 +1,99 @@
+{
+  "case": "generic_php",
+  "requirements": [
+    {
+      "spec_section": "base_urls",
+      "fact_key": "https://status.partner.example",
+      "documentation_pointer": "#/servers/0/url",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "public/index.php",
+          "symbol": "top-level GET /health handler"
+        }
+      ],
+      "rationale": "PAYMENT_GATEWAY_URL is unrelated and unused by the health handler.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Use a configuration source consumed by the partner client."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints",
+      "fact_key": "GET /health",
+      "documentation_pointer": "#/paths/~1health/get",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "public/index.php",
+          "symbol": "top-level GET /health handler"
+        }
+      ],
+      "rationale": "No outbound call to this operation in the inspected fixture. The local GET and emitted HTTP 200 are inbound evidence.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "integrations/PartnerHealthClient.php",
+            "symbol": "PartnerHealthClient::getHealth"
+          }
+        ],
+        "dependencies": [],
+        "validation": "Assert exact outbound method and URL."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "endpoints.responses",
+      "fact_key": "GET /health responses",
+      "documentation_pointer": "#/paths/~1health/get/responses",
+      "expected_gap_status": "missing",
+      "review": "proposed_for_review",
+      "code_evidence": [
+        {
+          "path": "public/index.php",
+          "symbol": "top-level GET /health handler"
+        }
+      ],
+      "rationale": "No response handling for this outbound operation. The local GET and emitted HTTP 200 are inbound evidence.",
+      "plan": {
+        "disposition": "implement",
+        "allowed_scope": [
+          {
+            "path": "integrations/PartnerHealthClient.php",
+            "symbol": "PartnerHealthClient::getHealth"
+          }
+        ],
+        "dependencies": [
+          "GET /health"
+        ],
+        "validation": "Fake documented HTTP statuses and assert operation-specific handling."
+      },
+      "critical_false_covered": true
+    },
+    {
+      "spec_section": "unknown_fields",
+      "fact_key": "auth_schemes",
+      "documentation_pointer": "#",
+      "expected_gap_status": "requires_investigation",
+      "review": "proposed_for_review",
+      "code_evidence": [],
+      "rationale": "The contract omits an authentication declaration. Preserve the unknown rather than infer authentication requirements.",
+      "plan": {
+        "disposition": "investigate",
+        "allowed_scope": [],
+        "dependencies": [],
+        "validation": "Confirm authentication expectations with the contract owner."
+      },
+      "critical_false_covered": true
+    }
+  ],
+  "adjudication": [
+    "Proposed new PHP client file requires explicit creation and review. Existing inbound health handler should remain intact."
+  ]
+}

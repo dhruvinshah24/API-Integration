@@ -1,0 +1,449 @@
+{
+  "fixtures": {
+    "documentation": "demo/manual-e2e/payments-api-openapi.yaml",
+    "repository_zip": "demo/manual-e2e/sample-php-application.zip",
+    "stale_update_doc": "demo/manual-e2e/payments-api-update.md",
+    "ai_provider": "mock",
+    "ai_model": "mock-planner-v1"
+  },
+  "service_spec": {
+    "version": 1,
+    "title": "Acme Payments Gateway API",
+    "api_version": "2026-01",
+    "doc_bundle_hash": "2906e93dea429a49e54de77fb5fe7895dc5111195fb42762f5e36183e5c25251",
+    "base_urls": [
+      "https://api.payments.example.test/v1"
+    ],
+    "auth_schemes": [
+      {
+        "name": "BearerAuth",
+        "scheme_type": "http",
+        "scheme": "bearer",
+        "confidence": "documented"
+      }
+    ],
+    "required_headers": [
+      {
+        "name": "X-Idempotency-Key",
+        "location": "header",
+        "required": true
+      },
+      {
+        "name": "X-Webhook-Signature",
+        "location": "header",
+        "required": true
+      }
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/v1/payments",
+        "operation_id": "listPayments",
+        "confidence": "documented"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/payments",
+        "operation_id": "createPayment",
+        "confidence": "documented"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/payments/{id}",
+        "operation_id": "getPayment",
+        "confidence": "documented"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/refunds",
+        "operation_id": "createRefund",
+        "confidence": "documented"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/webhooks/payments",
+        "operation_id": "receivePaymentWebhook",
+        "confidence": "documented"
+      }
+    ],
+    "error_formats_count": 3,
+    "conflicts_count": 0
+  },
+  "capability_map": {
+    "version": 1,
+    "primary_framework": "laravel",
+    "snapshot_hash": "ad33409a1fddec5b94f2b7ec9996837d12224bd548c61fb0228b0879ebe1fccd",
+    "detected_frameworks": [
+      "laravel"
+    ],
+    "analyzed_php_files": 7,
+    "routes_count": 3,
+    "routes": [
+      {
+        "method": "POST",
+        "path": "/v1/payments",
+        "handler_symbol": "App\\Http\\Controllers\\PaymentController::store",
+        "implementation_status": "explicitly_implemented"
+      },
+      {
+        "method": "GET",
+        "path": "/v1/payments/{id}",
+        "handler_symbol": "App\\Http\\Controllers\\PaymentController::show",
+        "implementation_status": "explicitly_implemented"
+      },
+      {
+        "method": "POST",
+        "path": "/v1/webhooks/payments",
+        "handler_symbol": "App\\Http\\Controllers\\WebhookController::__invoke",
+        "implementation_status": "explicitly_implemented"
+      }
+    ],
+    "controllers_count": 2,
+    "services_count": 3,
+    "persistence_models": [
+      {
+        "entity_name": "Payment",
+        "table_or_collection": "payments",
+        "implementation_status": "explicitly_implemented"
+      }
+    ],
+    "external_http_clients_count": 1,
+    "auth_and_middleware_count": 2,
+    "validation_rules_count": 2
+  },
+  "gap_matrix": {
+    "version": 1,
+    "analysis_status": "valid",
+    "primary_framework": "laravel",
+    "input_fingerprint": "12982b1bf05fd85d96c3a269edf9ebb1365b29aca522b16d46789a1a11803369",
+    "summary": {
+      "total_requirements": 26,
+      "already_implemented": 4,
+      "partially_implemented": 8,
+      "missing": 1,
+      "conflicting_implementation": 1,
+      "requires_investigation": 12,
+      "undetermined": 0
+    },
+    "items": [
+      {
+        "requirement_id": "REQ-AUTH-F0ADAB8F6E",
+        "category": "authentication",
+        "requirement_description": "Implement http authentication 'BearerAuth' via header 'Authorization'",
+        "status": "partially_implemented",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-AUTH-PARTIAL"
+      },
+      {
+        "requirement_id": "REQ-HDR-B260C524F9",
+        "category": "request_payload",
+        "requirement_description": "Supply and validate required header header 'X-Idempotency-Key'.",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-HDR-CF3740DFDC",
+        "category": "request_payload",
+        "requirement_description": "Supply and validate required header header 'X-Webhook-Signature'.",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-CFG-BASEURL-9444480617",
+        "category": "configuration",
+        "requirement_description": "Configure external API base URL 'https://api.payments.example.test/v1'.",
+        "status": "partially_implemented",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-CFG-KEY-ONLY"
+      },
+      {
+        "requirement_id": "REQ-EP-3DC0A366F1",
+        "category": "endpoint",
+        "requirement_description": "Support API endpoint GET /v1/payments (List paginated payment records)",
+        "status": "conflicting_implementation",
+        "confidence": "documented",
+        "risk_level": "high",
+        "matching_rule_id": "RULE-EP-WRONG-METHOD"
+      },
+      {
+        "requirement_id": "REQ-REQ-484CCE7193",
+        "category": "request_payload",
+        "requirement_description": "Validate and map request inputs for GET /v1/payments: limit, page",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-RESP-5B0BF9502F",
+        "category": "response_handling",
+        "requirement_description": "Handle HTTP responses (200) for GET /v1/payments",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-EPAUTH-445E0F8CE7",
+        "category": "authentication",
+        "requirement_description": "Enforce auth scheme(s) [BearerAuth] on GET /v1/payments",
+        "status": "missing",
+        "confidence": "documented",
+        "risk_level": "high",
+        "matching_rule_id": "RULE-EPAUTH-MISSING-GUARD"
+      },
+      {
+        "requirement_id": "REQ-EP-347882021C",
+        "category": "endpoint",
+        "requirement_description": "Support API endpoint POST /v1/payments (Authorize and capture a customer payment)",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-EP-DYNAMIC-OR-STUB"
+      },
+      {
+        "requirement_id": "REQ-REQ-93C89F70CB",
+        "category": "request_payload",
+        "requirement_description": "Validate and map request inputs for POST /v1/payments: X-Idempotency-Key, amount_cents, currency, customer_id",
+        "status": "partially_implemented",
+        "confidence": "documented",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-REQ-PARTIAL-VALIDATION"
+      },
+      {
+        "requirement_id": "REQ-RESP-7EFA302808",
+        "category": "response_handling",
+        "requirement_description": "Handle HTTP responses (201, 422, 429) for POST /v1/payments",
+        "status": "partially_implemented",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-RESP-UNOBSERVED"
+      },
+      {
+        "requirement_id": "REQ-EPAUTH-F529A3D15E",
+        "category": "authentication",
+        "requirement_description": "Enforce auth scheme(s) [BearerAuth] on POST /v1/payments",
+        "status": "already_implemented",
+        "confidence": "documented",
+        "risk_level": "low",
+        "matching_rule_id": "RULE-EPAUTH-MATCH"
+      },
+      {
+        "requirement_id": "REQ-EP-81B5FD881E",
+        "category": "endpoint",
+        "requirement_description": "Support API endpoint GET /v1/payments/{id} (Fetch single payment status by ID)",
+        "status": "already_implemented",
+        "confidence": "documented",
+        "risk_level": "low",
+        "matching_rule_id": "RULE-EP-EXACT-MATCH"
+      },
+      {
+        "requirement_id": "REQ-REQ-4BC598454F",
+        "category": "request_payload",
+        "requirement_description": "Validate and map request inputs for GET /v1/payments/{id}: id",
+        "status": "partially_implemented",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-REQ-NO-VALIDATION-SEEN"
+      },
+      {
+        "requirement_id": "REQ-RESP-53CFD910AF",
+        "category": "response_handling",
+        "requirement_description": "Handle HTTP responses (200, 404) for GET /v1/payments/{id}",
+        "status": "partially_implemented",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-RESP-UNOBSERVED"
+      },
+      {
+        "requirement_id": "REQ-EPAUTH-FC4D604485",
+        "category": "authentication",
+        "requirement_description": "Enforce auth scheme(s) [BearerAuth] on GET /v1/payments/{id}",
+        "status": "already_implemented",
+        "confidence": "documented",
+        "risk_level": "low",
+        "matching_rule_id": "RULE-EPAUTH-MATCH"
+      },
+      {
+        "requirement_id": "REQ-EP-C500ACDE7E",
+        "category": "endpoint",
+        "requirement_description": "Support API endpoint POST /v1/refunds (Issue full or partial refund for a settled payment)",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-REQ-138AB9BB6F",
+        "category": "request_payload",
+        "requirement_description": "Validate and map request inputs for POST /v1/refunds: amount_cents, payment_id, reason",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-RESP-7EAD8284A5",
+        "category": "response_handling",
+        "requirement_description": "Handle HTTP responses (201, 409) for POST /v1/refunds",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-EPAUTH-6370D77C01",
+        "category": "authentication",
+        "requirement_description": "Enforce auth scheme(s) [BearerAuth] on POST /v1/refunds",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-EP-47472AAA70",
+        "category": "endpoint",
+        "requirement_description": "Support API endpoint POST /v1/webhooks/payments (Handle signed asynchronous payment lifecycle webhooks)",
+        "status": "already_implemented",
+        "confidence": "documented",
+        "risk_level": "low",
+        "matching_rule_id": "RULE-EP-EXACT-MATCH"
+      },
+      {
+        "requirement_id": "REQ-REQ-88C5016F2C",
+        "category": "request_payload",
+        "requirement_description": "Validate and map request inputs for POST /v1/webhooks/payments: X-Webhook-Signature, event_id, event_type",
+        "status": "partially_implemented",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-REQ-NO-VALIDATION-SEEN"
+      },
+      {
+        "requirement_id": "REQ-RESP-FAD8E3125C",
+        "category": "response_handling",
+        "requirement_description": "Handle HTTP responses (200) for POST /v1/webhooks/payments",
+        "status": "partially_implemented",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-RESP-UNOBSERVED"
+      },
+      {
+        "requirement_id": "REQ-ERR-D4E15F637A",
+        "category": "error_handling",
+        "requirement_description": "Parse/produce standard error envelope (json) for statuses 422, 429",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-ERR-C12BBC0D2A",
+        "category": "error_handling",
+        "requirement_description": "Parse/produce standard error envelope (json) for statuses 404",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      },
+      {
+        "requirement_id": "REQ-ERR-6649C11B03",
+        "category": "error_handling",
+        "requirement_description": "Parse/produce standard error envelope (json) for statuses 409",
+        "status": "requires_investigation",
+        "confidence": "inferred",
+        "risk_level": "medium",
+        "matching_rule_id": "RULE-COVERAGE-INVESTIGATE"
+      }
+    ]
+  },
+  "integration_plan": {
+    "version": 1,
+    "status": "approved",
+    "is_current": true,
+    "is_stale": false,
+    "approval_applicable_to_current_inputs": true,
+    "plan_content_hash": "2e363ce8ee00f3348b9a04e19d0ee377e97833aa4b3a5e584a56229525d7632a",
+    "gap_input_fingerprint": "12982b1bf05fd85d96c3a269edf9ebb1365b29aca522b16d46789a1a11803369",
+    "provider": "mock",
+    "model_name": "mock-planner-v1",
+    "prompt_template_id": "integration_plan_draft",
+    "prompt_template_version": "v1.0.0",
+    "sections_present": [
+      "executive_summary",
+      "current_capabilities_summary",
+      "identified_gaps_summary",
+      "architecture_changes",
+      "existing_files_to_reference",
+      "proposed_file_changes",
+      "api_integration_steps",
+      "auth_and_security_requirements",
+      "request_response_mappings",
+      "error_handling_and_retries",
+      "database_changes",
+      "testing_strategy",
+      "risks_and_dependencies",
+      "open_questions",
+      "complexity_estimate"
+    ],
+    "steps_count": 10,
+    "step_ids_in_order": [
+      "STEP-01",
+      "STEP-02",
+      "STEP-03",
+      "STEP-04",
+      "STEP-05",
+      "STEP-06",
+      "STEP-07",
+      "STEP-08",
+      "STEP-09",
+      "STEP-10"
+    ],
+    "open_questions_count": 1,
+    "open_questions": [
+      {
+        "question_id": "Q-01",
+        "blocking": true
+      }
+    ],
+    "complexity_estimate": {
+      "level": "medium",
+      "estimated_person_days_range": "2-4",
+      "is_estimate": true,
+      "estimate_disclaimer": "Advisory estimate only; actual effort depends on developer clarifications and runtime integration environment."
+    }
+  },
+  "approval_ledger_after_approval": {
+    "case_status": "approved",
+    "case_stage": 7,
+    "plan_status": "approved",
+    "approval_applicable_to_current_inputs": true,
+    "total_decisions": 1,
+    "entries": [
+      {
+        "plan_version": 1,
+        "decision": "approved",
+        "applicable_to_current_inputs": true,
+        "self_approved_same_user": true,
+        "approval_digest": "010b060133fe544097cc3d6e942cce861dbe4bbb60d0ce8e363655c489d5c37c"
+      }
+    ]
+  },
+  "stale_invalidation_after_doc_update": {
+    "case_status": "stale",
+    "case_stage": 7,
+    "plan_version": 1,
+    "plan_status": "stale",
+    "is_stale": true,
+    "approval_applicable_to_current_inputs": false,
+    "historical_decisions_count": 1,
+    "historical_entries_applicable": [
+      false
+    ]
+  }
+}

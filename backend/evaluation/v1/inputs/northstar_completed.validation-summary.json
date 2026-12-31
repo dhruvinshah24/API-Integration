@@ -1,0 +1,102 @@
+{
+  "steps": [
+    {
+      "checks": [
+        {
+          "code": "ok",
+          "files": [
+            "app/Services/InventoryClient.php"
+          ],
+          "kind": "scope",
+          "status": "passed",
+          "tool_version": null
+        },
+        {
+          "code": "ok",
+          "files": [],
+          "kind": "security",
+          "status": "passed",
+          "tool_version": null
+        },
+        {
+          "code": "ok",
+          "files": [
+            "app/Services/InventoryClient.php"
+          ],
+          "kind": "lint",
+          "status": "passed",
+          "tool_version": null
+        },
+        {
+          "code": "ok",
+          "files": [
+            "app/Services/InventoryClient.php"
+          ],
+          "kind": "static",
+          "status": "passed",
+          "tool_version": null
+        },
+        {
+          "code": "ok",
+          "files": [],
+          "kind": "tests",
+          "status": "passed",
+          "tool_version": "12.5.47"
+        }
+      ],
+      "repair_attempt": 0,
+      "status": "passed",
+      "step_commit": "ee54fc902c41738a424c3b8e5f067fa23eec9ca7",
+      "step_id": "STEP-01"
+    },
+    {
+      "checks": [
+        {
+          "code": "ok",
+          "files": [
+            "app/Services/InventoryClient.php"
+          ],
+          "kind": "scope",
+          "status": "passed",
+          "tool_version": null
+        },
+        {
+          "code": "ok",
+          "files": [],
+          "kind": "security",
+          "status": "passed",
+          "tool_version": null
+        },
+        {
+          "code": "ok",
+          "files": [
+            "app/Services/InventoryClient.php"
+          ],
+          "kind": "lint",
+          "status": "passed",
+          "tool_version": null
+        },
+        {
+          "code": "ok",
+          "files": [
+            "app/Services/InventoryClient.php"
+          ],
+          "kind": "static",
+          "status": "passed",
+          "tool_version": null
+        },
+        {
+          "code": "ok",
+          "files": [],
+          "kind": "tests",
+          "status": "passed",
+          "tool_version": "12.5.47"
+        }
+      ],
+      "repair_attempt": 0,
+      "status": "passed",
+      "step_commit": "ba70f196086bffa7a4ef4f881eecb35de95857bb",
+      "step_id": "STEP-02"
+    }
+  ]
+}

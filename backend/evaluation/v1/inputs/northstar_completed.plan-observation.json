@@ -1,0 +1,34 @@
+{
+  "export_sha256": "71fd0d5b3441e1c8bd22dc9de561853e0f535e3e2973aba7eab942a42820f594",
+  "version": 3,
+  "status": "ready_for_review",
+  "provider": "mock",
+  "model_name": "mock-planner-v1",
+  "prompt_template_version": "v1.0.0",
+  "snapshot_hash": "66ca99a97f16a15db626c4a779668539eb6052c97dfbc6905c9ee9c6e97868db",
+  "steps": [
+    {
+      "step_id": "STEP-01",
+      "title": "Add validation and mapping for: unit_price.",
+      "target_requirement_ids": [
+        "REQ-REQ-1BB18E3C32"
+      ],
+      "affected_files": [
+        "app/Services/InventoryClient.php"
+      ],
+      "depends_on": []
+    },
+    {
+      "step_id": "STEP-02",
+      "title": "Verify and handle response codes: 201.",
+      "target_requirement_ids": [
+        "REQ-RESP-7358276007"
+      ],
+      "affected_files": [
+        "app/Services/InventoryClient.php"
+      ],
+      "depends_on": []
+    }
+  ],
+  "proposed_file_changes": []
+}

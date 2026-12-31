@@ -1,0 +1,4 @@
+* text eol=lf
+baseline.json -text
+default-cap-control.json -text
+original-measure.py.txt -text

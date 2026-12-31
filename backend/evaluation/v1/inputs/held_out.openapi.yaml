@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info: {title: Parcel Dispatch, version: 1.0.0}
+servers:
+  - url: https://dispatch.partner.example/v1
+paths:
+  /parcels:
+    post:
+      operationId: dispatchParcel
+      parameters:
+        - {name: X-Depot, in: header, required: true, schema: {type: string}}
+      responses:
+        '202': {description: Dispatch accepted}
+  /parcels/{id}:
+    get:
+      operationId: getParcel
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string}}
+        - {name: X-Depot, in: header, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Parcel retrieved}

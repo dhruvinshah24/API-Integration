@@ -1,0 +1,6 @@
+{
+  "name": "samples/interval-compat-app",
+  "require": {
+    "php": ">=7.1 <7.4"
+  }
+}

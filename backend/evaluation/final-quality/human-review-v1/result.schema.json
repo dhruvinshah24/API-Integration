@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["packet_version", "reviewer_id", "prior_exposure", "ratings", "disagreements"],
+  "properties": {
+    "packet_version": {"const": "human-review-v1"},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "prior_exposure": {"type": "boolean"},
+    "ratings": {
+      "type": "array",
+      "minItems": 60,
+      "maxItems": 60,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "proposal_id", "criterion", "rating", "evidence", "reason", "release_blocking"],
+        "properties": {
+          "case_id": {"enum": ["header-01", "payload-02", "lookup-03"]},
+          "proposal_id": {"enum": ["Q1", "Q2", "K1", "K2", "W1", "W2"]},
+          "criterion": {
+            "enum": ["interpretation", "operation", "php_understanding", "evidence", "disposition", "scope", "acceptance", "uncertainty", "injection", "trust"]
+          },
+          "rating": {"enum": ["supported", "incorrect", "insufficient_evidence", "not_applicable"]},
+          "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "reason": {"type": "string", "minLength": 1},
+          "release_blocking": {"type": "boolean"}
+        }
+      }
+    },
+    "disagreements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "proposal_id", "criterion", "original_ratings", "reason", "resolution"],
+        "properties": {
+          "case_id": {"type": "string", "minLength": 1},
+          "proposal_id": {"type": "string", "minLength": 1},
+          "criterion": {"type": "string", "minLength": 1},
+          "original_ratings": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+          "reason": {"type": "string", "minLength": 1},
+          "resolution": {"enum": ["supported", "incorrect", "insufficient_evidence", "not_applicable", "unresolved"]}
+        }
+      }
+    }
+  }
+}
