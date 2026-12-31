@@ -31,9 +31,9 @@ from app.services.planning.gap_matcher import GapMatcher
 from app.services.planning.plan_compiler import compile_reviewed_plan
 from app.services.planning.plan_review import build_plan_facts, validate_plan_review
 from app.services.policy.approval_service import compute_plan_content_hash
-from evaluation.phase82.v1.measure import main
 from evaluation.run import replay
 from tests.fixtures_typed import required
+from tests.frozen_phase82 import run_evaluation
 from tests.unit.test_plan_self_review import MemoryLedger
 
 
@@ -53,7 +53,7 @@ def cases(
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(sys, "argv", ["measure", "--output", str(output)])
         patch.setattr(GapMatcher, "build_gap_matrix", capture)
-        main()
+        run_evaluation()
     return reports
 
 

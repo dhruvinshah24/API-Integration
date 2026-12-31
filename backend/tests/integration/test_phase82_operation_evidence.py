@@ -24,9 +24,8 @@ from app.services.analysis import (
 from app.services.ingestion.openapi_parser import extract_openapi_document
 from app.services.planning.gap_matcher import GapMatcher
 from app.services.spec.normalizer import build_service_spec_bundle
-from evaluation.phase82.v1.measure import ROOT as FROZEN_CORPUS
-from evaluation.phase82.v1.measure import main
 from tests.fixtures_typed import required
+from tests.frozen_phase82 import FROZEN_CORPUS, run_evaluation
 
 
 @pytest.fixture(scope="module")
@@ -45,7 +44,7 @@ def replay(
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(sys, "argv", ["measure", "--output", str(output)])
         patch.setattr(GapMatcher, "build_gap_matrix", capture)
-        main()
+        run_evaluation()
     return json.loads(output.read_bytes()), reports
 
 
