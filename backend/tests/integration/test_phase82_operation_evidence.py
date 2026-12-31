@@ -129,6 +129,7 @@ def test_guzzle_verb_and_local_wrapper_adjudications(replay):
     ],
 )
 def test_guzzle_branch_merge_resolves_only_a_shared_base_uri(tmp_path, first, second, same_origin):
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     source = tmp_path / "Checkout.php"
     source.write_text(
         "<?php\nuse GuzzleHttp\\Client;\n"
@@ -224,6 +225,7 @@ def test_helper_path_contains_exact_caller_witnesses(replay):
 
 
 def test_same_line_ids_are_stable_and_unverified_curl_is_not_an_operation(tmp_path):
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     source = tmp_path / "SameLine.php"
     source.write_text(
         "<?php\nuse Illuminate\\Support\\Facades\\Http;\n"

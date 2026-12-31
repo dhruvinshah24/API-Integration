@@ -86,6 +86,7 @@ jobs:
         run: |
           docker build -t iap-php-ast-parser:1.4.1 docker/php-ast-parser
           docker build -t iap-php-exec-sandbox:1.1.4 docker/php-exec-sandbox
+          docker build -t iap-php-exec-sandbox:1.1.1 -f docker/php-exec-sandbox/unscoped/Dockerfile docker/php-exec-sandbox
 
       - name: Verify Alembic migrations and run pytest
         working-directory: backend

@@ -12,3 +12,7 @@ backend/evaluation/**/*.zip -text !eol
 backend/tests/fixtures/payments/sample-php-app.zip -text !eol
 backend/evaluation/v1/inputs/northstar_completed.openapi.yaml text eol=crlf
 backend/evaluation/final-quality/v1/manifest.json -text !eol
+
+# Copy identical validator sources into Linux images from Windows and Linux.
+docker/php-exec-sandbox/** text eol=lf
+docker/php-ast-parser/** text eol=lf

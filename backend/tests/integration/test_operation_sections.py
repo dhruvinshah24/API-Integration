@@ -52,6 +52,7 @@ def test_section_restart_and_local_failure(tmp_path):
 
 
 def test_guarded_service_and_shared_transport(tmp_path):
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     files = {
         "routes/web.php": r"""<?php
 use Illuminate\Support\Facades\Route;

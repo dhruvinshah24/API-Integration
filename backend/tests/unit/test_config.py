@@ -9,11 +9,13 @@ from app.core.config import Settings, get_settings
 from app.main import create_app
 
 
-def test_env_example_parses_cleanly() -> None:
+def test_env_example_parses_cleanly(monkeypatch: pytest.MonkeyPatch) -> None:
     """The repository .env.example template must parse cleanly into Settings."""
     env_example = Path(__file__).resolve().parents[3] / ".env.example"
     assert env_example.is_file()
 
+    monkeypatch.delenv("APP_ENV", raising=False)
+    monkeypatch.delenv("CORS_ORIGINS", raising=False)
     settings = Settings(_env_file=env_example)
     assert settings.cors_origins == ["http://localhost:5173"]
     assert settings.app_env == "development"
@@ -44,8 +46,9 @@ def test_settings_defaults_load_cleanly(monkeypatch: pytest.MonkeyPatch) -> None
     assert settings.api_port == 8000
 
 
-def test_settings_reject_default_secret_in_production() -> None:
+def test_settings_reject_default_secret_in_production(monkeypatch: pytest.MonkeyPatch) -> None:
     """Production environment must reject the development placeholder JWT secret."""
+    monkeypatch.delenv("JWT_SECRET_KEY", raising=False)
     with pytest.raises(ValidationError, match="JWT_SECRET_KEY"):
         Settings(_env_file=None, app_env="production")
 

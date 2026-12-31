@@ -90,7 +90,8 @@ def compare_requirements(
     for rid in sorted(old.keys() | prior.keys() | now.keys()):
         historical, baseline, after = old.get(rid), prior.get(rid), now.get(rid)
         item = historical or after or baseline
-        assert item is not None
+        if item is None:
+            raise ValueError("No evidence row for the joined requirement.")
         results.append(
             {
                 "requirement_id": rid,

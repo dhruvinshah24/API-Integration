@@ -92,7 +92,8 @@ def project_review(
     candidate: IntegrationPlanDraft, compiled: IntegrationPlanDraft, facts: PlanFacts
 ) -> ReviewPacket:
     review = compiled.plan_review
-    assert review is not None
+    if review is None:
+        raise ValueError("Cannot project a plan without its review record.")
     implementation_ids = {
         row.requirement_id: row.step_id
         for row in review.dispositions

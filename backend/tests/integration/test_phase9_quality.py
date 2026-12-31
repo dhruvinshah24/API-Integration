@@ -111,6 +111,7 @@ def test_export_refuses_drift(issue):
 
 
 def test_literal_retry_vs_callback_and_return_receiver(tmp_path):
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     php = r"""<?php
 use Illuminate\Support\Facades\Http;
 final class Mailer {

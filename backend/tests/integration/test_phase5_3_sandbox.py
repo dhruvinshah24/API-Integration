@@ -31,6 +31,7 @@ pytestmark = pytest.mark.integration
 
 
 def test_supporting_test_source_scope_and_phpunit_discovery(tmp_path: Path) -> None:
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     scope = SupportingTestScope(
         requirement_id="REQ-001",
         file_path="tests/Feature/ApprovedTest.php",
@@ -79,6 +80,7 @@ final class ApprovedTest extends \PHPUnit\Framework\TestCase {
 
 
 def test_real_sandbox_lints_analyzes_and_runs_offline_mock(tmp_path: Path) -> None:
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     source = tmp_path / "Example.php"
     source.write_text("<?php function sample_result(): int { return 4; }")
     tests = tmp_path / "tests"
@@ -115,6 +117,7 @@ final class IsolationTest extends \PHPUnit\Framework\TestCase {
 
 
 def test_phpunit_launcher_requires_normal_completion(tmp_path: Path) -> None:
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     sandbox = PhpValidationSandbox(Settings())
     docker = sandbox.docker()
     for callback, expected in (
@@ -143,6 +146,7 @@ def test_phpunit_launcher_requires_normal_completion(tmp_path: Path) -> None:
 
 
 def test_laravel_uses_locked_offline_dependencies(tmp_path: Path) -> None:
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     manifest = tmp_path / "composer.json"
     manifest.write_text(
         '{"require":{"php":"^8.3","laravel/framework":"^13.17"},'

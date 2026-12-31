@@ -99,6 +99,7 @@ def _scan_fixture(
 
 
 def test_literal_route_with_closure_has_static_path(tmp_path: Path) -> None:
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     path = "routes.php"
     (tmp_path / path).write_text(
         "<?php\n"

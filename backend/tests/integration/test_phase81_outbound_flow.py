@@ -202,6 +202,7 @@ CASES = {
 @pytest.fixture(scope="module")
 def scan(tmp_path_factory: pytest.TempPathFactory) -> Scan:
     root = tmp_path_factory.mktemp("phase81")
+    root.chmod(0o755)  # Docker UID 65532 reads this synthetic fixture under a private parent.
     config = Path("config/services.php")
     (root / config).parent.mkdir()
     (root / config).write_bytes((FIXTURES / "inputs/02-config" / config).read_bytes())

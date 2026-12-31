@@ -368,7 +368,8 @@ def coordinate_plan_review(
             reply = CriticReply.model_validate(_response_data(response))
             verified, rejected = verify_critique(packet, reply)
             accepted.extend(verified)
-            assert compiled.plan_review is not None
+            if compiled.plan_review is None:
+                raise ReviewStoppedError("Compiled plan is missing its review record.")
             details.update(
                 {
                     **({"review_stop": {
@@ -454,7 +455,8 @@ def coordinate_plan_review(
         previous_blockers = signatures
         if gemini:
             gemini.locked.clear()
-        assert compiled.plan_review is not None
+        if compiled.plan_review is None:
+            raise ReviewStoppedError("Compiled plan is missing its review record.")
         feedback = {
             "findings": [
                 row.model_dump(mode="json") for row in accepted if row.resolution != "reported"

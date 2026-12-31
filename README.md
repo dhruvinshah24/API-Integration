@@ -60,6 +60,7 @@ Build the PHP images from the repository root before running PHP analysis or exe
 ```powershell
 docker build -t iap-php-ast-parser:1.4.1 docker/php-ast-parser
 docker build -t iap-php-exec-sandbox:1.1.4 docker/php-exec-sandbox
+docker build -t iap-php-exec-sandbox:1.1.1 -f docker/php-exec-sandbox/unscoped/Dockerfile docker/php-exec-sandbox
 ```
 
 ### 2. Backend (Python 3.12) & Migrations

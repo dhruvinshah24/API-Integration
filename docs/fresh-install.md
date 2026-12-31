@@ -27,9 +27,10 @@ docker compose up -d --wait postgres
 docker compose ps
 docker build -t iap-php-ast-parser:1.4.1 docker/php-ast-parser
 docker build -t iap-php-exec-sandbox:1.1.4 docker/php-exec-sandbox
+docker build -t iap-php-exec-sandbox:1.1.1 -f docker/php-exec-sandbox/unscoped/Dockerfile docker/php-exec-sandbox
 ```
 
-The helper creates a private `.env` with random database passwords, a signing key, matching database URLs, absolute paths and mock planning. It refuses to replace an existing file. Keep it private. PostgreSQL should show **healthy**. Docker Desktop may ask to share the project's init or temporary analysis directory. Review the exact path before granting access. The two image tags are shared across installations on this Docker engine. Check them before building on a shared host.
+The helper creates a private `.env` with random database passwords, a signing key, matching database URLs, absolute paths and mock planning. It refuses to replace an existing file. Keep it private. PostgreSQL should show **healthy**. Docker Desktop may ask to share the project's init or temporary analysis directory. Review the exact path before granting access. Both validation tags are required. Policy v5 uses 1.1.4 for scoped tests. The unscoped validator uses its original 1.1.1 build. The image tags are shared across installations on this Docker engine. Check them before building on a shared host.
 
 ## 3. Install and create your own login
 

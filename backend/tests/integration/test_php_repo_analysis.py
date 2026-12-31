@@ -383,6 +383,7 @@ def test_docker_php_ast_parser_covers_all_10_synthetic_repos_and_blocks_executio
 
 
 def test_configured_outbound_url_survives_validation_guards(tmp_path: Path) -> None:
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     path = "InventoryClient.php"
     (tmp_path / path).write_text(r"""<?php
 use Illuminate\Support\Facades\Http;
@@ -435,6 +436,7 @@ final class InventoryClient {
 
 def test_docker_container_timeout_kills_and_cleans_up_container(tmp_path: Path) -> None:
     """Timeout in DockerPhpAstRunner kills active container and leaves zero leftover containers."""
+    tmp_path.chmod(0o755)  # Non-root Docker reads only this synthetic fixture.
     settings = Settings(_env_file=None, repo_parse_timeout_seconds=1.0)
     runner = DockerPhpAstRunner(settings)
     captured: dict[str, str] = {}
